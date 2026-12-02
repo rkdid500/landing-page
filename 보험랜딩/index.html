@@ -293,11 +293,9 @@
     .js .rowi:nth-child(2) { animation-delay: .85s; }
     .js .rowi:nth-child(3) { animation-delay: 1s; }
     .js .rowi:nth-child(4) { animation-delay: 1.15s; }
-    .result-float { animation: float 5s ease-in-out infinite; }
   }
   @keyframes scan { from { transform: scaleX(0); } }
   @keyframes pop { from { opacity: 0; transform: translateY(8px); } }
-  @keyframes float { 50% { transform: translateY(-8px) rotate(-3deg); } }
 
   /* ---------- Motion: 스크롤 등장·반복 효과 ---------- */
   .rowi { transition: background-color .35s, box-shadow .35s, transform .35s var(--ease); }
@@ -311,15 +309,12 @@
     .js .rv.rv-z { transform: scale(.92); }
     .js .rv.in { opacity: 1; transform: none; }
     .rowi.on .tag { animation: tagpop .5s var(--ease); }
-    .result-coin { animation: float 4.2s ease-in-out .8s infinite; }
-    .benefit img, .why-item .art img, .why-big img, .step .dot img { animation: bob 3.6s ease-in-out infinite; animation-delay: var(--bd, 0s); }
     .btn::after { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.38), transparent); transform: skewX(-20deg); animation: shine 3.4s ease-in-out 1.2s infinite; pointer-events: none; }
     .bar-submit::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(47,107,255,.5); animation: ring 2.4s ease-out infinite; pointer-events: none; }
     .js .steps .step::before { clip-path: inset(0 0 100% 0); transition: clip-path 1s var(--ease) .5s; }
     .js .steps.in .step::before { clip-path: inset(0 0 0 0); }
     .hero-chip b { animation: chip 2.8s ease-in-out infinite; }
   }
-  @keyframes bob { 50% { transform: translateY(-7px); } }
   @keyframes shine { 0% { left: -60%; } 45%, 100% { left: 130%; } }
   @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(47,107,255,.5); } 70%, 100% { box-shadow: 0 0 0 12px rgba(47,107,255,0); } }
   @keyframes tagpop { 40% { transform: scale(1.15); } }
@@ -663,9 +658,6 @@
       n.style.setProperty('--d', (Math.min(i, 5) * 0.09) + 's');
       targets.push(n);
     });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.benefit img, .why-item .art img, .step .dot img'), function (n, i) {
-    n.style.setProperty('--bd', (i % 3 * 0.5) + 's');
   });
   var steps = document.querySelector('.steps'); if (steps) targets.push(steps);
 
