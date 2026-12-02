@@ -128,16 +128,16 @@
   .cases-in { display: grid; gap: 28px; }
   .cases-in .head { margin-bottom: 0; }
   .stack-wrap { width: 100%; max-width: 460px; justify-self: center; }
-  .stack { position: relative; height: 252px; }
-  .noti { position: absolute; left: 0; right: 0; top: 0; height: 118px; display: grid; grid-template-columns: 52px 1fr; align-content: center; column-gap: 14px; padding: 0 18px; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 2px 6px rgba(11,27,46,.04), 0 18px 40px rgba(22,62,168,.13); opacity: 0; transform: translateY(150px) scale(.84); transform-origin: 50% 100%; transition: transform .65s var(--ease), opacity .65s var(--ease); }
-  .noti .art { grid-row: 1 / 4; align-self: center; width: 52px; height: 52px; border-radius: 16px; background: var(--bg, var(--blue-soft)); display: grid; place-items: center; }
-  .noti .art img { width: 40px; height: 40px; }
-  .noti .cat { color: var(--muted); font-size: 12.5px; font-weight: 700; }
-  .noti .t { margin-top: 1px; font-size: 16px; font-weight: 800; line-height: 1.35; letter-spacing: -.035em; }
-  .noti .a { margin-top: 3px; color: var(--c, var(--blue)); font-size: 14.5px; font-weight: 800; letter-spacing: -.03em; }
+  .stack { position: relative; height: 272px; }
+  .noti { position: absolute; left: 0; right: 0; top: 0; height: 128px; display: grid; grid-template-columns: 58px 1fr; align-content: center; column-gap: 14px; padding: 0 18px; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 2px 6px rgba(11,27,46,.04), 0 18px 40px rgba(22,62,168,.13); opacity: 0; transform: translateY(150px) scale(.84); transform-origin: 50% 100%; transition: transform .65s var(--ease), opacity .65s var(--ease); }
+  .noti .art { grid-row: 1 / 4; align-self: center; width: 58px; height: 58px; border-radius: 16px; background: var(--bg, var(--blue-soft)); display: grid; place-items: center; }
+  .noti .art img { width: 44px; height: 44px; }
+  .noti .cat { color: var(--muted); font-size: 13px; font-weight: 700; }
+  .noti .t { margin-top: 1px; font-size: 17px; font-weight: 800; line-height: 1.35; letter-spacing: -.035em; }
+  .noti .a { margin-top: 3px; color: var(--c, var(--blue)); font-size: 15.5px; font-weight: 800; letter-spacing: -.03em; }
   .noti[data-p="0"] { opacity: 1; transform: none; z-index: 3; }
-  .noti[data-p="1"] { opacity: .96; transform: translateY(74px) scale(.94); z-index: 2; }
-  .noti[data-p="2"] { opacity: .5; transform: translateY(130px) scale(.88); z-index: 1; }
+  .noti[data-p="1"] { opacity: .96; transform: translateY(80px) scale(.94); z-index: 2; }
+  .noti[data-p="2"] { opacity: .5; transform: translateY(140px) scale(.88); z-index: 1; }
   .noti[data-p="out"] { opacity: 0; transform: translateY(-46px) scale(1.03); z-index: 4; }
   .stack-dots { display: flex; justify-content: center; gap: 6px; margin-top: 18px; }
   .stack-dots i { width: 7px; height: 7px; border-radius: 999px; background: #c9d6ee; transition: width .4s var(--ease), background-color .4s; }
@@ -366,16 +366,16 @@
     .result-coin { display: block; width: 104px; left: -48px; }
     .cases-in { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
     .cases-in .head { text-align: left; }
-    .stack-wrap { max-width: 520px; }
-    .stack { height: 280px; }
-    .noti { height: 134px; grid-template-columns: 62px 1fr; padding: 0 24px; }
-    .noti .art { width: 62px; height: 62px; border-radius: 18px; }
-    .noti .art img { width: 46px; height: 46px; }
-    .noti .cat { font-size: 13.5px; }
-    .noti .t { font-size: 19px; }
-    .noti .a { font-size: 16px; }
-    .noti[data-p="1"] { transform: translateY(82px) scale(.94); }
-    .noti[data-p="2"] { transform: translateY(146px) scale(.88); }
+    .stack-wrap { max-width: 540px; }
+    .stack { height: 304px; }
+    .noti { height: 144px; grid-template-columns: 68px 1fr; padding: 0 26px; }
+    .noti .art { width: 68px; height: 68px; border-radius: 20px; }
+    .noti .art img { width: 50px; height: 50px; }
+    .noti .cat { font-size: 14px; }
+    .noti .t { font-size: 20.5px; }
+    .noti .a { font-size: 17px; }
+    .noti[data-p="1"] { transform: translateY(90px) scale(.94); }
+    .noti[data-p="2"] { transform: translateY(158px) scale(.88); }
     .apply-in { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 72px; align-items: center; }
     .form-card { padding: 34px 32px 28px; }
   }
@@ -472,7 +472,7 @@
           <li class="noti" style="--c:#1f50d8;--bg:#e6efff"><span class="art"><img src="assets/3d/stethoscope.webp" alt="" width="40" height="40"></span><span class="cat">수술비</span><span class="t">검진 때 용종을 뗐어요</span><span class="a">+ 수술비 보장 대상일 수 있어요</span></li>
           <li class="noti" style="--c:#b07800;--bg:#fff3d1"><span class="art"><img src="assets/3d/bed.webp" alt="" width="40" height="40"></span><span class="cat">입원·수술비</span><span class="t">입원 때 실손만 받고 끝냈어요</span><span class="a">+ 다른 보험의 보장도 확인해 보세요</span></li>
           <li class="noti" style="--c:#12a66a;--bg:#e4f7ee"><span class="art"><img src="assets/3d/family.webp" alt="" width="40" height="40"></span><span class="cat">가족이 든 보험</span><span class="t">부모님이 들어 준 보험, 뭐가 있죠?</span><span class="a">+ 내 이름으로 된 보험부터 찾아 드려요</span></li>
-          <li class="noti" style="--c:#2f6bff;--bg:#e8efff"><span class="art"><img src="assets/3d/folder.webp" alt="" width="40" height="40"></span><span class="cat">만기·휴면 보험금</span><span class="t">오래전에 든 보험, 아직 남았을까요?</span><span class="a">+ 찾아가지 않은 보험금이 있을 수 있어요</span></li>
+          <li class="noti" style="--c:#2f6bff;--bg:#e8efff"><span class="art"><img src="assets/3d/folder.webp" alt="" width="40" height="40"></span><span class="cat">만기·휴면 보험금</span><span class="t">오래전에 든 보험, 아직 남았을까요?</span><span class="a">+ 안 찾아간 보험금이 있을 수 있어요</span></li>
         </ul>
         <div class="stack-dots" aria-hidden="true"></div>
       </div>
