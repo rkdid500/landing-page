@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>싹딜 보험 | 놓친 보험금 무료 조회</title>
+<meta name="description" content="병원비는 냈는데 보험금은 안 받으셨나요? 싹딜이 숨은 보험금을 찾아 청구까지 도와드려요. 상담 수수료 0원.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --white: #ffffff;
+    --surface: #f3f6fb;
+    --line: #e3e8f1;
+    --ink: #0f1b2d;
+    --ink-2: #44526a;
+    --ink-3: #6b7890;
+    --blue: #1b4ddb;
+    --blue-deep: #0b2a6f;
+    --blue-soft: #e8eefc;
+    --mint: #00d6b5;
+    --mint-ink: #007a66;
+    --mint-soft: #e2faf5;
+    --danger: #d93025;
+    --radius-l: 24px;
+    --radius-m: 16px;
+    --radius-s: 12px;
+    --wrap: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--white);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+  .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Header */
+  .header {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: saturate(1.4) blur(10px);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  .header.is-scrolled { border-bottom-color: var(--line); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -.03em; }
+  .logo-mark { width: 28px; height: 28px; border-radius: 9px; background: var(--blue); display: grid; place-items: center; }
+  .logo small { font-size: 13px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+  .header-cta {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px;
+    border-radius: 999px; background: var(--blue-soft); color: var(--blue);
+    font-size: 14px; font-weight: 700; text-decoration: none;
+  }
+
+  /* Hero */
+  .hero { position: relative; padding: 28px 0 48px; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 560px; z-index: -1;
+    background: linear-gradient(180deg, var(--blue-soft) 0%, rgba(232,238,252,0) 100%);
+  }
+  .hero-grid { display: grid; gap: 28px; }
+  .hero-copy { position: relative; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 6px; margin: 0 0 16px;
+    padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--white);
+    border: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--ink-2);
+  }
+  .hero-tag b { display: inline-grid; place-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: var(--mint); color: var(--ink); font-size: 12px; font-weight: 800; }
+  .hero h1 {
+    margin: 0; font-size: clamp(30px, 8.4vw, 54px); line-height: 1.22; letter-spacing: -.045em; font-weight: 800;
+  }
+  .hero h1 .line { display: block; }
+  .hero h1 .found { color: var(--blue); }
+  .hero-sub { margin: 16px 0 0; font-size: 16px; color: var(--ink-2); max-width: 30em; }
+  .hero-visual { position: relative; margin: 16px auto 0; width: min(64%, 300px); }
+  .hero-sub .found { color: var(--ink); font-weight: 700; }
+  .hero-visual img { width: 100%; height: auto; aspect-ratio: 706 / 720; filter: drop-shadow(0 24px 32px rgba(27,77,219,.16)); }
+  .hero-note {
+    position: absolute; right: -6%; bottom: 10%;
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+    background: var(--white); border-radius: 14px; box-shadow: 0 12px 30px rgba(15,27,45,.12);
+    font-size: 13px; line-height: 1.35; color: var(--ink-2);
+  }
+  .hero-note strong { display: block; color: var(--ink); font-size: 14px; }
+  .hero-note .dot { width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--mint-soft); display: grid; place-items: center; }
+
+  .perks { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .perks li {
+    padding: 12px 8px; border-radius: var(--radius-s); background: var(--white); border: 1px solid var(--line);
+    text-align: center; font-size: 13px; line-height: 1.35; color: var(--ink-2);
+  }
+  .perks strong { display: block; margin-bottom: 2px; font-size: 15px; color: var(--ink); letter-spacing: -.02em; }
+  .perks .is-bonus strong { color: var(--mint-ink); }
+
+  /* Form card */
+  .form-card {
+    position: relative; background: var(--white); border-radius: var(--radius-l);
+    border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(11,42,111,.10);
+    padding: 24px 20px;
+    scroll-margin-top: 76px;
+  }
+  .form-card h2 { margin: 0; font-size: 22px; line-height: 1.35; letter-spacing: -.03em; }
+  .form-card .form-lead { margin: 6px 0 20px; font-size: 14px; color: var(--ink-3); }
+  .field { margin-bottom: 14px; }
+  .field > label, .field > .label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .input {
+    width: 100%; height: 50px; padding: 0 14px; border-radius: var(--radius-s);
+    border: 1px solid var(--line); background: var(--surface); font-size: 16px;
+    transition: border-color .15s, background-color .15s;
+  }
+  .input::placeholder { color: #9aa5b8; }
+  .input:focus { outline: none; border-color: var(--blue); background: var(--white); box-shadow: 0 0 0 3px rgba(27,77,219,.14); }
+  .field.has-error .input { border-color: var(--danger); background: #fff6f5; }
+  .error { display: none; margin: 6px 0 0; font-size: 13px; color: var(--danger); }
+  .field.has-error .error { display: block; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: var(--radius-s); background: var(--surface); border: 1px solid var(--line); }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label { display: grid; place-items: center; height: 40px; border-radius: 9px; font-size: 15px; font-weight: 600; color: var(--ink-3); cursor: pointer; transition: background-color .15s, color .15s; }
+  .seg input:checked + label { background: var(--white); color: var(--blue); box-shadow: 0 1px 4px rgba(15,27,45,.1); }
+  .seg input:focus-visible + label { outline: 3px solid var(--blue); outline-offset: 1px; }
+  .picked { display: none; margin: 0 0 14px; padding: 12px 14px; border-radius: var(--radius-s); background: var(--mint-soft); font-size: 13px; color: var(--mint-ink); line-height: 1.5; }
+  .picked.is-on { display: block; }
+  .picked b { color: var(--ink); }
+  .agree { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin: 4px 0 6px; }
+  .agree label { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; color: var(--ink-2); cursor: pointer; }
+  .agree input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--blue); flex: none; }
+  .agree em { font-style: normal; color: var(--blue); font-weight: 600; }
+  .link-btn { flex: none; min-height: 32px; padding: 0 4px; border: 0; background: none; color: var(--ink-3); font-size: 13px; text-decoration: underline; cursor: pointer; }
+  .terms { display: none; margin: 8px 0 0; padding: 12px 14px; border-radius: var(--radius-s); background: var(--surface); font-size: 12.5px; color: var(--ink-3); line-height: 1.6; }
+  .terms.is-open { display: block; }
+  .terms dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
+  .terms dt { font-weight: 700; color: var(--ink-2); }
+  .terms dd { margin: 0; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 56px;
+    border: 0; border-radius: var(--radius-m); background: var(--blue); color: var(--white);
+    font-size: 17px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; cursor: pointer;
+    transition: background-color .15s, transform .1s;
+  }
+  .btn:hover { background: #163fb6; }
+  .btn:active { transform: scale(.985); }
+  .form-card .btn { margin-top: 16px; }
+  .form-foot { margin: 12px 0 0; text-align: center; font-size: 13px; color: var(--ink-3); }
+  .form-done { display: none; text-align: center; padding: 24px 0 8px; }
+  .form-done .check { width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%; background: var(--mint-soft); display: grid; place-items: center; }
+  .form-done h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.03em; }
+  .form-done p { margin: 0; font-size: 15px; color: var(--ink-2); }
+  .form-card.is-done form { display: none; }
+  .form-card.is-done .form-done { display: block; }
+
+  /* Sections */
+  .section { padding: 64px 0; }
+  .section.alt { background: var(--surface); }
+  .sec-head { margin-bottom: 28px; }
+  .sec-head h2 { margin: 0; font-size: clamp(25px, 6.6vw, 38px); line-height: 1.3; letter-spacing: -.04em; font-weight: 800; }
+  .sec-head p { margin: 10px 0 0; color: var(--ink-2); }
+
+  /* Checklist (signature element) */
+  .checker { background: var(--white); border-radius: var(--radius-l); border: 1px solid var(--line); padding: 8px; }
+  .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .check-item input { position: absolute; opacity: 0; pointer-events: none; }
+  .check-item label {
+    display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start;
+    padding: 14px 12px; border-radius: 14px; cursor: pointer; transition: background-color .15s;
+  }
+  .check-item label:hover { background: var(--surface); }
+  .check-item .box {
+    width: 26px; height: 26px; border-radius: 8px; border: 2px solid #c6cfdd; display: grid; place-items: center;
+    transition: background-color .15s, border-color .15s; margin-top: 1px;
+  }
+  .check-item .box svg { opacity: 0; transform: scale(.6); transition: opacity .15s, transform .2s; }
+  .check-item input:checked + label { background: var(--blue-soft); }
+  .check-item input:checked + label .box { background: var(--blue); border-color: var(--blue); }
+  .check-item input:checked + label .box svg { opacity: 1; transform: scale(1); }
+  .check-item input:focus-visible + label { outline: 3px solid var(--blue); outline-offset: -3px; }
+  .check-item .q { display: block; font-weight: 700; font-size: 16px; line-height: 1.45; letter-spacing: -.02em; }
+  .check-item .a { display: block; margin-top: 2px; font-size: 14px; color: var(--ink-3); line-height: 1.5; }
+  .check-result {
+    margin: 8px 0 0; padding: 18px 16px; border-radius: 16px; background: var(--blue-deep); color: var(--white);
+    display: grid; gap: 14px;
+  }
+  .check-result p { margin: 0; font-size: 15px; color: #c9d6f5; line-height: 1.5; }
+  .check-result strong { display: block; font-size: 18px; color: var(--white); letter-spacing: -.02em; margin-bottom: 2px; }
+  .check-result .count { color: var(--mint); }
+  .check-result .btn { background: var(--mint); color: var(--ink); min-height: 52px; font-size: 16px; }
+  .check-result .btn:hover { background: #12e6c4; }
+  .fine { margin: 14px 4px 0; font-size: 12.5px; color: var(--ink-3); }
+
+  /* Why missed */
+  .why { display: grid; gap: 12px; }
+  .why-card { padding: 22px 20px; border-radius: var(--radius-m); background: var(--white); border: 1px solid var(--line); }
+  .why-card .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--blue-soft); display: grid; place-items: center; margin-bottom: 14px; }
+  .why-card h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -.03em; }
+  .why-card p { margin: 0; font-size: 15px; color: var(--ink-2); }
+
+  /* Steps */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+  .step { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding-bottom: 28px; }
+  .step:last-child { padding-bottom: 0; }
+  .step::before {
+    counter-increment: s; content: counter(s);
+    width: 44px; height: 44px; border-radius: 50%; background: var(--blue); color: var(--white);
+    display: grid; place-items: center; font-weight: 800; font-size: 17px; position: relative; z-index: 1;
+  }
+  .step:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--line); }
+  .step h3 { margin: 9px 0 4px; font-size: 18px; letter-spacing: -.03em; }
+  .step p { margin: 0; font-size: 15px; color: var(--ink-2); }
+  .step .when { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px; background: var(--surface); font-size: 13px; color: var(--ink-3); }
+
+  /* Benefits */
+  .benefits { display: grid; gap: 12px; }
+  .benefit { padding: 24px 20px; border-radius: var(--radius-l); background: var(--white); border: 1px solid var(--line); display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: start; }
+  .benefit .ic { width: 52px; height: 52px; border-radius: 14px; background: var(--blue-soft); display: grid; place-items: center; }
+  .benefit h3 { margin: 2px 0 4px; font-size: 19px; letter-spacing: -.03em; }
+  .benefit p { margin: 0; font-size: 15px; color: var(--ink-2); }
+  .benefit.bonus { background: var(--mint-soft); border-color: #bdeee4; }
+  .benefit.bonus .ic { background: var(--white); }
+  .benefit .tag { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--mint); color: var(--ink); font-size: 12px; font-weight: 700; vertical-align: 3px; letter-spacing: 0; }
+
+  /* FAQ */
+  .faq { border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 20px 4px; font-size: 16px; font-weight: 700; letter-spacing: -.02em;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary .pm { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; transition: transform .2s, background-color .2s; }
+  .faq details[open] summary .pm { transform: rotate(45deg); background: var(--blue-soft); }
+  .faq .ans { padding: 0 4px 20px; color: var(--ink-2); font-size: 15px; }
+  .faq .ans p { margin: 0; }
+
+  /* Final CTA */
+  .final { padding: 56px 0; background: var(--blue-deep); color: var(--white); text-align: center; }
+  .final h2 { margin: 0; font-size: clamp(25px, 6.6vw, 38px); line-height: 1.3; letter-spacing: -.04em; }
+  .final p { margin: 12px 0 24px; color: #c9d6f5; }
+  .final .btn { max-width: 360px; margin: 0 auto; background: var(--mint); color: var(--ink); }
+  .final .btn:hover { background: #12e6c4; }
+
+  /* Footer */
+  .footer { padding: 32px 0 120px; background: #0a1f52; color: #93a3c7; font-size: 12.5px; line-height: 1.7; }
+  .footer ul { margin: 0 0 16px; padding-left: 16px; }
+  .footer p { margin: 0; }
+
+  /* Sticky CTA (mobile) */
+  .sticky {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,.96); border-top: 1px solid var(--line);
+    transform: translateY(110%); transition: transform .25s ease;
+  }
+  .sticky.is-on { transform: none; }
+  .sticky .btn { min-height: 52px; }
+
+  /* Load reveal: one orchestrated moment in hero */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .hero-copy > *, .js .hero-visual, .js .form-card { opacity: 0; transform: translateY(14px); animation: rise .6s cubic-bezier(.2,.7,.2,1) forwards; }
+    .js .hero-copy > *:nth-child(2) { animation-delay: .06s; }
+    .js .hero-copy > *:nth-child(3) { animation-delay: .12s; }
+    .js .hero-visual { animation-delay: .18s; }
+    .js .hero-copy > *:nth-child(4) { animation-delay: .24s; }
+    .js .form-card { animation-delay: .3s; }
+    .hero-note { animation: bob 4s ease-in-out 1s infinite; }
+  }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @keyframes bob { 50% { transform: translateY(-6px); } }
+
+  /* Tablet / desktop */
+  @media (min-width: 768px) {
+    .wrap { padding: 0 32px; }
+    .header-inner { height: 68px; }
+    .hero { padding: 48px 0 72px; }
+    .section { padding: 96px 0; }
+    .sec-head { margin-bottom: 40px; }
+    .why { grid-template-columns: repeat(3, 1fr); }
+    .benefits { grid-template-columns: repeat(3, 1fr); }
+    .benefit { grid-template-columns: 1fr; }
+    .check-list { grid-template-columns: 1fr 1fr; }
+    .check-result { grid-template-columns: 1fr auto; align-items: center; padding: 22px 24px; }
+    .check-result .btn { width: auto; padding: 0 28px; }
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .step { grid-template-columns: 1fr; gap: 12px; padding: 0; }
+    .step:not(:last-child)::after { left: 52px; right: -12px; top: 21px; bottom: auto; width: auto; height: 2px; }
+    .final { padding: 80px 0; }
+  }
+  @media (min-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr 420px; gap: 56px; align-items: start; }
+    .hero-copy {
+      padding-top: 24px; display: grid; grid-template-columns: 200px 1fr; column-gap: 24px;
+      grid-template-areas: "tag tag" "h1 h1" "sub sub" "perks visual";
+    }
+    .hero-tag { grid-area: tag; justify-self: start; }
+    .hero h1 { grid-area: h1; }
+    .hero-sub { grid-area: sub; max-width: 28em; }
+    .hero-visual { grid-area: visual; width: 100%; max-width: 330px; margin: 8px 0 0; justify-self: center; }
+    .perks { grid-area: perks; grid-template-columns: 1fr; align-self: end; margin: 0 0 24px; }
+    .perks li { text-align: left; padding: 14px 16px; }
+    .form-card { padding: 32px 28px; position: sticky; top: 92px; }
+    .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; }
+    .sec-head p { margin: 0; }
+    .sticky { display: none; }
+    .footer { padding-bottom: 40px; }
+  }
+</style>
+</head>
+<body>
+<header class="header" id="top">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="싹딜 보험 처음으로">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#00d6b5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      싹딜 <small>보험</small>
+    </a>
+    <a class="header-cta" href="#apply">무료 조회 신청</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-tag"><b>0원</b>상담 수수료 없이 청구까지 도와드려요</p>
+        <h1 id="hero-title">
+          <span class="line">병원비는 냈는데,</span>
+          <span class="line">보험금은 받으셨나요?</span>
+        </h1>
+        <p class="hero-sub">아직 청구하지 않은 <span class="found">숨은 보험금</span>이 있을 수 있어요. 가입한 보험과 최근 진료 내역을 같이 보고, 받을 수 있는 보험금을 찾아 청구까지 안내해 드려요.</p>
+        <div class="hero-visual">
+          <img src="assets/hero.webp" width="706" height="720" alt="서류 더미 속 동전을 비추는 돋보기 입체 그래픽" fetchpriority="high">
+          <div class="hero-note" aria-hidden="true">
+            <span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#007a66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong>청구 기한 3년</strong>지난 진료도 확인해 보세요</span>
+          </div>
+        </div>
+        <ul class="perks" aria-label="상담 혜택">
+          <li><strong>청구 지원</strong>서류부터 접수까지</li>
+          <li><strong>수수료 0원</strong>상담 비용 없음</li>
+          <li class="is-bonus"><strong>보장분석</strong>무료로 함께</li>
+        </ul>
+      </div>
+
+      <div class="form-card" id="apply">
+        <form id="apply-form" novalidate>
+          <h2>놓친 보험금 무료 조회</h2>
+          <p class="form-lead">정보를 남기면 담당자가 전화로 안내해 드려요.</p>
+
+          <div class="picked" id="picked" aria-live="polite"></div>
+
+          <div class="field" data-field="name">
+            <label for="f-name">이름</label>
+            <input class="input" id="f-name" name="name" type="text" autocomplete="name" placeholder="홍길동" maxlength="20">
+            <p class="error" id="e-name">이름을 입력해 주세요.</p>
+          </div>
+          <div class="row-2">
+            <div class="field" data-field="birth">
+              <label for="f-birth">생년월일 6자리</label>
+              <input class="input" id="f-birth" name="birth" type="text" inputmode="numeric" placeholder="850101" maxlength="6">
+              <p class="error" id="e-birth">6자리 숫자로 입력해 주세요.</p>
+            </div>
+            <div class="field">
+              <span class="label" id="l-gender">성별</span>
+              <div class="seg" role="radiogroup" aria-labelledby="l-gender">
+                <input type="radio" id="g-m" name="gender" value="남" checked><label for="g-m">남자</label>
+                <input type="radio" id="g-f" name="gender" value="여"><label for="g-f">여자</label>
+              </div>
+            </div>
+          </div>
+          <div class="field" data-field="phone">
+            <label for="f-phone">휴대폰 번호</label>
+            <input class="input" id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
+            <p class="error" id="e-phone">010으로 시작하는 휴대폰 번호를 입력해 주세요.</p>
+          </div>
+
+          <div class="field" data-field="agree">
+            <div class="agree">
+              <label><input type="checkbox" id="f-agree" name="agree"> <span>개인정보 수집·이용 동의 <em>(필수)</em></span></label>
+              <button type="button" class="link-btn" id="terms-btn" aria-expanded="false" aria-controls="terms">보기</button>
+            </div>
+            <div class="terms" id="terms">
+              <dl>
+                <dt>수집 항목</dt><dd>이름, 생년월일, 성별, 휴대폰 번호</dd>
+                <dt>이용 목적</dt><dd>보험금 조회·청구 상담 및 보장분석 안내</dd>
+                <dt>보유 기간</dt><dd>상담 완료 후 1년 또는 동의 철회 시까지</dd>
+              </dl>
+              <p style="margin:8px 0 0">동의하지 않을 수 있으며, 이 경우 상담 신청이 제한됩니다.</p>
+            </div>
+            <p class="error" id="e-agree">개인정보 수집·이용에 동의해 주세요.</p>
+          </div>
+
+          <button class="btn" type="submit">무료 조회 신청하기</button>
+          <p class="form-foot">신청 후 보험 가입을 권유하지 않아요.</p>
+        </form>
+
+        <div class="form-done" role="status" aria-live="polite" tabindex="-1" id="form-done">
+          <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#007a66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>신청이 완료됐어요</h3>
+          <p>담당자가 영업일 기준 1일 안에<br>남겨 주신 번호로 연락드려요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="check-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="check-title">최근 3년,<br>이런 적 있으셨나요?</h2>
+        <p>해당하는 항목을 눌러 보세요. 하나라도 있다면 아직 받지 않은 보험금이 있을 수 있어요.</p>
+      </div>
+      <div class="checker">
+        <ul class="check-list" id="check-list">
+          <li class="check-item"><input type="checkbox" id="c1" value="동네 병원·약국 진료"><label for="c1"><span class="box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="q">감기·물리치료로 병원과 약국에 다녀왔어요</span><span class="a">금액이 작아 넘긴 통원비·약제비</span></span></label></li>
+          <li class="check-item"><input type="checkbox" id="c2" value="치과 치료"><label for="c2"><span class="box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="q">치과에서 크라운·임플란트 치료를 받았어요</span><span class="a">치아 보험이나 특약이 있는지 확인이 필요해요</span></span></label></li>
+          <li class="check-item"><input type="checkbox" id="c3" value="검진 중 용종 제거"><label for="c3"><span class="box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="q">건강검진에서 용종을 뗐어요</span><span class="a">약관에 따라 수술비 대상이 될 수 있어요</span></span></label></li>
+          <li class="check-item"><input type="checkbox" id="c4" value="입원·수술"><label for="c4"><span class="box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="q">입원하거나 수술을 받은 적이 있어요</span><span class="a">실손 말고 다른 보험에서도 받을 수 있는지</span></span></label></li>
+          <li class="check-item"><input type="checkbox" id="c5" value="부모님이 든 보험"><label for="c5"><span class="box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="q">부모님이 들어 준 보험이 있어요</span><span class="a">어떤 보장이 있는지 몰라 청구를 못 한 경우</span></span></label></li>
+          <li class="check-item"><input type="checkbox" id="c6" value="잊고 있던 오래된 보험"><label for="c6"><span class="box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="q">오래전에 들고 잊어버린 보험이 있어요</span><span class="a">만기·휴면 보험금이 남아 있을 수 있어요</span></span></label></li>
+        </ul>
+        <div class="check-result" aria-live="polite">
+          <p id="check-msg"><strong>해당하는 항목을 골라 보세요</strong>고른 항목은 상담 신청서에 함께 전달돼요.</p>
+          <a class="btn" href="#apply" id="check-cta">내 보험금 조회하기</a>
+        </div>
+      </div>
+      <p class="fine">※ 보험금 지급 여부와 금액은 가입한 상품의 약관과 보험사 심사에 따라 달라요.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="why-title">받을 수 있는데<br>못 받는 이유</h2>
+        <p>보험금은 내가 직접 청구해야 나와요. 보험사가 먼저 알려 주지 않아서 그냥 지나치는 경우가 많아요.</p>
+      </div>
+      <div class="why">
+        <article class="why-card">
+          <div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b4ddb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>청구 기한을 몰라서</h3>
+          <p>보험금은 사고일로부터 3년 안에 청구할 수 있어요. 기한이 남았다면 지난 진료도 늦지 않았어요.</p>
+        </article>
+        <article class="why-card">
+          <div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b4ddb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></div>
+          <h3>서류가 번거로워서</h3>
+          <p>어떤 서류를 어디서 떼야 하는지 몰라 미루게 돼요. 필요한 서류만 골라서 알려 드려요.</p>
+        </article>
+        <article class="why-card">
+          <div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b4ddb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
+          <h3>보장 내용을 몰라서</h3>
+          <p>보험이 여러 개면 어디서 무엇을 받는지 헷갈려요. 가입 내역을 모아 한 번에 확인해 드려요.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="step-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="step-title">신청부터 청구까지<br>세 단계면 돼요</h2>
+        <p>상담만 받아 보셔도 괜찮아요. 청구할지는 직접 정하시면 돼요.</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><div><h3>조회 신청</h3><p>이름, 생년월일, 연락처만 남겨 주세요. 1분이면 끝나요.</p><span class="when">지금</span></div></li>
+        <li class="step"><div><h3>가입·진료 내역 확인</h3><p>담당자가 전화로 가입한 보험과 최근 진료 내역을 같이 살펴봐요.</p><span class="when">신청 후 1일 안에</span></div></li>
+        <li class="step"><div><h3>청구 안내</h3><p>받을 수 있는 보험금이 있으면 서류 준비부터 접수까지 도와드려요.</p><span class="when">상담 중</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="benefit-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="benefit-title">싹딜에서<br>함께 챙겨 드려요</h2>
+        <p>보험금을 찾는 데서 끝나지 않고, 지금 가입한 보험이 내게 맞는지도 같이 봐 드려요.</p>
+      </div>
+      <div class="benefits">
+        <article class="benefit">
+          <div class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1b4ddb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 14l2 2 4-4"/></svg></div>
+          <div><h3>보험금 청구 지원</h3><p>필요한 서류를 알려 드리고, 접수가 끝날 때까지 진행 상황을 같이 확인해요.</p></div>
+        </article>
+        <article class="benefit">
+          <div class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1b4ddb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 9.5l2 5 1.5-4 1.5 4 2-5M8 12h8"/></svg></div>
+          <div><h3>상담 수수료 0원</h3><p>조회와 상담에 드는 비용이 없어요. 찾은 보험금은 그대로 고객님 계좌로 들어가요.</p></div>
+        </article>
+        <article class="benefit bonus">
+          <div class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#007a66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+          <div><h3>무료 보장분석<span class="tag">추가 혜택</span></h3><p>겹친 보장과 빈 보장을 정리해 드려요. 보험료를 줄일 수 있는지도 함께 봐요.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <p>더 궁금한 점은 상담 때 편하게 물어보세요.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>조회와 상담에 정말 비용이 없나요?<span class="pm" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="#1b4ddb" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+          <div class="ans"><p>네. 보험금 조회, 청구 안내, 보장분석 모두 무료예요. 찾은 보험금에서 수수료를 떼지 않아요.</p></div>
+        </details>
+        <details>
+          <summary>오래전 진료도 청구할 수 있나요?<span class="pm" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="#1b4ddb" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+          <div class="ans"><p>보험금 청구권은 보험사고가 발생한 날부터 3년 동안 행사할 수 있어요(상법 제662조). 3년이 지나지 않았다면 지난 진료도 청구해 볼 수 있어요.</p></div>
+        </details>
+        <details>
+          <summary>상담 후 보험 가입을 권유하나요?<span class="pm" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="#1b4ddb" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+          <div class="ans"><p>권유하지 않아요. 보장분석 결과를 듣고 그대로 둘지, 보완할지는 직접 정하시면 돼요. 결과만 받아 보셔도 괜찮아요.</p></div>
+        </details>
+        <details>
+          <summary>보험증권이 없어도 되나요?<span class="pm" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="#1b4ddb" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+          <div class="ans"><p>괜찮아요. 가입한 보험사 이름만 기억나도 충분해요. 가입 내역을 찾는 방법부터 같이 안내해 드려요.</p></div>
+        </details>
+        <details>
+          <summary>연락은 언제, 어떻게 오나요?<span class="pm" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="#1b4ddb" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+          <div class="ans"><p>신청 후 영업일 기준 1일 안에 남겨 주신 번호로 전화드려요. 통화가 어려우면 편한 시간을 말씀해 주세요.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="final-title">
+    <div class="wrap">
+      <h2 id="final-title">내 보험금,<br>아직 남아 있을지 몰라요</h2>
+      <p>수수료 없이 조회하고, 청구까지 도와드려요.</p>
+      <a class="btn" href="#apply">무료 조회 신청하기</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <ul>
+      <li>보험금 지급 여부와 금액은 가입한 상품의 약관과 보험사 심사 결과에 따라 달라질 수 있습니다.</li>
+      <li>싹딜은 보험금 청구에 필요한 정보와 절차를 안내하며, 보험금 지급을 보장하지 않습니다.</li>
+      <li>보험 가입 시 보험사 인수 기준에 따라 가입이 거절되거나 보험료가 달라질 수 있습니다.</li>
+      <li>보험계약자가 기존 계약을 해지하고 새 계약을 체결하면 보험 인수가 거절되거나 보험료가 오르는 등 불이익이 생길 수 있습니다.</li>
+    </ul>
+    <p>© 싹딜</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <a class="btn" href="#apply">놓친 보험금 무료 조회</a>
+</div>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+
+  var header = document.querySelector('.header');
+  var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 4); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Sticky CTA: hide while the form or the final CTA is on screen
+  var sticky = document.getElementById('sticky');
+  var formCard = document.getElementById('apply');
+  var finalSec = document.querySelector('.final');
+  if ('IntersectionObserver' in window) {
+    var seen = new Map();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
+      var anyVisible = Array.from(seen.values()).some(Boolean);
+      var pastHero = window.scrollY > 200;
+      sticky.classList.toggle('is-on', !anyVisible && pastHero);
+    });
+    io.observe(formCard); io.observe(finalSec);
+    window.addEventListener('scroll', function () {
+      var anyVisible = Array.from(seen.values()).some(Boolean);
+      sticky.classList.toggle('is-on', !anyVisible && window.scrollY > 200);
+    }, { passive: true });
+  }
+
+  // Checklist
+  var boxes = Array.from(document.querySelectorAll('#check-list input'));
+  var msg = document.getElementById('check-msg');
+  var picked = document.getElementById('picked');
+  function updateChecks() {
+    var on = boxes.filter(function (b) { return b.checked; });
+    if (!on.length) {
+      msg.innerHTML = '<strong>해당하는 항목을 골라 보세요</strong>고른 항목은 상담 신청서에 함께 전달돼요.';
+      picked.classList.remove('is-on'); picked.textContent = '';
+      return;
+    }
+    msg.innerHTML = '<strong><span class="count">' + on.length + '개</span> 해당돼요</strong>받지 않은 보험금이 있는지 확인해 보세요.';
+    picked.innerHTML = '<b>함께 전달돼요</b> · ' + on.map(function (b) { return b.value; }).join(', ');
+    picked.classList.add('is-on');
+  }
+  boxes.forEach(function (b) { b.addEventListener('change', updateChecks); });
+
+  // Terms toggle
+  var termsBtn = document.getElementById('terms-btn');
+  var terms = document.getElementById('terms');
+  termsBtn.addEventListener('click', function () {
+    var open = terms.classList.toggle('is-open');
+    termsBtn.setAttribute('aria-expanded', String(open));
+    termsBtn.textContent = open ? '닫기' : '보기';
+  });
+
+  // Inputs
+  var form = document.getElementById('apply-form');
+  var name = document.getElementById('f-name');
+  var birth = document.getElementById('f-birth');
+  var phone = document.getElementById('f-phone');
+  var agree = document.getElementById('f-agree');
+
+  birth.addEventListener('input', function () { birth.value = birth.value.replace(/\D/g, '').slice(0, 6); });
+  phone.addEventListener('input', function () {
+    var d = phone.value.replace(/\D/g, '').slice(0, 11);
+    if (d.length > 7) d = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    else if (d.length > 3) d = d.slice(0, 3) + '-' + d.slice(3);
+    phone.value = d;
+  });
+
+  function validBirth(v) {
+    if (!/^\d{6}$/.test(v)) return false;
+    var m = +v.slice(2, 4), d = +v.slice(4, 6);
+    return m >= 1 && m <= 12 && d >= 1 && d <= 31;
+  }
+  var rules = {
+    name: function () { return name.value.trim().length >= 2; },
+    birth: function () { return validBirth(birth.value); },
+    phone: function () { return /^01[016789]-\d{3,4}-\d{4}$/.test(phone.value); },
+    agree: function () { return agree.checked; }
+  };
+  var inputs = { name: name, birth: birth, phone: phone, agree: agree };
+  function setError(key, bad) {
+    var field = form.querySelector('[data-field="' + key + '"]');
+    field.classList.toggle('has-error', bad);
+    var el = inputs[key];
+    if (bad) { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', 'e-' + key); }
+    else { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
+  }
+  Object.keys(inputs).forEach(function (k) {
+    var ev = k === 'agree' ? 'change' : 'input';
+    inputs[k].addEventListener(ev, function () {
+      if (form.querySelector('[data-field="' + k + '"]').classList.contains('has-error')) setError(k, !rules[k]());
+    });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var first = null;
+    Object.keys(rules).forEach(function (k) {
+      var bad = !rules[k]();
+      setError(k, bad);
+      if (bad && !first) first = inputs[k];
+    });
+    if (first) { first.focus(); return; }
+    // 체험용: 실제로 저장·전송하지 않음
+    formCard.classList.add('is-done');
+    document.getElementById('form-done').focus();
+  });
+})();
+</script>
+</body>
+</html>
