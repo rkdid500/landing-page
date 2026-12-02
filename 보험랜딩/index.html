@@ -124,37 +124,16 @@
   .lead .b { color: var(--blue); font-weight: 700; }
   .lead strong { color: var(--ink); }
 
-  /* ---------- Bubbles ---------- */
-  .sec.sec-think { padding-bottom: 40px; }
-  .think { display: grid; gap: 32px; }
-  .think .head { margin-bottom: 0; }
-  .bubbles { display: grid; gap: 12px; }
-  .bubble input { position: absolute; opacity: 0; pointer-events: none; }
-  .bubble label {
-    position: relative; display: flex; align-items: center; gap: 12px;
-    width: fit-content; max-width: 100%; padding: 12px 18px 12px 12px;
-    background: #fff; border: 1.5px solid #edf0f5; border-radius: 22px;
-    box-shadow: 0 2px 4px rgba(11,27,46,.03), 0 14px 34px rgba(11,27,46,.08);
-    cursor: pointer; transition: border-color .2s, box-shadow .2s, transform .2s var(--ease), background-color .2s;
-  }
-  .bubble:nth-child(even) label { margin-left: auto; }
-  .bubble label:hover { transform: translateY(-2px); }
-  .bubble .em { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--sky); display: grid; place-items: center; }
-  .bubble .em img { width: 36px; height: 36px; }
-  .bubble .txt { font-size: 15.5px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; }
-  .bubble .tick { position: absolute; top: -8px; right: -8px; width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .25s var(--ease); box-shadow: 0 6px 14px rgba(47,107,255,.4); }
-  .bubble .tick .ico { width: 14px; height: 14px; }
-  .bubble input:checked + label { border-color: var(--blue); background: var(--blue-soft); }
-  .bubble input:checked + label .em { background: #fff; }
-  .bubble input:checked + label .tick { opacity: 1; transform: none; }
-  .bubble input:focus-visible + label { outline: 3px solid var(--blue); outline-offset: 2px; }
-  .think-hint { margin-top: 16px; display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13.5px; font-weight: 600; }
-  .think-hint .ico { width: 16px; height: 16px; color: var(--blue); }
-  .think-result { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 56px; padding: 14px 14px 14px 20px; border-radius: 18px; background: var(--blue-soft); border: 1.5px solid #d3e1ff; }
-  .think-result p { color: var(--ink-2); font-size: 14.5px; font-weight: 600; line-height: 1.45; }
-  .think-result p b { color: var(--ink); font-size: 16.5px; }
-  .think-result p .n { color: var(--blue); }
-  .think-result a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--blue); color: #fff; font-weight: 800; font-size: 15px; }
+  /* ---------- Cases: 놓치기 쉬운 순간 ---------- */
+  .cases { display: grid; gap: 12px; }
+  .case { position: relative; display: grid; grid-template-columns: 52px 1fr; align-content: start; gap: 2px 14px; padding: 18px 18px 0; border-radius: var(--r-l); background: #fff; border: 1px solid var(--line); overflow: hidden; transition: box-shadow .25s, transform .25s var(--ease); }
+  .case:hover { box-shadow: 0 16px 34px rgba(22,62,168,.1); }
+  .case .art { grid-row: span 2; width: 52px; height: 52px; border-radius: 16px; background: var(--sky); display: grid; place-items: center; }
+  .case .art img { width: 40px; height: 40px; }
+  .case .cat { align-self: end; color: var(--blue); font-size: 13px; font-weight: 800; }
+  .case q { quotes: none; font-size: 16px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; }
+  .case .ans { grid-column: 1 / -1; align-self: end; display: flex; align-items: center; gap: 8px; margin: 16px -18px 0; padding: 12px 18px; background: var(--blue-soft); border-top: 1px dashed #c9d9ff; color: var(--blue-deep); font-size: 14px; font-weight: 700; line-height: 1.45; }
+  .case .ans .ico { flex: none; width: 16px; height: 16px; color: var(--blue); }
 
   /* ---------- Why: 숫자 강조 ---------- */
   .why { display: grid; gap: 12px; }
@@ -227,9 +206,6 @@
   .form-card { padding: 26px 20px 22px; border-radius: var(--r-xl); background: #fff; color: var(--ink); box-shadow: 0 30px 70px rgba(10,30,90,.35); }
   .form-card h3 { font-size: 21px; font-weight: 800; letter-spacing: -.04em; }
   .form-card .sub { margin-top: 4px; color: var(--muted); font-size: 14px; }
-  .picked { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--blue-soft); color: var(--blue-d); font-size: 13.5px; line-height: 1.55; }
-  .picked.on { display: block; }
-  .picked b { color: var(--ink); }
   .fields { display: grid; gap: 14px; margin-top: 18px; }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .field label, .field .label { display: block; margin-bottom: 6px; color: var(--ink-2); font-size: 14px; font-weight: 700; }
@@ -331,6 +307,9 @@
     .js .steps .step::before { clip-path: inset(0 0 100% 0); transition: clip-path 1s var(--ease) .5s; }
     .js .steps.in .step::before { clip-path: inset(0 0 0 0); }
     .hero-chip b { animation: chip 2.8s ease-in-out infinite; }
+    .js .case.rv .ans { opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--d, 0s) + .35s); }
+    .js .case.rv.in .ans { opacity: 1; transform: none; }
+    .case .art img { animation: bob 3.6s ease-in-out infinite; animation-delay: var(--bd, 0s); }
   }
   @keyframes bob { 50% { transform: translateY(-7px); } }
   @keyframes shine { 0% { left: -60%; } 45%, 100% { left: 130%; } }
@@ -344,20 +323,19 @@
     .wrap { padding: 0 32px; }
     .top-in { height: 68px; }
     .sec { padding: 104px 0; }
-    .sec.sec-think { padding-bottom: 56px; }
     .h2 { font-size: 38px; }
     .lead { font-size: 17px; }
     .head { margin-bottom: 52px; }
     .hero-in { padding-top: 48px; padding-bottom: 80px; }
     .hero-cta, .benefit-cta .btn { width: auto; min-width: 300px; }
     .hero-points { max-width: 460px; }
-    .bubble .txt { font-size: 17px; }
-    .bubble label { padding: 14px 24px 14px 14px; }
     .why { grid-template-columns: 1.1fr 1fr; grid-template-rows: auto auto; gap: 16px; }
     .why-big { grid-row: span 2; display: flex; flex-direction: column; justify-content: flex-end; min-height: 320px; padding: 32px 30px; }
     .why-big img { width: 150px; height: 150px; right: 24px; top: 24px; }
     .why-big .num { font-size: 88px; }
     .benefits { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .cases { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .case q { font-size: 17px; }
     .benefit { grid-template-columns: 1fr; padding: 28px 24px; }
     .benefit img { order: -1; width: 100px; height: 100px; }
     .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -379,19 +357,13 @@
   @media (min-width: 1024px) {
     .wrap { padding: 0 40px; }
     .sec { padding: 128px 0; }
-    .sec.sec-think { padding-bottom: 72px; }
     .h2 { font-size: 44px; line-height: 1.26; }
     .hero-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 104px; }
     .result { justify-self: end; max-width: 440px; }
     .result-card { padding: 24px 22px 18px; }
     .result-float { width: 120px; height: 120px; right: -34px; top: -44px; }
     .result-coin { display: block; width: 104px; left: -48px; }
-    .think { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
-    .think .head { text-align: left; }
-    .bubble:nth-child(4n+1) label { margin-left: 0; }
-    .bubble:nth-child(4n+2) label { margin-left: 80px; }
-    .bubble:nth-child(4n+3) label { margin-left: 24px; }
-    .bubble:nth-child(4n+4) label { margin-left: 104px; }
+    .cases { grid-template-columns: repeat(3, 1fr); }
     .apply-in { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 72px; align-items: center; }
     .form-card { padding: 34px 32px 28px; }
   }
@@ -402,7 +374,6 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-  <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11V6a2 2 0 1 1 4 0v5m0-1a2 2 0 1 1 4 0v2m-8-1.5a2 2 0 1 0-4 0V14a7 7 0 0 0 7 7h1a6 6 0 0 0 6-6v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
@@ -474,29 +445,22 @@
     </div>
   </section>
 
-  <!-- 공감 -->
-  <section class="sec sky sec-think" aria-labelledby="think-title">
-    <div class="wrap think">
+  <!-- 놓치기 쉬운 순간 (보여주기용) -->
+  <section class="sec sky" aria-labelledby="case-title">
+    <div class="wrap">
       <div class="head">
-        <span class="eyebrow">이런 분께 필요해요</span>
-        <h2 class="h2" id="think-title">혹시 이런 생각,<br><span class="b">해 보셨어요?</span></h2>
-        <p class="lead">하나라도 해당되면,<br><span class="b">지금이 숨은 보험금 찾을 때예요.</span></p>
-        <p class="think-hint"><svg class="ico"><use href="#i-tap"/></svg>해당하는 말풍선을 눌러 보세요</p>
+        <span class="eyebrow">놓치기 쉬운 순간</span>
+        <h2 class="h2" id="case-title">이런 적 있다면,<br><span class="b">보험금이 남아 있을 수 있어요</span></h2>
+        <p class="lead">하나라도 해당되면, 지금 확인해 보세요.</p>
       </div>
-      <div>
-        <ul class="bubbles" id="bubbles">
-          <li class="bubble"><input type="checkbox" id="b1" value="소액 통원·약제비"><label for="b1"><span class="em"><img src="assets/3d/receipt.webp" alt="" width="36" height="36"></span><span class="txt">“병원비 몇만 원, 귀찮아서 청구 안 했어요.”</span><span class="tick" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></label></li>
-          <li class="bubble"><input type="checkbox" id="b2" value="치과 치료"><label for="b2"><span class="em"><img src="assets/3d/tooth.webp" alt="" width="36" height="36"></span><span class="txt">“치과 치료비도 보험이 되나요?”</span><span class="tick" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></label></li>
-          <li class="bubble"><input type="checkbox" id="b3" value="검진 중 용종 제거"><label for="b3"><span class="em"><img src="assets/3d/stethoscope.webp" alt="" width="36" height="36"></span><span class="txt">“검진 때 용종 뗀 것도 받을 수 있대요.”</span><span class="tick" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></label></li>
-          <li class="bubble"><input type="checkbox" id="b4" value="입원·수술"><label for="b4"><span class="em"><img src="assets/3d/bed.webp" alt="" width="36" height="36"></span><span class="txt">“입원했을 때 실손만 받고 끝냈어요.”</span><span class="tick" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></label></li>
-          <li class="bubble"><input type="checkbox" id="b5" value="부모님이 든 보험"><label for="b5"><span class="em"><img src="assets/3d/family.webp" alt="" width="36" height="36"></span><span class="txt">“부모님이 들어 준 보험, 뭐가 있는지 몰라요.”</span><span class="tick" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></label></li>
-          <li class="bubble"><input type="checkbox" id="b6" value="잊고 있던 오래된 보험"><label for="b6"><span class="em"><img src="assets/3d/folder.webp" alt="" width="36" height="36"></span><span class="txt">“오래전에 든 보험, 아직 살아 있을까요?”</span><span class="tick" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span></label></li>
-        </ul>
-        <div class="think-result" aria-live="polite">
-          <p id="think-msg"><b>말풍선을 눌러 보세요</b><br>고른 내용은 상담 신청서에 함께 전달돼요.</p>
-          <a href="#apply">상담 신청</a>
-        </div>
-      </div>
+      <ul class="cases">
+        <li class="case"><span class="art"><img src="assets/3d/receipt.webp" alt="" width="40" height="40"></span><span class="cat">통원·약제비</span><q>병원비 몇만 원, 귀찮아서 청구 안 했어요</q><p class="ans"><svg class="ico"><use href="#i-check"/></svg>소액 통원비도 3년 안이면 청구할 수 있어요</p></li>
+        <li class="case"><span class="art"><img src="assets/3d/tooth.webp" alt="" width="40" height="40"></span><span class="cat">치과 치료비</span><q>치과 치료비도 보험이 되는지 몰랐어요</q><p class="ans"><svg class="ico"><use href="#i-check"/></svg>가입한 상품에 따라 보장될 수 있어요</p></li>
+        <li class="case"><span class="art"><img src="assets/3d/stethoscope.webp" alt="" width="40" height="40"></span><span class="cat">수술비</span><q>건강검진 때 용종을 뗐어요</q><p class="ans"><svg class="ico"><use href="#i-check"/></svg>용종 제거도 수술비 보장 대상일 수 있어요</p></li>
+        <li class="case"><span class="art"><img src="assets/3d/bed.webp" alt="" width="40" height="40"></span><span class="cat">입원·수술비</span><q>입원했을 때 실손만 받고 끝냈어요</q><p class="ans"><svg class="ico"><use href="#i-check"/></svg>다른 보험의 입원·수술비도 확인해 보세요</p></li>
+        <li class="case"><span class="art"><img src="assets/3d/family.webp" alt="" width="40" height="40"></span><span class="cat">가족이 든 보험</span><q>부모님이 들어 준 보험, 뭐가 있는지 몰라요</q><p class="ans"><svg class="ico"><use href="#i-check"/></svg>내 이름으로 된 보험부터 같이 찾아 드려요</p></li>
+        <li class="case"><span class="art"><img src="assets/3d/folder.webp" alt="" width="40" height="40"></span><span class="cat">만기·휴면 보험금</span><q>오래전에 든 보험, 아직 남아 있을까요?</q><p class="ans"><svg class="ico"><use href="#i-check"/></svg>찾아가지 않은 보험금이 남아 있을 수 있어요</p></li>
+      </ul>
     </div>
   </section>
 
@@ -578,7 +542,6 @@
         <form id="apply-form" novalidate>
           <h3>숨은 보험금 상담 신청</h3>
           <p class="sub">남겨 주시면 담당자가 전화로 안내해 드려요.</p>
-          <div class="picked" id="picked" aria-live="polite"></div>
           <div class="fields">
             <div class="field" data-f="name">
               <label for="f-name">성함</label>
@@ -668,7 +631,7 @@
   /* 동적 요소: 스크롤 등장, 숫자 카운트, 결과 카드 순환 강조 */
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var groups = [
-    ['.sec .head', ''], ['.benefit', ''], ['.benefit-cta', ''], ['.bubble', 'alt'], ['.think-result', ''],
+    ['.sec .head', ''], ['.benefit', ''], ['.benefit-cta', ''], ['.case', ''],
     ['.why-big', 'rv-z'], ['.why-item', 'rv-r'], ['.step', ''], ['.faq details', ''], ['.form-card', 'rv-r']
   ];
   var targets = [];
@@ -681,7 +644,7 @@
       targets.push(n);
     });
   });
-  Array.prototype.forEach.call(document.querySelectorAll('.benefit img, .why-item .art img, .step .dot img'), function (n, i) {
+  Array.prototype.forEach.call(document.querySelectorAll('.case .art img, .benefit img, .why-item .art img, .step .dot img'), function (n, i) {
     n.style.setProperty('--bd', (i % 3 * 0.5) + 's');
   });
   var steps = document.querySelector('.steps'); if (steps) targets.push(steps);
@@ -736,24 +699,6 @@
     });
   }
   var phoneOk = function (v) { return /^01[016789]-\d{3,4}-\d{4}$/.test(v); };
-
-  // 말풍선 선택
-  var boxes = Array.prototype.slice.call(document.querySelectorAll('#bubbles input'));
-  var msg = document.getElementById('think-msg');
-  var picked = document.getElementById('picked');
-  boxes.forEach(function (b) {
-    b.addEventListener('change', function () {
-      var on = boxes.filter(function (x) { return x.checked; });
-      if (!on.length) {
-        msg.innerHTML = '<b>말풍선을 눌러 보세요</b><br>고른 내용은 상담 신청서에 함께 전달돼요.';
-        picked.classList.remove('on'); picked.textContent = '';
-        return;
-      }
-      msg.innerHTML = '<b><span class="n">' + on.length + '개</span> 해당돼요</b><br>받지 않은 보험금이 있는지 확인해 보세요.';
-      picked.innerHTML = '<b>함께 전달돼요</b> · ' + on.map(function (x) { return x.value; }).join(', ');
-      picked.classList.add('on');
-    });
-  });
 
   // 약관 보기
   var tb = document.getElementById('terms-btn'), terms = document.getElementById('terms');
