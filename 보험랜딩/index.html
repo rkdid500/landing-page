@@ -153,6 +153,7 @@
   .noti[data-p="2"] { opacity: .5; transform: translateY(140px) scale(.88); z-index: 1; }
   .noti[data-p="out"] { opacity: 0; transform: translateY(-46px) scale(1.03); z-index: 4; }
   .stack-wrap { position: relative; }
+  .br-pc { display: none; }
   .stack-nav { position: absolute; z-index: 6; top: calc(100% - 22px); width: 36px; height: 36px; margin-top: -18px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--blue); box-shadow: 0 6px 16px rgba(22,62,168,.18), 0 0 0 1px rgba(47,107,255,.08); display: grid; place-items: center; cursor: pointer; transition: transform .2s var(--ease), background-color .2s, opacity .2s; }
   .stack-nav::before { content: ""; position: absolute; inset: -6px; }
   .stack-nav svg { width: 18px; height: 18px; }
@@ -404,22 +405,26 @@
     .benefit { gap: 88px; }
     .benefit .pic { border-radius: 44px; }
     .benefit h3 { font-size: 40px; }
-    .cases-in { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+    .cases-in { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; }
     .cases-in .head { text-align: left; }
-    .stack-wrap { max-width: 540px; }
-    .stack-nav { width: 44px; height: 44px; margin-top: -22px; }
-    .stack-nav.prev { left: calc(50% - 108px); }
-    .stack-nav.next { right: calc(50% - 108px); }
-    .stack-nav svg { width: 20px; height: 20px; }
-    .stack { height: 304px; }
-    .noti { height: 144px; grid-template-columns: 68px 1fr; padding: 0 26px; }
-    .noti .art { width: 68px; height: 68px; border-radius: 20px; }
-    .noti .art img { width: 50px; height: 50px; }
-    .noti .cat { font-size: 14px; }
-    .noti .t { font-size: 20.5px; }
-    .noti .a { font-size: 17px; }
-    .noti[data-p="1"] { transform: translateY(90px) scale(.94); }
-    .noti[data-p="2"] { transform: translateY(158px) scale(.88); }
+    .cases-in .h2 { font-size: 54px; line-height: 1.22; }
+    .cases-in .lead { margin-top: 22px; font-size: 19px; }
+    .br-pc { display: inline; }
+    .stack-wrap { max-width: 620px; }
+    .stack-nav { width: 52px; height: 52px; margin-top: -26px; }
+    .stack-nav.prev { left: calc(50% - 120px); }
+    .stack-nav.next { right: calc(50% - 120px); }
+    .stack-nav svg { width: 22px; height: 22px; }
+    .stack-dots { min-height: 52px; margin-top: 18px; }
+    .stack { height: 384px; }
+    .noti { height: 180px; grid-template-columns: 92px 1fr; column-gap: 22px; padding: 0 34px; border-radius: 32px; }
+    .noti .art { width: 92px; height: 92px; border-radius: 26px; }
+    .noti .art img { width: 68px; height: 68px; }
+    .noti .cat { font-size: 16px; }
+    .noti .t { margin-top: 2px; font-size: 25px; }
+    .noti .a { margin-top: 6px; font-size: 19.5px; }
+    .noti[data-p="1"] { transform: translateY(112px) scale(.94); }
+    .noti[data-p="2"] { transform: translateY(198px) scale(.88); }
     .why { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: 1fr auto auto 1fr; gap: 20px 48px; align-items: center; }
     .why-big { grid-column: 1; grid-row: 1 / 5; padding: 0; }
     .why-big img { width: 330px; }
@@ -513,7 +518,7 @@
     <div class="wrap cases-in">
       <div class="head">
         <span class="eyebrow">놓치기 쉬운 순간</span>
-        <h2 class="h2" id="case-title">이런 적 있다면,<br><span class="b">보험금이 남아 있을 수 있어요</span></h2>
+        <h2 class="h2" id="case-title">이런 적 있다면,<br><span class="b">보험금이 남아<br class="br-pc"> 있을 수 있어요</span></h2>
         <p class="lead">하나라도 해당되면, 지금 확인해 보세요.</p>
       </div>
       <div class="stack-wrap">
