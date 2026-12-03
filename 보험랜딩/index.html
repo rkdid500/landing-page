@@ -760,13 +760,13 @@
     if (calm) { stack.classList.add('static'); notis.forEach(function (n) { n.removeAttribute('aria-hidden'); }); }
     else {
       lay();
-      // 자동으로 넘김 + 이전/다음 버튼 (누른 뒤 잠시 자동 넘김 멈춤)
-      var sec = stack.closest('section'), lastTap = 0;
+      // PC: 자동으로 넘김 + 버튼 / 모바일: 버튼으로만 넘김
+      var sec = stack.closest('section'), lastTap = 0, mob = window.matchMedia('(max-width: 767px)');
       var step = function (d) { lastTap = Date.now(); go((cur + d + N) % N, d > 0); };
       sec.querySelector('.stack-nav.prev').addEventListener('click', function () { step(-1); });
       sec.querySelector('.stack-nav.next').addEventListener('click', function () { step(1); });
       setInterval(function () {
-        if (document.hidden || Date.now() - lastTap < 4000) return;
+        if (document.hidden || mob.matches || Date.now() - lastTap < 4000) return;
         go((cur + 1) % N, true);
       }, 2400);
     }
