@@ -46,6 +46,11 @@
     background: var(--white); color: var(--ink);
     font-family: var(--font); font-size: 16px; line-height: 1.6; letter-spacing: -.02em;
     word-break: keep-all; overflow-wrap: break-word; overflow-x: clip;
+  }
+  p, li, .ans, h3 { text-wrap: pretty; }
+  .hero-sub, .lead, .benefit p, .step p, .why-item p, .why-big p, .ans, .result-note, .foot li { text-wrap: balance; }
+  .nw { white-space: nowrap; }
+  body {
     -webkit-font-smoothing: antialiased;
     padding-bottom: var(--bar-h);
   }
@@ -439,7 +444,7 @@
               <li class="rowi"><span class="art"><img src="assets/3d/tooth.webp" alt="" width="36" height="36"></span><span class="nm">치과 치료비<small>크라운 치료</small></span><span class="tag chk">확인 필요</span></li>
               <li class="rowi"><span class="art"><img src="assets/3d/folder.webp" alt="" width="36" height="36"></span><span class="nm">만기·휴면 보험금<small>오래전 가입한 보험</small></span><span class="tag chk">확인 필요</span></li>
             </ul>
-            <p class="result-note">※ 이해를 돕기 위한 예시이며, 실제 결과는 가입 내역과 약관에 따라 달라요.</p>
+            <p class="result-note">※ 이해를 돕기 위한 예시이며,<br>실제 결과는 가입 내역과 약관에 따라 달라요.</p>
           </div>
         </div>
       </div>
@@ -499,14 +504,14 @@
       <div class="head">
         <span class="eyebrow">보험금, 왜 놓칠까요?</span>
         <h2 class="h2" id="why-title">받을 수 있는데<br><span class="b">못 받는 이유</span></h2>
-        <p class="lead">보험금은 <strong>직접 청구해야</strong> 나와요. 보험사가 먼저 알려 주지 않아요.</p>
+        <p class="lead">보험금은 <strong>직접 청구해야</strong> 나와요.<br>보험사가 먼저 알려 주지 않아요.</p>
       </div>
       <div class="why">
         <article class="why-big">
           <img src="assets/3d/big-time.webp" alt="" width="260" height="260" loading="lazy">
           <p class="k">보험금 청구 가능 기간</p>
           <p class="num">3<small>년</small></p>
-          <p>보험금은 사고일부터 3년 안에 청구할 수 있어요(상법 제662조). 기한을 몰라 그냥 넘기는 경우가 많아요.</p>
+          <p>보험금은 사고일부터 3년 안에 청구할 수 <span class="nw">있어요(상법 제662조).</span><br>기한을 몰라 그냥 넘기는 경우가 많아요.</p>
         </article>
         <article class="why-item">
           <span class="art"><img src="assets/3d/clipboard.webp" alt="" width="60" height="60"></span>
@@ -526,10 +531,10 @@
       <div class="head">
         <span class="eyebrow">진행 과정</span>
         <h2 class="h2" id="step-title">신청부터 청구까지,<br><span class="b">딱 3단계</span></h2>
-        <p class="lead">상담만 받아 보셔도 괜찮아요. 청구할지는 직접 정하시면 돼요.</p>
+        <p class="lead">상담만 받아 보셔도 괜찮아요.<br>청구할지는 직접 정하시면 돼요.</p>
       </div>
       <ol class="steps">
-        <li class="step"><div class="card"><span class="dot"><img src="assets/3d/phone.webp" alt="" width="62" height="62"></span><div class="top"><span class="no">STEP 1</span><span class="when">지금</span></div><h3>상담 신청</h3><p>성함과 연락처만 남겨 주세요. 1분이면 끝나요.</p></div></li>
+        <li class="step"><div class="card"><span class="dot"><img src="assets/3d/phone.webp" alt="" width="62" height="62"></span><div class="top"><span class="no">STEP 1</span><span class="when">지금</span></div><h3>상담 신청</h3><p>성함과 연락처만 남겨 주세요.<br>1분이면 끝나요.</p></div></li>
         <li class="step"><div class="card"><span class="dot"><img src="assets/3d/chat.webp" alt="" width="62" height="62"></span><div class="top"><span class="no">STEP 2</span><span class="when">신청 후 1일 안에</span></div><h3>가입·진료 내역 확인</h3><p>담당자가 전화로 가입한 보험과 최근 진료 내역을 같이 봐요.</p></div></li>
         <li class="step"><div class="card"><span class="dot"><img src="assets/3d/coins.webp" alt="" width="62" height="62"></span><div class="top"><span class="no">STEP 3</span><span class="when">상담 중</span></div><h3>청구 대행</h3><p>받을 보험금이 있으면 서류 준비부터 접수까지 수수료 없이 대신 진행해 드려요.</p></div></li>
       </ol>
@@ -544,11 +549,11 @@
         <h2 class="h2" id="faq-title">신청 전에 <span class="b">궁금한 점</span></h2>
       </div>
       <div class="faq">
-        <details><summary><span class="q">Q</span><span class="t">상담과 청구 대행에 정말 비용이 없나요?</span><svg class="pm"><use href="#i-plus"/></svg></summary><div class="ans">네. 숨은 보험금 상담과 청구 대행 모두 수수료가 없고, 보험 보장 분석도 무료예요. 찾은 보험금은 그대로 고객님 몫이에요.</div></details>
-        <details><summary><span class="q">Q</span><span class="t">오래전 진료도 청구할 수 있나요?</span><svg class="pm"><use href="#i-plus"/></svg></summary><div class="ans">보험금 청구권은 보험사고가 발생한 날부터 3년 동안 행사할 수 있어요(상법 제662조). 3년이 지나지 않았다면 지난 진료도 청구해 볼 수 있어요.</div></details>
-        <details><summary><span class="q">Q</span><span class="t">상담 후 보험 가입을 권유하나요?</span><svg class="pm"><use href="#i-plus"/></svg></summary><div class="ans">권유하지 않아요. 보장 분석 결과를 듣고 그대로 둘지, 보완할지는 직접 정하시면 돼요.</div></details>
-        <details><summary><span class="q">Q</span><span class="t">보험증권이 없어도 되나요?</span><svg class="pm"><use href="#i-plus"/></svg></summary><div class="ans">괜찮아요. 가입한 보험사 이름만 기억나도 충분해요. 가입 내역 찾는 방법부터 같이 안내해 드려요.</div></details>
-        <details><summary><span class="q">Q</span><span class="t">연락은 언제, 어떻게 오나요?</span><svg class="pm"><use href="#i-plus"/></svg></summary><div class="ans">신청 후 영업일 기준 1일 안에 남겨 주신 번호로 전화드려요. 통화가 어려우면 편한 시간을 말씀해 주세요.</div></details>
+        <details><summary><span class="q">Q</span><span class="t">상담과 청구 대행에 정말 비용이 없나요?</span><svg class="pm"><use href="#i-plus"/></svg></summary><div class="ans">네, 숨은 보험금 상담과 청구 대행 모두 수수료가 없고, 보험 보장 분석도 무료예요.<br>찾은 보험금은 그대로 고객님 몫이에요.</div></details>
+        <details><summary><span class="q">Q</span><span class="t">오래전 진료도 청구할 수 있나요?</span><svg class="pm"><use href="#i-plus"/></svg></summary><div class="ans">보험금 청구권은 보험사고가 발생한 날부터 3년 동안 행사할 수 <span class="nw">있어요(상법 제662조).</span><br>3년이 지나지 않았다면 지난 진료도 <span class="nw">청구해 볼 수 있어요.</span></div></details>
+        <details><summary><span class="q">Q</span><span class="t">상담 후 보험 가입을 권유하나요?</span><svg class="pm"><use href="#i-plus"/></svg></summary><div class="ans">권유하지 않아요.<br>보장 분석 결과를 듣고 그대로 둘지, 보완할지는 직접 정하시면 돼요.</div></details>
+        <details><summary><span class="q">Q</span><span class="t">보험증권이 없어도 되나요?</span><svg class="pm"><use href="#i-plus"/></svg></summary><div class="ans">괜찮아요.<br>가입한 보험사 이름만 기억나도 충분해요.<br>가입 내역 찾는 방법부터 같이 안내해 드려요.</div></details>
+        <details><summary><span class="q">Q</span><span class="t">연락은 언제, 어떻게 오나요?</span><svg class="pm"><use href="#i-plus"/></svg></summary><div class="ans">신청 후 영업일 기준 1일 안에 남겨 주신 번호로 전화드려요.<br>통화가 어려우면 편한 시간을 말씀해 주세요.</div></details>
       </div>
     </div>
   </section>
