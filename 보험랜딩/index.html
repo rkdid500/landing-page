@@ -743,7 +743,7 @@
     var s = document.createElement('span'); metaB.textContent = ''; metaB.appendChild(s); metaB.appendChild(document.createTextNode('건')); count(s, 4, 1200);
   }, calm ? 0 : 700); }
 
-  // 사례 알림 카드: 다음 카드로 자동 넘김
+  // 사례 알림 카드: 버튼으로 다음/이전 카드
   var stack = document.getElementById('stack');
   if (stack) {
     var notis = Array.prototype.slice.call(stack.children), N = notis.length, cur = 0;
@@ -760,15 +760,11 @@
     if (calm) { stack.classList.add('static'); notis.forEach(function (n) { n.removeAttribute('aria-hidden'); }); }
     else {
       lay();
-      // PC: 자동으로 넘김 + 버튼 / 모바일: 버튼으로만 넘김
-      var sec = stack.closest('section'), lastTap = 0, mob = window.matchMedia('(max-width: 767px)');
-      var step = function (d) { lastTap = Date.now(); go((cur + d + N) % N, d > 0); };
+      // 이전/다음 버튼으로만 넘김
+      var sec = stack.closest('section');
+      var step = function (d) { go((cur + d + N) % N, d > 0); };
       sec.querySelector('.stack-nav.prev').addEventListener('click', function () { step(-1); });
       sec.querySelector('.stack-nav.next').addEventListener('click', function () { step(1); });
-      setInterval(function () {
-        if (document.hidden || mob.matches || Date.now() - lastTap < 4000) return;
-        go((cur + 1) % N, true);
-      }, 2400);
     }
   }
 
