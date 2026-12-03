@@ -743,7 +743,7 @@
     var s = document.createElement('span'); metaB.textContent = ''; metaB.appendChild(s); metaB.appendChild(document.createTextNode('건')); count(s, 4, 1200);
   }, calm ? 0 : 700); }
 
-  // 사례 알림 카드: 버튼으로 다음/이전 카드
+  // 사례 알림 카드: 자동 넘김 + 다음/이전 버튼
   var stack = document.getElementById('stack');
   if (stack) {
     var notis = Array.prototype.slice.call(stack.children), N = notis.length, cur = 0;
@@ -760,9 +760,13 @@
     if (calm) { stack.classList.add('static'); notis.forEach(function (n) { n.removeAttribute('aria-hidden'); }); }
     else {
       lay();
-      // 이전/다음 버튼으로만 넘김
-      var sec = stack.closest('section');
-      var step = function (d) { go((cur + d + N) % N, d > 0); };
+      // 자동으로 넘김 + 이전/다음 버튼 (버튼을 누르면 잠시 자동 넘김 멈춤)
+      var sec = stack.closest('section'), lastTap = 0;
+      var step = function (d) { lastTap = Date.now(); go((cur + d + N) % N, d > 0); };
+      setInterval(function () {
+        if (document.hidden || Date.now() - lastTap < 3000) return;
+        go((cur + 1) % N, true);
+      }, 1800);
       sec.querySelector('.stack-nav.prev').addEventListener('click', function () { step(-1); });
       sec.querySelector('.stack-nav.next').addEventListener('click', function () { step(1); });
     }
@@ -775,7 +779,7 @@
     else { var si = 0; stepEls[0].classList.add('on'); setInterval(function () {
       if (document.hidden) return;
       stepEls[si].classList.remove('on'); si = (si + 1) % stepEls.length; stepEls[si].classList.add('on');
-    }, 1200); }
+    }, 1800); }
   }
 
   var rows = document.querySelectorAll('.rowi'), ri = -1;
@@ -784,7 +788,7 @@
       if (document.hidden) return;
       if (ri >= 0) rows[ri].classList.remove('on');
       ri = (ri + 1) % rows.length; rows[ri].classList.add('on');
-    }, 1200);
+    }, 1800);
   }, 1800);
 
   function hyphen(el) {
