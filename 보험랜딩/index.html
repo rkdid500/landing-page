@@ -775,7 +775,7 @@
     else { var si = 0; stepEls[0].classList.add('on'); setInterval(function () {
       if (document.hidden) return;
       stepEls[si].classList.remove('on'); si = (si + 1) % stepEls.length; stepEls[si].classList.add('on');
-    }, 1800); }
+    }, 1200); }
   }
 
   var rows = document.querySelectorAll('.rowi'), ri = -1;
@@ -784,7 +784,7 @@
       if (document.hidden) return;
       if (ri >= 0) rows[ri].classList.remove('on');
       ri = (ri + 1) % rows.length; rows[ri].classList.add('on');
-    }, 1800);
+    }, 1200);
   }, 1800);
 
   function hyphen(el) {
