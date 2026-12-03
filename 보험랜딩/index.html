@@ -96,9 +96,9 @@
   .hero-sub { margin-top: 18px; color: var(--ink-2); font-size: 16.5px; line-height: 1.7; }
   .hero-sub strong { color: var(--ink); }
   .hero-cta { margin-top: 28px; }
-  .hero-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: 16px; }
-  .hero-points li { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px; border-radius: 16px; background: rgba(255,255,255,.8); text-align: center; font-size: 12.5px; color: var(--muted); font-weight: 600; line-height: 1.35; box-shadow: 0 4px 14px rgba(14,26,43,.05); }
-  .hero-points b { color: var(--ink); font-size: 15px; font-weight: 800; }
+  .hero-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; margin-top: 30px; }
+  .hero-points li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 20px 6px; border-radius: 22px; background: #fff; box-shadow: 0 10px 28px rgba(22,62,168,.08); text-align: center; font-size: 14px; color: var(--muted); font-weight: 600; line-height: 1.35; }
+  .hero-points b { color: var(--ink); font-size: 21px; letter-spacing: -.04em; font-weight: 800; }
   .hero-stage { position: relative; display: grid; justify-items: center; width: 100%; margin-top: 36px; }
   .hero-art { width: min(68vw, 300px); filter: drop-shadow(0 30px 40px rgba(22,62,168,.22)); }
 
@@ -337,7 +337,9 @@
     .hero-in { padding-top: 76px; padding-bottom: 96px; }
     .hero-sub { font-size: 18px; }
     .hero-cta, .benefit-cta .btn { width: auto; min-width: 320px; }
-    .hero-points { max-width: 480px; }
+    .hero-points { max-width: 640px; gap: 16px; margin-top: 40px; }
+    .hero-points li { padding: 28px 10px; border-radius: 26px; font-size: 16px; }
+    .hero-points b { font-size: 28px; }
     .hero-art { width: 340px; }
     .benefits { gap: 96px; }
     .benefit { grid-template-columns: 1fr 1fr; gap: 56px; }
@@ -431,7 +433,6 @@
         <p class="hero-chip"><b>상담 수수료 0원</b>숨은 보험금 찾기</p>
         <h1 id="hero-title"><span>놓친 보험금,</span><span class="b">찾아서 청구까지</span><span class="b">대신해 드려요</span></h1>
         <p class="hero-sub">청구하지 않은 <strong>숨은 보험금</strong>, 싹딜이 찾아 드리고<br>서류 준비부터 접수까지 대신 진행해 드려요.</p>
-        <a class="btn hero-cta" href="#apply"><svg class="ico"><use href="#i-search"/></svg>숨은 보험금 상담 신청</a>
         <ul class="hero-points" aria-label="상담 조건">
           <li><b>대행</b>청구까지</li>
           <li><b>0원</b>상담 수수료</li>
