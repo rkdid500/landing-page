@@ -152,6 +152,17 @@
   .noti[data-p="1"] { opacity: .96; transform: translateY(80px) scale(.94); z-index: 2; }
   .noti[data-p="2"] { opacity: .5; transform: translateY(140px) scale(.88); z-index: 1; }
   .noti[data-p="out"] { opacity: 0; transform: translateY(-46px) scale(1.03); z-index: 4; }
+  .stack-wrap { position: relative; }
+  .stack-nav { position: absolute; z-index: 6; top: calc(100% - 3.5px); width: 36px; height: 36px; margin-top: -18px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--blue); box-shadow: 0 6px 16px rgba(22,62,168,.18), 0 0 0 1px rgba(47,107,255,.08); display: grid; place-items: center; cursor: pointer; transition: transform .2s var(--ease), background-color .2s, opacity .2s; }
+  .stack-nav::before { content: ""; position: absolute; inset: -6px; }
+  .stack-nav svg { width: 18px; height: 18px; }
+  .stack-nav.prev { left: calc(50% - 96px); }
+  .stack-nav.next { right: calc(50% - 96px); }
+  .stack-nav:hover { background: var(--blue-soft, #e8efff); }
+  .stack-nav:active { transform: scale(.92); }
+  .stack-nav:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .stack-nav:disabled { opacity: .35; cursor: default; }
+  .stack.static ~ .stack-nav { display: none; }
   .stack-dots { display: flex; justify-content: center; gap: 6px; margin-top: 18px; }
   .stack-dots i { width: 7px; height: 7px; border-radius: 999px; background: #c9d6ee; transition: width .4s var(--ease), background-color .4s; }
   .stack-dots i.on { width: 22px; background: var(--blue); }
@@ -400,7 +411,11 @@
     .benefit h3 { font-size: 40px; }
     .cases-in { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
     .cases-in .head { text-align: left; }
-    .stack-wrap { max-width: 540px; }
+    .stack-wrap { max-width: 600px; padding: 0 30px; }
+    .stack-nav { top: 72px; width: 42px; height: 42px; margin-top: -21px; }
+    .stack-nav.prev { left: 0; }
+    .stack-nav.next { right: 0; }
+    .stack-nav svg { width: 20px; height: 20px; }
     .stack { height: 304px; }
     .noti { height: 144px; grid-template-columns: 68px 1fr; padding: 0 26px; }
     .noti .art { width: 68px; height: 68px; border-radius: 20px; }
@@ -516,6 +531,8 @@
           <li class="noti" style="--c:#2f6bff;--bg:#e8efff"><span class="art"><img src="assets/3d/folder.webp" alt="" width="40" height="40"></span><span class="cat">만기·휴면 보험금</span><span class="t">오래전에 든 보험, 아직 남았을까요?</span><span class="a">+ 안 찾아간 보험금이 있을 수 있어요</span></li>
         </ul>
         <div class="stack-dots" aria-hidden="true"></div>
+        <button type="button" class="stack-nav prev" aria-label="이전 사례"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="stack-nav next" aria-label="다음 사례"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
   </section>
@@ -758,12 +775,30 @@
         var n = Math.min(N - 1, Math.floor(prog * N));
         go(n, n > cur);
       };
-      var setMode = function () { sec.classList.toggle('scrolly', mq.matches); onScroll(); };
+      var prevB = sec.querySelector('.stack-nav.prev'), nextB = sec.querySelector('.stack-nav.next'), lastTap = 0;
+      var syncNav = function () {
+        var sc = sec.classList.contains('scrolly');
+        prevB.disabled = sc && cur === 0; nextB.disabled = sc && cur === N - 1;
+      };
+      var step = function (d) {
+        lastTap = Date.now();
+        if (sec.classList.contains('scrolly')) {
+          // 모바일: 해당 카드 위치까지 페이지를 스크롤 → 기존 스크롤 효과 그대로
+          var n = Math.max(0, Math.min(N - 1, cur + d));
+          var total = sec.offsetHeight - window.innerHeight;
+          var top = sec.getBoundingClientRect().top + window.scrollY + total * (n + 0.5) / N;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        } else { go((cur + d + N) % N, d > 0); }
+      };
+      prevB.addEventListener('click', function () { step(-1); });
+      nextB.addEventListener('click', function () { step(1); });
+      var _lay = lay; lay = function () { _lay(); syncNav(); };
+      var setMode = function () { sec.classList.toggle('scrolly', mq.matches); syncNav(); onScroll(); };
       setMode();
       if (mq.addEventListener) mq.addEventListener('change', setMode); else mq.addListener(setMode);
       window.addEventListener('scroll', onScroll, { passive: true });
       setInterval(function () {
-        if (document.hidden || sec.classList.contains('scrolly')) return;
+        if (document.hidden || sec.classList.contains('scrolly') || Date.now() - lastTap < 4000) return;
         go((cur + 1) % N, true);
       }, 2400);
     }
