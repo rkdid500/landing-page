@@ -48,7 +48,7 @@
     word-break: keep-all; overflow-wrap: break-word; overflow-x: clip;
   }
   p, li, .ans, h3 { text-wrap: pretty; }
-  .hero-sub, .lead, .benefit p, .step p, .why-item p, .why-big p, .ans, .result-note, .foot li { text-wrap: balance; }
+  .hero-sub, .lead, .benefit p, .step p, .why-item p, .why-big p, .ans, .result-note { text-wrap: balance; }
   .nw { white-space: nowrap; }
   body {
     -webkit-font-smoothing: antialiased;
@@ -270,11 +270,18 @@
   .form-card.is-done .done { display: block; }
 
   /* ---------- Footer ---------- */
-  .foot { padding: 40px 0 44px; background: var(--fill); color: var(--muted); font-size: 12.5px; line-height: 1.75; }
-  .foot img { height: 22px; width: auto; margin-bottom: 16px; }
-  .foot ul { display: grid; gap: 4px; margin-bottom: 16px; }
-  .foot li { position: relative; padding-left: 12px; }
-  .foot li::before { content: "·"; position: absolute; left: 2px; }
+  .foot { padding: 44px 0 48px; background: var(--fill); color: var(--muted); font-size: 13px; line-height: 1.7; }
+  .foot img { display: block; height: 30px; width: auto; }
+  .foot-tag { margin-top: 14px; color: var(--ink); font-size: 16px; font-weight: 800; line-height: 1.5; letter-spacing: -.03em; }
+  .foot-copy { margin-top: 18px; }
+  .foot-links { margin-top: 6px; }
+  .foot-links a { color: var(--ink-2); font-weight: 700; }
+  .foot-info { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .foot-info h2 { color: var(--ink); font-size: 14px; font-weight: 800; }
+  .foot-info dl { display: grid; gap: 2px; margin-top: 8px; }
+  .foot-info dl > div { display: flex; flex-wrap: wrap; column-gap: 6px; }
+  .foot-info dt { color: var(--muted); }
+  .foot-info dd { color: var(--ink-2); margin-right: 8px; }
 
   /* ---------- Bottom bar (white) ---------- */
   .bar { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); box-shadow: 0 -10px 30px rgba(11,27,46,.08); }
@@ -665,14 +672,19 @@
 
 <footer class="foot">
   <div class="wrap">
-    <img src="assets/brand/logo-color.webp" alt="싹딜" width="600" height="302">
-    <ul>
-      <li>보험금 지급 여부와 금액은 가입한 상품의 약관과 보험사 심사 결과에 따라 달라질 수 있습니다.</li>
-      <li>싹딜은 고객 동의를 받아 보험금 청구를 대신 진행하며, 보험금 지급을 보장하지 않습니다.</li>
-      <li>보험 가입 시 보험사 인수 기준에 따라 가입이 거절되거나 보험료가 달라질 수 있습니다.</li>
-      <li>기존 계약을 해지하고 새 계약을 체결하면 보험 인수가 거절되거나 보험료가 오르는 등 불이익이 생길 수 있습니다.</li>
-    </ul>
-    <p>© 싹딜</p>
+    <img src="assets/brand/logo-sakd.webp" alt="싹딜" width="600" height="302">
+    <p class="foot-tag">필요한 모든 것을,<br>가장 합리적인 선택으로</p>
+    <p class="foot-copy">© 2026 싹딜. All rights reserved.</p>
+    <p class="foot-links"><a href="tel:15445643">고객센터 1544-5643</a></p>
+    <div class="foot-info">
+      <h2>회사 정보</h2>
+      <dl>
+        <div><dt>사업자명</dt><dd>제이에이치</dd><dt>대표자</dt><dd>양진혁</dd></div>
+        <div><dt>사업자등록번호</dt><dd>349-03-03198</dd></div>
+        <div><dt>통신판매업 신고번호</dt><dd>제 2025-대전서구-0038 호</dd></div>
+        <div><dt>주소</dt><dd>대전광역시 서구 둔산로 137번길 21, 3층 331호 (둔산동)</dd></div>
+      </dl>
+    </div>
   </div>
 </footer>
 
