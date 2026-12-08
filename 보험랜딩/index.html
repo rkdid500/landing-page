@@ -276,6 +276,9 @@
   .foot-copy { margin-top: 18px; }
   .foot-links { margin-top: 6px; }
   .foot-links a { color: var(--ink-2); font-weight: 700; }
+  .foot-notice { display: grid; gap: 4px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; }
+  .foot-notice li { position: relative; padding-left: 12px; text-wrap: balance; }
+  .foot-notice li::before { content: "·"; position: absolute; left: 2px; }
   .foot-info { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
   .foot-info h2 { color: var(--ink); font-size: 14px; font-weight: 800; }
   .foot-info dl { display: grid; gap: 2px; margin-top: 8px; }
@@ -676,6 +679,12 @@
     <p class="foot-tag">필요한 모든 것을,<br>가장 합리적인 선택으로</p>
     <p class="foot-copy">© 2026 싹딜. All rights reserved.</p>
     <p class="foot-links"><a href="tel:15445643">고객센터 1544-5643</a></p>
+    <ul class="foot-notice">
+      <li>보험금 지급 여부와 금액은 가입한 상품의 약관과 보험사 심사 결과에 따라 달라질 수 있습니다.</li>
+      <li>싹딜은 고객 동의를 받아 보험금 청구를 대신 진행하며, 보험금 지급을 보장하지 않습니다.</li>
+      <li>보험 가입 시 보험사 인수 기준에 따라 가입이 거절되거나 보험료가 달라질 수 있습니다.</li>
+      <li>기존 계약을 해지하고 새 계약을 체결하면 보험 인수가 거절되거나 보험료가 오르는 등 불이익이 생길 수 있습니다.</li>
+    </ul>
     <div class="foot-info">
       <h2>회사 정보</h2>
       <dl>
