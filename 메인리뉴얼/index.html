@@ -4,279 +4,276 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#07122b">
-<title>싹딜 | 휴대폰·인터넷 견적 비교 (메인 리뉴얼 시안 B)</title>
+<meta name="theme-color" content="#ffffff">
+<title>싹딜 | 휴대폰·인터넷 견적 비교 (메인 리뉴얼 시안 C)</title>
 <link rel="icon" href="assets/brand/favicon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="image" href="assets/img/hero.webp">
 <style>
 :root{
-  --night:#07122b;       /* 히어로·어두운 구간 */
-  --night-2:#0d1d42;
-  --navy:#0c1e4a;        /* 로고 '딜' */
-  --mint:#14c79e;        /* 로고 '싹' — 브랜드 포인트 */
-  --blue:#2f6bff;        /* 인터넷·보험 랜딩 */
-  --blue-d:#1f50d8;
-  --cyan:#19d3c5;        /* 장기렌트 랜딩 */
-  --ink:#0e1a2b;
-  --muted:#5f6b7e;
-  --line:#e4e9f0;
-  --paper:#f4f7fb;
+  --navy:#0c1e4a;        /* 로고 '딜' — 글자색 */
+  --navy-2:#1b3170;
+  --mint:#14c79e;        /* 로고 '싹' */
+  --mint-ink:#00866b;    /* 흰 바탕 위 민트 글자 */
+  --muted:#5d6a80;
+  --line:#e3e8ee;
+  --paper:#f5f7f6;
   --white:#fff;
+  /* 상품별 배경 — 생성 이미지의 배경지 색과 맞춤 */
+  --t-net:#dff4ec;
+  --t-phone:#e3ecff;
+  --t-ins:#f4ecdd;
+  --t-car:#eceff3;
+  --hl-net:#a9ecd6;
+  --hl-phone:#c6d7ff;
+  --hl-ins:#f1d9ae;
+  --hl-car:#d3dae4;
   --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --wrap:1200px;
   --pad:20px;
   --bar:76px;
-  --r:24px;
   --ease:cubic-bezier(.22,.8,.24,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;font-family:var(--font);color:var(--ink);background:var(--white);font-size:16px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom))}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:var(--font);color:var(--navy);background:var(--white);font-size:16px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom))}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:8px}
 .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:999px;border:0;font-weight:800;font-size:16px;white-space:nowrap;transition:background .2s,transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:16px;border:0;font-weight:700;font-size:16px;white-space:nowrap;transition:background .2s,box-shadow .2s,transform .15s}
 .btn:active{transform:scale(.97)}
-.btn-mint{background:var(--mint);color:var(--night)}
-.btn-mint:hover{background:#2bd8b0}
-.btn-dark{background:var(--night);color:var(--white)}
-.btn-dark:hover{background:var(--night-2)}
-.btn-line{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-navy{background:var(--navy);color:var(--white)}
+.btn-navy:hover{background:var(--navy-2)}
+.btn-soft{background:var(--white);color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-soft:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+.h2{margin:0;font-size:clamp(28px,7.2vw,44px);line-height:1.24;font-weight:800;letter-spacing:-.035em}
+.lead{margin:12px 0 0;color:var(--muted);font-size:17px}
 
 /* ---------- 헤더 ---------- */
-.hd{position:sticky;top:0;z-index:30;background:rgba(7,18,43,.86);backdrop-filter:saturate(1.6) blur(14px);color:var(--white)}
-.hd-in{display:flex;align-items:center;gap:12px;height:60px}
-.hd-logo img{width:64px}
+.hd{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.6) blur(14px);transition:box-shadow .2s}
+.hd.is-scrolled{box-shadow:0 1px 0 var(--line)}
+.hd-in{display:flex;align-items:center;gap:12px;height:62px}
+.hd-logo img{width:62px}
 .gnb,.hd-member{display:none}
 .hd-act{margin-left:auto;display:flex;align-items:center;gap:4px}
-.hd-tel{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;background:var(--mint);color:var(--night);font-weight:800;font-size:14px}
-.hd-menu{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--white);border-radius:10px}
-.drawer{position:fixed;inset:60px 0 auto 0;background:var(--night);padding:4px var(--pad) 22px;display:none;z-index:29;color:var(--white)}
+.hd-tel{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:12px;background:var(--paper);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.hd-menu{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;border-radius:10px}
+.drawer{position:fixed;inset:62px 0 auto 0;background:var(--white);padding:4px var(--pad) 22px;display:none;z-index:29;box-shadow:0 12px 24px -12px rgba(12,30,74,.2)}
 .drawer.is-open{display:block}
-.drawer a{display:flex;align-items:center;min-height:54px;font-size:18px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.1)}
+.drawer a{display:flex;align-items:center;min-height:54px;font-size:18px;font-weight:700;border-bottom:1px solid var(--line)}
 .drawer-member{display:flex;gap:8px;margin-top:16px}
-.drawer-member a{flex:1;justify-content:center;border:1px solid rgba(255,255,255,.2);border-radius:12px;font-size:15px;min-height:48px}
+.drawer-member a{flex:1;justify-content:center;border:1px solid var(--line);border-radius:12px;font-size:15px;min-height:48px}
 
-/* ---------- 히어로: 상품 격자 ---------- */
-.hero{background:var(--night);color:var(--white);padding:28px 0 36px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:70%;background:radial-gradient(50% 60% at 30% 40%,rgba(47,107,255,.28),transparent 70%),radial-gradient(40% 50% at 85% 20%,rgba(20,199,158,.16),transparent 70%);pointer-events:none}
-.hero-hd{position:relative;margin-bottom:24px}
-.hero h1{margin:0;font-size:clamp(32px,9vw,64px);line-height:1.16;font-weight:900;letter-spacing:-.045em}
-.hero-sub{margin:12px 0 0;color:#aab6d0;font-size:16px;max-width:30em}
+/* ---------- 히어로 ---------- */
+.hero{padding:20px 0 48px;overflow:hidden}
+.hero-in{display:grid;gap:28px}
+.hero h1{margin:0;font-size:clamp(34px,9.4vw,68px);line-height:1.18;font-weight:800;letter-spacing:-.045em}
+/* 시그니처: 바뀌는 상품 이름 + 상품 색 마커 */
+.swap{position:relative;display:inline-block;width:2.9em;height:1.18em;vertical-align:top;overflow:hidden;transition:width .45s var(--ease)}
+.swap-w{position:absolute;left:0;top:0;white-space:nowrap;transition:transform .55s var(--ease),opacity .4s}
+.swap-w::after{content:"";position:absolute;left:-.06em;right:-.06em;bottom:.08em;height:.36em;background:var(--hl,var(--t-net));z-index:-1;border-radius:.08em}
+.swap-w{z-index:0;isolation:isolate}
+.swap-w.is-out{transform:translateY(-105%);opacity:0}
+.swap-w.is-in{transform:translateY(105%);opacity:0}
+.hero-lead{margin:16px 0 0;color:var(--muted);font-size:17px;max-width:26em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.hero-cta .btn{flex:1 1 auto}
+.hero-note{display:flex;align-items:center;gap:8px;margin:18px 0 0;font-size:14px;color:var(--muted)}
+.hero-note b{color:var(--navy)}
+.hero-note .star{color:#f2a900}
 
-.grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{position:relative;display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;padding:20px;min-height:180px;isolation:isolate;transition:transform .35s var(--ease)}
-.tile:hover{transform:translateY(-4px)}
-.tile:hover .tile-art{transform:scale(1.05)}
-.tile-cat{font-size:14px;font-weight:700;opacity:.8}
-.tile h2{margin:6px 0 0;font-size:20px;line-height:1.3;font-weight:800;letter-spacing:-.03em}
-.tile-go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding-top:14px}
-.tile-go .ico{width:16px;height:16px;transition:transform .25s var(--ease)}
-.tile:hover .tile-go .ico{transform:translateX(3px)}
-.tile-art{position:absolute;z-index:-1;transition:transform .5s var(--ease)}
+.hero-fig{position:relative;margin:0}
+.hero-fig img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 62%;border-radius:28px}
+.float{position:absolute;background:var(--white);border-radius:18px;box-shadow:0 18px 40px -16px rgba(12,30,74,.28);padding:14px 16px}
+.float-benefit{left:12px;bottom:12px;right:auto;max-width:72%}
+.float-benefit small{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.float-benefit b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.float-benefit b span{color:var(--mint-ink)}
+.float-tag{top:12px;right:12px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:10px 14px;border-radius:999px}
+.float-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(20,199,158,.18)}
 
-/* 인터넷 — 대표 타일 */
-.t-net{grid-column:1/-1;min-height:330px;background:linear-gradient(150deg,#2f6bff 0%,#1a3fc4 55%,#122c8f 100%);padding:24px}
-.t-net h2{font-size:clamp(30px,8.2vw,52px);line-height:1.15;font-weight:900;letter-spacing:-.045em;margin-top:8px}
-.t-net h2 .num{display:block;color:#ffd84d}
-.t-net .tile-desc{margin:10px 0 0;color:#d6e0ff;font-size:15px;max-width:17em}
-.t-net .tile-art{right:-18px;bottom:-14px;width:min(58%,320px)}
-.t-net .coin{position:absolute;z-index:-1;width:min(24%,120px);right:44%;bottom:18px;transition:transform .5s var(--ease)}
-.t-net .tile-go{background:var(--white);color:var(--blue-d);align-self:flex-start;min-height:46px;padding:0 18px;border-radius:999px;margin-top:auto}
+/* ---------- 상품 ---------- */
+.cats{padding:56px 0}
+.cat-grid{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat a{display:flex;flex-direction:column;height:100%;border-radius:22px;overflow:hidden;background:var(--bg);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.cat a:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px rgba(12,30,74,.35)}
+.cat-img{aspect-ratio:1/1;overflow:hidden}
+.cat-img img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;transition:transform .6s var(--ease)}
+.cat a:hover .cat-img img{transform:scale(1.04)}
+.cat-body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cat-body h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.cat-body p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+.cat-go{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:700}
+.cat-go .ico{width:16px;height:16px;transition:transform .25s var(--ease)}
+.cat a:hover .cat-go .ico{transform:translateX(3px)}
+.cat-badge{display:inline-block;align-self:flex-start;margin-bottom:4px;font-size:12px;font-weight:800;color:var(--mint-ink);background:var(--white);padding:3px 8px;border-radius:6px}
 
-/* 자동차 — 장기렌트 */
-.t-car{grid-column:1/-1;min-height:220px;background:#000;color:var(--white)}
-.t-car .tile-art{inset:auto -6% -6% auto;width:88%;max-width:560px}
-.t-car::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000 20%,transparent 70%)}
-.t-car h2 em{font-style:normal;color:var(--cyan)}
-.t-car .tile-go{color:var(--cyan)}
+/* ---------- 숫자 ---------- */
+.nums{background:var(--paper);padding:40px 0}
+.nums-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:24px 16px}
+.nums-list b{display:block;font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.2}
+.nums-list span{font-size:14px;color:var(--muted)}
 
-/* 스마트폰 */
-.t-phone{background:linear-gradient(160deg,#1b2a5e,#0f1a3f);color:var(--white);min-height:220px}
-.t-phone .tile-art{right:-14px;bottom:-10px;width:62%}
-/* 보험 */
-.t-ins{background:#eaf1ff;color:var(--ink);min-height:220px}
-.t-ins .tile-cat{color:var(--blue-d);opacity:1}
-.t-ins .tile-art{right:-10px;bottom:-8px;width:58%}
-.t-ins .tile-go{color:var(--blue-d)}
+/* ---------- 다른 이유 ---------- */
+.why{padding:64px 0}
+.why-list{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:44px}
+.why-item{display:grid;gap:18px}
+.why-item img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:24px}
+.why-item h3{margin:0;font-size:clamp(24px,6.4vw,34px);line-height:1.3;font-weight:800;letter-spacing:-.03em}
+.why-item p{margin:10px 0 0;color:var(--muted);font-size:16px;max-width:28em}
+.why-item small{display:block;margin-top:10px;font-size:13px;color:#8a95a8}
 
-.hero-trust{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.stat{margin:0;border-radius:var(--r);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);padding:16px 18px}
-.stat b{display:block;font-size:24px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.stat span{font-size:13px;color:#aab6d0}
+/* ---------- 진행 ---------- */
+.flow{background:var(--paper);padding:64px 0}
+.flow-list{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:10px;counter-reset:f}
+.flow-list li{position:relative;background:var(--white);border-radius:20px;padding:22px 22px 22px 74px}
+.flow-list li::before{counter-increment:f;content:counter(f);position:absolute;left:22px;top:22px;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--white);display:grid;place-items:center;font-weight:800;font-size:15px}
+.flow-list h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:36px}
+.flow-list p{margin:4px 0 0;color:var(--muted);font-size:15px}
 
-/* 첫 로딩 연출 (한 번만) */
-@media (prefers-reduced-motion:no-preference){
-  .js .hero h1,.js .hero-sub,.js .tile,.js .stat{opacity:0;transform:translateY(18px)}
-  .js.is-ready .hero h1,.js.is-ready .hero-sub,.js.is-ready .tile,.js.is-ready .stat{opacity:1;transform:none;transition:opacity .7s var(--ease) calc(var(--d,0) * 80ms),transform .7s var(--ease) calc(var(--d,0) * 80ms)}
-  .js.is-ready .tile:hover{transform:translateY(-4px);transition-delay:0s}
-}
-
-/* ---------- 신뢰 이야기 (한 화면 한 메시지) ---------- */
-.story{padding:72px 0}
-.story + .story{padding-top:0}
-.story-in{display:grid;gap:26px}
-.story-kicker{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--blue)}
-.story-kicker::before{content:"";width:18px;height:3px;border-radius:2px;background:currentColor}
-.story h2{margin:12px 0 0;font-size:clamp(32px,8.6vw,60px);line-height:1.18;font-weight:900;letter-spacing:-.045em}
-.story p{margin:16px 0 0;color:var(--muted);font-size:17px;max-width:26em}
-.story-fig{margin:0;border-radius:var(--r);overflow:hidden;background:var(--night)}
-.story-fig img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.story-note{display:block;margin-top:12px;font-size:13px;color:#8a95a8}
-
-.story-dark{background:var(--night);color:var(--white);padding:80px 0}
-.story.story-dark + .story{padding-top:80px}
-.story-dark .story-kicker{color:var(--mint)}
-.story-dark p{color:#aab6d0}
-.big200{display:block;font-size:clamp(96px,30vw,220px);line-height:.9;font-weight:900;letter-spacing:-.06em;color:var(--mint);margin:10px 0 0}
-
-/* 진행 단계 */
-.steps-sec{background:var(--paper);padding:72px 0}
-.sec-title{margin:0;font-size:clamp(28px,7.4vw,48px);line-height:1.2;font-weight:900;letter-spacing:-.04em}
-.sec-lead{margin:12px 0 0;color:var(--muted);font-size:17px}
-.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:10px;counter-reset:s}
-.step{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;align-items:center;background:var(--white);border-radius:20px;padding:20px}
-.step::before{counter-increment:s;content:"STEP " counter(s);grid-row:span 2;align-self:start;font-size:12px;font-weight:800;color:var(--blue);background:#eaf1ff;border-radius:8px;padding:4px 8px}
-.step h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
-.step p{margin:0;color:var(--muted);font-size:15px}
-
-/* 후기 */
-.reviews{background:var(--night);color:var(--white);padding:80px 0;overflow:hidden}
-.reviews .sec-lead{color:#aab6d0}
-.rv-track{display:flex;gap:12px;margin:32px calc(var(--pad) * -1) 0;padding:0 var(--pad) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;list-style:none}
+/* ---------- 후기 ---------- */
+.rv-sec{padding:64px 0;overflow:hidden}
+.rv-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.rv-score{text-align:right;flex:none}
+.rv-score b{display:block;font-size:34px;font-weight:800;line-height:1}
+.rv-score span{font-size:13px;color:var(--muted)}
+.rv-track{display:flex;gap:12px;margin:28px calc(var(--pad) * -1) 0;padding:0 var(--pad) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;list-style:none}
 .rv-track::-webkit-scrollbar{display:none}
-.rv{flex:0 0 84%;scroll-snap-align:start;background:var(--white);color:var(--ink);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.rv{flex:0 0 82%;scroll-snap-align:start;border:1.5px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .rv-top{display:flex;align-items:center;justify-content:space-between;font-size:13px}
-.rv-tag{font-weight:800;color:var(--blue-d);background:#eaf1ff;padding:3px 9px;border-radius:6px}
-.rv-star{color:#ffb400;letter-spacing:1px}
+.rv-tag{font-weight:700;background:var(--t-net);padding:3px 9px;border-radius:6px}
+.rv-star{color:#f2a900;letter-spacing:1px}
 .rv p{margin:0;font-size:16px;flex:1}
-.rv cite{font-style:normal;font-weight:700;font-size:14px;color:var(--muted)}
+.rv cite{font-style:normal;font-weight:600;font-size:14px;color:var(--muted)}
 
-/* 마지막 상담 */
-.final{padding:80px 0 88px;text-align:center}
-.final h2{margin:0 auto;font-size:clamp(30px,8vw,56px);line-height:1.2;font-weight:900;letter-spacing:-.045em;max-width:13em}
-.final p{margin:16px 0 0;color:var(--muted)}
-.final-tel{display:inline-block;margin-top:26px;font-size:clamp(40px,11vw,64px);font-weight:900;letter-spacing:-.03em;color:var(--navy);font-variant-numeric:tabular-nums}
-.final-tel:hover{color:var(--blue-d)}
-.final-act{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:20px}
-.pc-only{display:none!important}
-.m-form{display:grid;gap:8px;text-align:left;margin:32px auto 0;max-width:440px;background:var(--paper);border-radius:var(--r);padding:24px 20px;scroll-margin-top:72px}
-.m-form h3{margin:0 0 6px;font-size:20px;font-weight:800}
-.m-form label{font-size:14px;font-weight:700;margin-top:6px}
-.m-form select,.m-form input[type=text],.m-form input[type=tel]{height:52px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:var(--white);width:100%}
-.m-form select:focus,.m-form input:focus{outline:none;border-color:var(--blue)}
-.m-form .agree{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--muted);margin:8px 0 6px}
-.m-form .agree input{width:20px;height:20px;margin:0;accent-color:var(--navy)}
-.m-msg{margin:4px 0 0;min-height:1.4em;font-size:14px;font-weight:600;color:var(--blue-d)}
-.m-msg.is-err{color:#d23c3c}
+/* ---------- 상담 ---------- */
+.talk{padding:0 0 64px}
+.talk-in{position:relative;display:grid;gap:0}
+.talk-photo{margin:0 calc(var(--pad) * -1)}
+.talk-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:70% 50%}
+.talk-card{position:relative;margin-top:-36px;background:var(--white);border-radius:26px;padding:26px 20px 22px;box-shadow:0 -10px 30px -18px rgba(12,30,74,.25)}
+.talk-card .h2{font-size:clamp(26px,6.8vw,36px)}
+.talk-tel{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.talk-tel .ico{color:var(--mint-ink);width:24px;height:24px}
+.form{display:grid;gap:8px;margin-top:20px}
+.form label{font-size:14px;font-weight:700;margin-top:4px}
+.form select,.form input[type=text],.form input[type=tel]{height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font-size:16px;background:var(--white);width:100%}
+.form select:focus,.form input:focus{outline:none;border-color:var(--navy)}
+.form .agree{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--muted);margin:6px 0}
+.form .agree input{width:20px;height:20px;margin:0;accent-color:var(--navy)}
+.form-msg{margin:2px 0 0;min-height:1.4em;font-size:14px;font-weight:600;color:var(--mint-ink)}
+.form-msg.is-err{color:#d23c3c}
+.talk-kakao{margin-top:6px}
 
-/* 푸터 */
-.ft{background:#050d20;color:#8f9bb5;padding:44px 0 32px;font-size:14px}
-.ft img{width:72px;margin-bottom:18px}
+/* ---------- 푸터 ---------- */
+.ft{background:var(--navy);color:#aab4ca;padding:44px 0 32px;font-size:14px}
+.ft img{width:68px;margin-bottom:18px}
 .ft-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 18px;padding:0;list-style:none}
-.ft-links a{color:#e3e8f3;font-weight:600}
+.ft-links a{color:var(--white);font-weight:600}
 .ft dl{margin:0;display:grid;gap:4px}
 .ft dl div{display:flex;flex-wrap:wrap;gap:0 8px}
-.ft dt{color:#6b7896}
+.ft dt{color:#7f8ba6}
 .ft dd{margin:0 10px 0 0}
-.ft-copy{margin:18px 0 0;color:#6b7896}
+.ft-copy{margin:18px 0 0;color:#7f8ba6}
 
-/* 하단 상담 바 — 모바일: 버튼 3개 / PC: 빠른 신청 폼 */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom))}
-.bar-m{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
-.bar-m a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-radius:14px;font-weight:800;font-size:15px}
-.bar-m .b-tel{background:var(--paper)}
-.bar-m .b-kakao{background:#fee500;color:#191600}
-.bar-m .b-apply{background:var(--night);color:var(--white)}
-.bar-pc{display:none}
+/* ---------- 하단 바 (모바일) / 떠 있는 버튼 (PC) ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
+.bar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-radius:14px;font-weight:700;font-size:15px}
+.bar .b-tel{background:var(--paper)}
+.bar .b-kakao{background:#fee500;color:#191600}
+.bar .b-apply{background:var(--navy);color:var(--white)}
+.fab{display:none}
+
+/* ---------- 첫 로딩 연출 (한 번) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .hero-text>*,.js .hero-fig{opacity:0;transform:translateY(16px)}
+  .js.is-ready .hero-text>*,.js.is-ready .hero-fig{opacity:1;transform:none;transition:opacity .8s var(--ease) calc(var(--d,0) * 90ms),transform .8s var(--ease) calc(var(--d,0) * 90ms)}
+  .js .float{opacity:0;transform:translateY(10px) scale(.98)}
+  .js.is-ready .float{opacity:1;transform:none;transition:opacity .6s var(--ease) .7s,transform .6s var(--ease) .7s}
+  .js.is-ready .float-tag{transition-delay:.85s}
+}
 
 /* ---------- 태블릿 ---------- */
 @media (min-width:640px){
-  :root{--pad:28px}
-  .grid{grid-template-columns:repeat(4,1fr)}
-  .t-net,.t-car{grid-column:span 4}
-  .t-phone,.t-ins{grid-column:span 2}
-  .hero-trust{grid-template-columns:repeat(4,1fr)}
+  :root{--pad:32px}
+  .cat-grid{grid-template-columns:repeat(4,1fr)}
+  .nums-list{grid-template-columns:repeat(4,1fr)}
   .rv{flex-basis:46%}
-  .steps{grid-template-columns:repeat(3,1fr)}
-  .step{grid-template-columns:1fr;align-items:start;gap:8px;padding:24px}
-  .step::before{grid-row:auto;justify-self:start}
+  .hero-cta .btn{flex:0 0 auto}
+  .flow-list{grid-template-columns:repeat(3,1fr)}
+  .flow-list li{padding:24px}
+  .flow-list li::before{position:static;margin-bottom:14px}
+  .flow-list h3{line-height:1.4}
 }
 
 /* ---------- PC ---------- */
 @media (min-width:1024px){
-  :root{--pad:40px;--r:28px}
-  .hd-in{height:72px;gap:44px}
-  .hd-logo img{width:72px}
+  :root{--pad:40px}
+  body{padding-bottom:0}
+  .bar{display:none}
+  .hd-in{height:74px;gap:44px}
+  .hd-logo img{width:70px}
   .gnb{display:flex;gap:2px}
-  .gnb a{display:flex;align-items:center;height:44px;padding:0 14px;font-weight:700;font-size:16px;color:#d4dbea;border-radius:10px}
-  .gnb a:hover{color:var(--white);background:rgba(255,255,255,.08)}
+  .gnb a{display:flex;align-items:center;height:44px;padding:0 14px;font-weight:600;font-size:16px;border-radius:10px;color:#33405c}
+  .gnb a:hover{background:var(--paper);color:var(--navy)}
   .hd-menu{display:none}
-  .hd-member{display:flex;gap:2px;margin-left:6px}
-  .hd-member a{display:flex;align-items:center;height:44px;padding:0 12px;font-size:14px;color:#aab6d0}
-  .hd-member a:hover{color:var(--white)}
-  .hd-tel{height:42px;font-size:15px}
+  .hd-member{display:flex;gap:2px}
+  .hd-member a{display:flex;align-items:center;height:44px;padding:0 10px;font-size:14px;color:var(--muted)}
+  .hd-member a:hover{color:var(--navy)}
+  .hd-tel{height:44px;font-size:15px}
+  .hd-apply{display:inline-flex!important;height:44px;min-height:0;padding:0 18px;border-radius:12px;font-size:15px}
   .drawer{display:none!important}
 
-  .hero{padding:56px 0 64px}
-  .hero-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:36px}
-  .hero-sub{font-size:18px;margin:0 0 8px;text-align:right;max-width:20em}
-  .grid{grid-template-columns:repeat(4,1fr);grid-template-rows:260px 260px;gap:14px}
-  .t-net{grid-column:1/3;grid-row:1/3;padding:40px}
-  .t-net .tile-desc{font-size:17px}
-  .tile.t-net h2{font-size:clamp(44px,4.4vw,60px)}
-  .t-net .tile-art{width:300px;right:-6px;bottom:-4px}
-  .t-net .coin{width:110px;right:250px;bottom:20px}
-  .t-car{grid-column:3/5;grid-row:1;padding:30px}
-  .t-car .tile-art{width:78%}
-  .t-phone{grid-column:3;grid-row:2}
-  .t-ins{grid-column:4;grid-row:2}
-  .tile{padding:28px}
-  .tile h2{font-size:24px}
-  .hero-trust{gap:14px;margin-top:14px}
-  .stat{padding:20px 24px}
-  .stat b{font-size:30px}
-  .stat span{font-size:14px}
+  .hero{padding:48px 0 96px}
+  .hero-in{grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+  .hero-lead{font-size:19px;margin-top:22px}
+  .hero-cta{margin-top:34px}
+  .hero-fig img{aspect-ratio:4/4.6}
+  .float-benefit{left:-36px;bottom:40px;padding:18px 22px}
+  .float-benefit b{font-size:24px}
+  .float-tag{top:28px;right:-20px}
 
-  .story{padding:140px 0}
-  .story.story-dark{padding:140px 0}
-  .story.story-dark + .story{padding-top:140px}
-  .story-in{grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
-  .story.is-flip .story-fig{order:-1}
-  .story p{font-size:19px}
+  .cats{padding:96px 0}
+  .cat-grid{gap:16px;margin-top:40px}
+  .cat-body{padding:20px 22px 24px}
+  .cat-body h3{font-size:21px}
+  .cat-body p{font-size:15px}
 
-  .steps-sec,.reviews{padding:120px 0}
-  .steps{margin-top:48px;gap:14px}
-  .step{padding:32px}
-  .step h3{font-size:22px}
-  .rv-track{margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}
-  .final{padding:140px 0 150px}
-  .pc-only{display:inline-flex!important}
-  .m-form{display:none}
+  .nums{padding:56px 0}
 
-  body{padding-bottom:84px}
-  .bar{padding:12px 0}
-  .bar-m{display:none}
-  .bar-pc{position:relative;display:flex;align-items:center;gap:10px;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
-  .bar-pc .b-tel{display:flex;align-items:center;gap:8px;font-weight:900;font-size:22px;color:var(--navy);margin-right:8px;white-space:nowrap}
-  .bar-pc .b-tel .ico{color:var(--blue)}
-  .bar-pc select,.bar-pc input[type=text],.bar-pc input[type=tel]{height:52px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:15px;background:var(--white);min-width:0;flex:1}
-  .bar-pc select:focus,.bar-pc input:focus{outline:none;border-color:var(--blue)}
-  .bar-pc label.agree{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap}
-  .bar-pc label.agree input{width:18px;height:18px;accent-color:var(--navy);margin:0}
-  .bar-pc button{min-height:52px;border-radius:12px;padding:0 26px}
-  .bar-msg{position:absolute;bottom:calc(100% + 20px);left:50%;transform:translateX(-50%);margin:0;background:var(--night);color:var(--white);font-size:14px;font-weight:600;padding:10px 16px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
-  .bar-msg.is-on{opacity:1}
+  .why{padding:120px 0}
+  .why-list{gap:96px;margin-top:56px}
+  .why-item{grid-template-columns:1.15fr 1fr;gap:72px;align-items:center}
+  .why-item:nth-child(even) img{order:2}
+  .why-item p{font-size:18px}
+
+  .flow{padding:104px 0}
+  .flow-list{gap:16px;margin-top:44px}
+  .flow-list li{padding:32px}
+
+  .rv-sec{padding:112px 0}
+  .rv-track{margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;overflow:visible}
+
+  .talk{padding:0 0 120px}
+  .talk-in{grid-template-columns:1fr;}
+  .talk-photo{margin:0}
+  .talk-photo img{aspect-ratio:auto;height:720px;border-radius:32px;object-position:62% 50%}
+  .talk-card{position:absolute;left:48px;top:50%;transform:translateY(-50%);margin:0;width:420px;padding:32px 30px 26px;box-shadow:0 30px 60px -30px rgba(12,30,74,.4)}
+
+  .fab{position:fixed;right:28px;bottom:28px;z-index:40;display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 24px;border-radius:999px;background:var(--navy);color:var(--white);font-weight:700;box-shadow:0 16px 30px -12px rgba(12,30,74,.5);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s var(--ease),background .2s}
+  .fab:hover{background:var(--navy-2)}
+  .fab.is-on{opacity:1;transform:none;pointer-events:auto}
 }
+.hd-apply{display:none!important}
+@media (min-width:1024px){.hd-apply{display:inline-flex!important}}
 @media (min-width:1280px){
-  .grid{grid-template-rows:280px 280px}
-  .rv-track{gap:14px}
+  .talk-photo img{height:700px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -293,156 +290,164 @@ button{cursor:pointer}
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 4c4.7 0 8.5 3 8.5 6.8s-3.8 6.7-8.5 6.7c-.8 0-1.6-.1-2.3-.3L5 19.5l1.2-3.5C4.5 14.8 3.5 12.9 3.5 10.8 3.5 7 7.3 4 12 4z"/></symbol>
 </svg>
 
-<header class="hd">
+<header class="hd" id="hd">
   <div class="wrap hd-in">
-    <a class="hd-logo" href="#top" aria-label="싹딜 메인"><img src="assets/brand/logo-white.webp" alt="싹딜" width="600" height="302"></a>
+    <a class="hd-logo" href="#top" aria-label="싹딜 메인"><img src="assets/brand/logo-color.webp" alt="싹딜" width="600" height="302"></a>
     <nav class="gnb" aria-label="상품">
-      <a href="#">인터넷·TV</a><a href="#">스마트폰</a><a href="#">보험</a><a href="#">자동차</a><a href="#">이벤트</a>
+      <a href="#">인터넷·TV</a><a href="#">휴대폰</a><a href="#">보험</a><a href="#">자동차</a><a href="#">이벤트</a>
     </nav>
     <div class="hd-act">
-      <a class="hd-tel" href="tel:15445643"><svg class="ico" style="width:16px;height:16px"><use href="#i-phone"/></svg>1544-5643</a>
       <div class="hd-member"><a href="#">로그인</a><a href="#">회원가입</a></div>
+      <a class="hd-tel" href="tel:15445643"><svg class="ico" style="width:16px;height:16px"><use href="#i-phone"/></svg>1544-5643</a>
+      <a class="btn btn-navy hd-apply" href="#talk">상담 신청</a>
       <button class="hd-menu" id="menuBtn" aria-expanded="false" aria-controls="drawer" aria-label="메뉴 열기"><svg class="ico" style="width:24px;height:24px"><use href="#i-menu"/></svg></button>
     </div>
   </div>
   <nav class="drawer" id="drawer" aria-label="상품 메뉴">
-    <a href="#">인터넷·TV</a><a href="#">스마트폰</a><a href="#">보험</a><a href="#">자동차</a><a href="#">이벤트</a>
+    <a href="#">인터넷·TV</a><a href="#">휴대폰</a><a href="#">보험</a><a href="#">자동차</a><a href="#">이벤트</a>
     <div class="drawer-member"><a href="#">로그인</a><a href="#">회원가입</a></div>
   </nav>
 </header>
 
 <main id="top">
-  <!-- 1. 상품 격자 -->
+  <!-- 히어로 -->
   <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <h1 id="hero-title" style="--d:0"><span class="sr">인터넷, 휴대폰, 보험, 자동차</span><span class="swap" aria-hidden="true"><span class="swap-w" id="swapWord">인터넷</span></span> 고민,<br>싹딜에서<br>깔끔하게 정리해요.</h1>
+        <p class="hero-lead" style="--d:1">매달 나가는 요금과 계약, 어디서 해야 손해가 없는지 같은 기준으로 비교해 드려요. 상담받고 천천히 결정하셔도 괜찮아요.</p>
+        <div class="hero-cta" style="--d:2">
+          <a class="btn btn-navy" href="#talk">무료 상담 신청</a>
+          <a class="btn btn-soft" href="#cats">상품 둘러보기</a>
+        </div>
+        <p class="hero-note" style="--d:3"><span class="star" aria-hidden="true">★</span><span><b>5.0</b> 고객 후기 평균 · 상담 고객 <b>25,976명+</b></span></p>
+      </div>
+      <figure class="hero-fig" style="--d:2">
+        <img src="assets/img/hero.webp" alt="햇살 드는 선반 위에 공유기, 휴대폰, 자동차 키, 서류가 가지런히 놓여 있는 모습" width="1100" height="1375" fetchpriority="high">
+        <figcaption class="float float-benefit"><small>인터넷·TV 새로 가입하면</small><b>가입 혜택 <span>최대 138만원</span></b></figcaption>
+        <span class="float float-tag" aria-hidden="true">상담 후 결정해도 괜찮아요</span>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 상품 -->
+  <section class="cats" id="cats" aria-labelledby="cats-title">
     <div class="wrap">
-      <div class="hero-hd">
-        <h1 id="hero-title" style="--d:0">통신비부터 자동차까지,<br>조건으로 비교하세요.</h1>
-        <p class="hero-sub" style="--d:1">같은 상품도 어디서 가입하느냐에 따라 받는 돈이 달라져요. 싹딜이 확실한 기준으로 비교해 드려요.</p>
-      </div>
-
-      <div class="grid">
-        <a class="tile t-net" href="#" style="--d:2">
-          <span class="tile-cat">인터넷·TV</span>
-          <h2>인터넷 바꾸고<span class="num">최대 138만원</span></h2>
-          <p class="tile-desc">설치 당일 1시간 이내 입금까지 싹딜이 책임져요.</p>
-          <span class="tile-go">인터넷 혜택 보기<svg class="ico"><use href="#i-arrow"/></svg></span>
-          <img class="coin" src="assets/3d/coins.webp" alt="" width="420" height="420">
-          <img class="tile-art" src="assets/3d/router.webp" alt="" width="420" height="420">
-        </a>
-        <a class="tile t-car" href="#" style="--d:3">
-          <span class="tile-cat">자동차 장기렌트</span>
-          <h2>새 차는 사지 말고<br><em>타세요.</em></h2>
-          <span class="tile-go">렌트 견적 비교<svg class="ico"><use href="#i-arrow"/></svg></span>
-          <img class="tile-art" src="assets/visual/car.webp" alt="" width="1400" height="784">
-        </a>
-        <a class="tile t-phone" href="#" style="--d:4">
-          <span class="tile-cat">스마트폰</span>
-          <h2>기기값과 지원금,<br>한 번에 비교</h2>
-          <span class="tile-go">시세 보기<svg class="ico"><use href="#i-arrow"/></svg></span>
-          <img class="tile-art" src="assets/3d/phone.webp" alt="" width="420" height="420">
-        </a>
-        <a class="tile t-ins" href="#" style="--d:5">
-          <span class="tile-cat">보험</span>
-          <h2>놓친 보험금,<br>찾아서 청구까지</h2>
-          <span class="tile-go">보험금 찾기<svg class="ico"><use href="#i-arrow"/></svg></span>
-          <img class="tile-art" src="assets/3d/shield.webp" alt="" width="420" height="420">
-        </a>
-      </div>
-
-      <div class="hero-trust">
-        <p class="stat" style="--d:6"><b>25,976명+</b><span>누적 상담 고객</span></p>
-        <p class="stat" style="--d:7"><b>15,743건+</b><span>상담 후기</span></p>
-        <p class="stat" style="--d:8"><b>1시간 이내</b><span>설치 당일 입금</span></p>
-        <p class="stat" style="--d:9"><b>200%</b><span>차액 보장</span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. 신뢰 이야기 -->
-  <section class="story" aria-labelledby="s1">
-    <div class="wrap story-in">
-      <div>
-        <span class="story-kicker">빠른 입금</span>
-        <h2 id="s1">설치한 날,<br>1시간 안에 입금돼요.</h2>
-        <p>몇 달 뒤에 준다는 약속 대신, 설치가 끝나면 그날 바로 지원금을 보내 드려요.</p>
-        <small class="story-note">인터넷·TV 신규 가입 기준</small>
-      </div>
-      <figure class="story-fig"><img src="assets/visual/fast.webp" alt="스톱워치와 입금 완료 알림이 뜬 휴대폰" width="1200" height="678" loading="lazy"></figure>
-    </div>
-  </section>
-
-  <section class="story story-dark" aria-labelledby="s2">
-    <div class="wrap story-in">
-      <div>
-        <span class="story-kicker">혜택 보장제</span>
-        <h2 id="s2">다른 곳보다 적으면,<br>차액의 두 배를.</h2>
-        <span class="big200" aria-hidden="true">200%</span>
-        <p>가입한 뒤 더 좋은 조건을 확인하셨다면, 확인된 차액의 200%를 돌려드려요.</p>
-      </div>
-      <figure class="story-fig"><img src="assets/visual/promise.webp" alt="체크 표시 방패와 쌓인 금화" width="1200" height="678" loading="lazy"></figure>
-    </div>
-  </section>
-
-  <section class="story is-flip" aria-labelledby="s3">
-    <div class="wrap story-in">
-      <div>
-        <span class="story-kicker">같은 기준</span>
-        <h2 id="s3">말이 아니라<br>조건으로 비교해요.</h2>
-        <p>속도, 결합 할인, 기기값, 약정까지. 통신사마다 다른 조건을 한 표에 놓고 실제로 내는 돈으로 보여드려요.</p>
-      </div>
-      <figure class="story-fig"><img src="assets/visual/compare.webp" alt="돋보기로 인터넷, TV, 휴대폰, 사은품을 살펴보는 이미지" width="1200" height="678" loading="lazy"></figure>
-    </div>
-  </section>
-
-  <!-- 3. 진행 단계 -->
-  <section class="steps-sec" aria-labelledby="steps-title">
-    <div class="wrap">
-      <h2 class="sec-title" id="steps-title">상담부터 입금까지, 딱 3단계</h2>
-      <p class="sec-lead">처음부터 끝까지 같은 팀이 맡아요.</p>
-      <ol class="steps">
-        <li class="step"><h3>상담</h3><p>지금 쓰는 요금과 가족 구성을 듣고, 맞는 조건부터 찾아요.</p></li>
-        <li class="step"><h3>비교·설치</h3><p>통신사별 조건을 같은 기준으로 비교하고, 원하는 날 설치해요.</p></li>
-        <li class="step"><h3>입금</h3><p>설치가 끝나면 1시간 안에 약속한 혜택을 보내 드려요.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 4. 후기 -->
-  <section class="reviews" aria-labelledby="rv-title">
-    <div class="wrap">
-      <h2 class="sec-title" id="rv-title">먼저 바꾼 분들의 이야기</h2>
-      <p class="sec-lead">공개 후기 평균 5.0점</p>
-      <ul class="rv-track">
-        <li class="rv"><div class="rv-top"><span class="rv-tag">인터넷</span><span class="rv-star" aria-label="별점 5점">★★★★★</span></div><p>500메가랑 1기가 중에 고민했는데 사용 패턴에 맞춰서 알려주셔서, 괜히 비싼 걸로 안 해도 됐어요.</p><cite>박*하 고객님</cite></li>
-        <li class="rv"><div class="rv-top"><span class="rv-tag">인터넷</span><span class="rv-star" aria-label="별점 5점">★★★★★</span></div><p>그냥 재약정하려다가 비교해 보고 신규로 바꿨어요. 설치까지 생각보다 간단해서 만족해요.</p><cite>문*환 고객님</cite></li>
-        <li class="rv"><div class="rv-top"><span class="rv-tag">인터넷</span><span class="rv-star" aria-label="별점 5점">★★★★★</span></div><p>가족 결합 때문에 헷갈렸는데 비교해서 알려주셔서 도움됐어요. 상담사분도 꼼꼼하셨어요.</p><cite>홍*기 고객님</cite></li>
-        <li class="rv"><div class="rv-top"><span class="rv-tag">인터넷</span><span class="rv-star" aria-label="별점 5점">★★★★★</span></div><p>기존에 쓰던 곳보다 조건이 괜찮아서 변경했어요. 신청부터 설치까지 복잡한 게 없었어요.</p><cite>윤*영 고객님</cite></li>
+      <h2 class="h2" id="cats-title">무엇부터 정리할까요?</h2>
+      <p class="lead">상품마다 따져볼 기준이 달라요. 고르시면 그 기준부터 안내해 드려요.</p>
+      <ul class="cat-grid">
+        <li class="cat"><a href="#" style="--bg:var(--t-net)">
+          <div class="cat-img"><img src="assets/img/net.webp" alt="" width="760" height="950" loading="lazy"></div>
+          <div class="cat-body"><span class="cat-badge">최대 138만원</span><h3>인터넷·TV</h3><p>속도와 결합 할인까지 따져서</p><span class="cat-go">알아보기<svg class="ico"><use href="#i-arrow"/></svg></span></div>
+        </a></li>
+        <li class="cat"><a href="#" style="--bg:var(--t-phone)">
+          <div class="cat-img"><img src="assets/img/phone.webp" alt="" width="760" height="950" loading="lazy"></div>
+          <div class="cat-body"><h3>휴대폰</h3><p>기기값·지원금·요금제를 한 번에</p><span class="cat-go">알아보기<svg class="ico"><use href="#i-arrow"/></svg></span></div>
+        </a></li>
+        <li class="cat"><a href="#" style="--bg:var(--t-ins)">
+          <div class="cat-img"><img src="assets/img/ins.webp" alt="" width="760" height="950" loading="lazy"></div>
+          <div class="cat-body"><h3>보험</h3><p>놓친 보험금 찾기와 보장 점검</p><span class="cat-go">알아보기<svg class="ico"><use href="#i-arrow"/></svg></span></div>
+        </a></li>
+        <li class="cat"><a href="#" style="--bg:var(--t-car)">
+          <div class="cat-img"><img src="assets/img/car.webp" alt="" width="760" height="950" loading="lazy"></div>
+          <div class="cat-body"><h3>자동차</h3><p>장기렌트 견적을 조건별로</p><span class="cat-go">알아보기<svg class="ico"><use href="#i-arrow"/></svg></span></div>
+        </a></li>
       </ul>
     </div>
   </section>
 
-  <!-- 5. 마지막 상담 -->
-  <section class="final" aria-labelledby="final-title">
+  <!-- 숫자 -->
+  <section class="nums" aria-label="싹딜 이용 현황">
     <div class="wrap">
-      <h2 id="final-title">비교는 다 해 보세요.<br>마지막에 싹딜에 물어보세요.</h2>
-      <p>상담만 받고 가입하지 않으셔도 괜찮아요.</p>
-      <a class="final-tel" href="tel:15445643">1544-5643</a>
-      <div class="final-act">
-        <a class="btn btn-dark pc-only" href="#apply" id="toBar">상담 신청하기</a>
-        <a class="btn btn-line" href="#"><svg class="ico"><use href="#i-chat"/></svg>카톡으로 상담</a>
+      <ul class="nums-list">
+        <li><b>25,976명+</b><span>누적 상담 고객</span></li>
+        <li><b>5.0점</b><span>고객 후기 평균</span></li>
+        <li><b>1시간 이내</b><span>설치 당일 지원금 입금</span></li>
+        <li><b>200%</b><span>차액 보상 약속</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 다른 이유 -->
+  <section class="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 class="h2" id="why-title">싹딜에 맡기면 달라지는 것</h2>
+      <ul class="why-list">
+        <li class="why-item">
+          <img src="assets/img/fast.webp" alt="햇살 드는 나무 탁자 위 시계와 리본으로 묶은 봉투들" width="1100" height="730" loading="lazy">
+          <div>
+            <h3>기다리게 하지 않아요.</h3>
+            <p>설치가 끝난 날, 1시간 안에 약속한 지원금을 보내 드려요. 몇 달 뒤를 기약하지 않아요.</p>
+            <small>인터넷·TV 신규 가입 기준</small>
+          </div>
+        </li>
+        <li class="why-item">
+          <img src="assets/img/promise.webp" alt="높이가 두 배 차이 나는 금화 두 더미와 흰 방패 오브제" width="1100" height="730" loading="lazy">
+          <div>
+            <h3>덜 받으셨다면,<br>차액의 두 배로.</h3>
+            <p>가입 후 더 좋은 조건을 확인하셨다면, 확인된 차액의 200%를 보상해 드려요.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <img src="assets/img/compare.webp" alt="공유기와 휴대폰을 올려 수평을 이룬 저울" width="1100" height="730" loading="lazy">
+          <div>
+            <h3>한쪽으로 기울지 않게.</h3>
+            <p>특정 통신사를 먼저 권하지 않아요. 같은 기준 위에 올려놓고, 실제로 내는 돈으로 설명해요.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 진행 -->
+  <section class="flow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <h2 class="h2" id="flow-title">상담부터 입금까지</h2>
+      <p class="lead">한 팀이 처음부터 끝까지 맡아요.</p>
+      <ol class="flow-list">
+        <li><h3>이야기 듣기</h3><p>지금 쓰는 요금, 가족 구성, 사용 습관부터 여쭤봐요.</p></li>
+        <li><h3>같은 기준으로 비교</h3><p>조건을 한 표에 놓고 장단점을 솔직하게 알려드려요.</p></li>
+        <li><h3>설치와 입금</h3><p>원하는 날 설치하고, 약속한 혜택을 바로 보내 드려요.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 후기 -->
+  <section class="rv-sec" aria-labelledby="rv-title">
+    <div class="wrap">
+      <div class="rv-hd">
+        <h2 class="h2" id="rv-title">먼저 상담받은<br>분들의 이야기</h2>
+        <p class="rv-score"><b>5.0</b><span>공개 후기 평균</span></p>
       </div>
-      <form class="m-form" id="mForm" novalidate>
-        <h3>전화 상담 신청</h3>
-        <label for="m-type">상담 상품</label>
-        <select id="m-type"><option value="">골라 주세요</option><option>인터넷·TV</option><option>스마트폰</option><option>보험</option><option>자동차 장기렌트</option></select>
-        <label for="m-name">이름</label>
-        <input id="m-name" type="text" autocomplete="name" maxlength="20">
-        <label for="m-tel">연락처</label>
-        <input id="m-tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
-        <label class="agree"><input type="checkbox" id="m-agree">개인정보 수집·이용에 동의해요.</label>
-        <button class="btn btn-dark" type="submit">무료 상담 신청</button>
-        <p class="m-msg" id="mMsg" role="status" aria-live="polite"></p>
-      </form>
+      <ul class="rv-track">
+        <li class="rv"><div class="rv-top"><span class="rv-tag">인터넷</span><span class="rv-star" aria-label="별점 5점">★★★★★</span></div><p>500메가랑 1기가 중에 고민했는데 사용 패턴에 맞춰서 알려주셔서, 괜히 비싼 걸로 안 해도 됐어요.</p><cite>박*하 님</cite></li>
+        <li class="rv"><div class="rv-top"><span class="rv-tag">인터넷</span><span class="rv-star" aria-label="별점 5점">★★★★★</span></div><p>그냥 재약정하려다가 비교해 보고 신규로 바꿨어요. 설치까지 생각보다 간단해서 만족해요.</p><cite>문*환 님</cite></li>
+        <li class="rv"><div class="rv-top"><span class="rv-tag">인터넷</span><span class="rv-star" aria-label="별점 5점">★★★★★</span></div><p>가족 결합 때문에 헷갈렸는데 비교해서 알려주셔서 도움됐어요. 상담사분도 꼼꼼하셨어요.</p><cite>홍*기 님</cite></li>
+        <li class="rv"><div class="rv-top"><span class="rv-tag">인터넷</span><span class="rv-star" aria-label="별점 5점">★★★★★</span></div><p>기존에 쓰던 곳보다 조건이 괜찮아서 변경했어요. 신청부터 설치까지 복잡한 게 없었어요.</p><cite>윤*영 님</cite></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 상담 -->
+  <section class="talk" id="talk" aria-labelledby="talk-title">
+    <div class="wrap talk-in">
+      <figure class="talk-photo" style="margin-bottom:0"><img src="assets/img/people.webp" alt="밝은 거실 소파에서 전화로 상담받으며 웃고 있는 부부" width="1600" height="905" loading="lazy"></figure>
+      <div class="talk-card">
+        <h2 class="h2" id="talk-title">전화 한 통이면<br>충분해요.</h2>
+        <a class="talk-tel" href="tel:15445643"><svg class="ico"><use href="#i-phone"/></svg>1544-5643</a>
+        <form class="form" id="form" novalidate>
+          <label for="f-type">상담받을 상품</label>
+          <select id="f-type"><option value="">골라 주세요</option><option>인터넷·TV</option><option>휴대폰</option><option>보험</option><option>자동차</option></select>
+          <label for="f-name">이름</label>
+          <input id="f-name" type="text" autocomplete="name" maxlength="20">
+          <label for="f-tel">연락처</label>
+          <input id="f-tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
+          <label class="agree"><input type="checkbox" id="f-agree">개인정보 수집·이용에 동의해요.</label>
+          <button class="btn btn-navy" type="submit">상담 신청하기</button>
+          <a class="btn btn-soft talk-kakao" href="#"><svg class="ico"><use href="#i-chat"/></svg>카톡으로 물어보기</a>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </section>
 </main>
@@ -465,57 +470,73 @@ button{cursor:pointer}
   </div>
 </footer>
 
-<div class="bar" id="apply">
-  <nav class="bar-m" aria-label="빠른 상담">
-    <a class="b-tel" href="tel:15445643"><svg class="ico"><use href="#i-phone"/></svg>전화</a>
-    <a class="b-kakao" href="#"><svg class="ico"><use href="#i-chat"/></svg>카톡</a>
-    <a class="b-apply" href="#mForm">상담 신청</a>
-  </nav>
-  <form class="bar-pc" id="barForm" aria-label="빠른 상담 신청" novalidate>
-    <p class="bar-msg" id="barMsg" role="status" aria-live="polite"></p>
-    <a class="b-tel" href="tel:15445643"><svg class="ico"><use href="#i-phone"/></svg>1544-5643</a>
-    <select id="b-type" aria-label="상담 상품">
-      <option value="">상담 상품</option><option>인터넷·TV</option><option>스마트폰</option><option>보험</option><option>자동차 장기렌트</option>
-    </select>
-    <input type="text" id="b-name" placeholder="이름" aria-label="이름" autocomplete="name" maxlength="20">
-    <input type="tel" id="b-tel" placeholder="연락처" aria-label="연락처" inputmode="numeric" autocomplete="tel" maxlength="13">
-    <label class="agree"><input type="checkbox" id="b-agree">개인정보 수집·이용 동의</label>
-    <button class="btn btn-mint" type="submit">무료 상담 신청</button>
-  </form>
-</div>
+<nav class="bar" aria-label="빠른 상담">
+  <a class="b-tel" href="tel:15445643"><svg class="ico"><use href="#i-phone"/></svg>전화</a>
+  <a class="b-kakao" href="#"><svg class="ico"><use href="#i-chat"/></svg>카톡</a>
+  <a class="b-apply" href="#talk">상담 신청</a>
+</nav>
+<a class="fab" id="fab" href="#talk"><svg class="ico"><use href="#i-phone"/></svg>무료 상담 신청</a>
 
 <script>
 (() => {
+  const $ = id => document.getElementById(id);
   requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-ready')));
 
-  const menuBtn = document.getElementById('menuBtn'), drawer = document.getElementById('drawer');
+  // 헤더 선 / PC 떠 있는 버튼
+  const hd = $('hd'), fab = $('fab'), talk = $('talk');
+  const onScroll = () => {
+    hd.classList.toggle('is-scrolled', scrollY > 4);
+    const t = talk.getBoundingClientRect().top;
+    fab.classList.toggle('is-on', scrollY > 600 && t > innerHeight * .6);
+  };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // 모바일 메뉴
+  const menuBtn = $('menuBtn'), drawer = $('drawer');
   menuBtn.addEventListener('click', () => {
     const open = drawer.classList.toggle('is-open');
     menuBtn.setAttribute('aria-expanded', open);
     menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
   });
 
-  // 상담 신청 폼 2개 (PC 하단 바 / 모바일 마지막 구간) — 시안이라 전송하지 않음
-  const $ = id => document.getElementById(id);
-  const fmt = el => el.addEventListener('input', () => {
-    const d = el.value.replace(/\D/g,'').slice(0,11);
-    el.value = d.length < 4 ? d : d.length < 8 ? `${d.slice(0,3)}-${d.slice(3)}` : `${d.slice(0,3)}-${d.slice(3,d.length-4)}-${d.slice(-4)}`;
-  });
-  function wire(p, say){
-    fmt($(p+'-tel'));
-    return e => {
-      e.preventDefault();
-      if (!$(p+'-type').value) return say('상담받을 상품을 골라 주세요.', 1);
-      if (!$(p+'-name').value.trim()) return say('이름을 입력해 주세요.', 1);
-      if ($(p+'-tel').value.replace(/\D/g,'').length < 10) return say('연락처를 끝까지 입력해 주세요.', 1);
-      if (!$(p+'-agree').checked) return say('개인정보 수집·이용에 동의해 주세요.', 1);
-      say('시안 화면이라 실제로 전송되지는 않아요.');
-    };
+  // 히어로: 상품 이름이 차례로 바뀜 (움직임 줄이기 설정이면 멈춤)
+  const words = [['인터넷','var(--hl-net)'],['휴대폰','var(--hl-phone)'],['보험','var(--hl-ins)'],['자동차','var(--hl-car)']];
+  const box = $('swapWord').parentNode;
+  let i = 0, cur = $('swapWord');
+  cur.style.setProperty("--hl", words[0][1]);
+  const fit = () => { box.style.width = cur.offsetWidth + "px"; };
+  document.fonts.ready.then(fit); addEventListener("resize", fit);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      if (document.hidden) return;
+      i = (i + 1) % words.length;
+      const next = document.createElement('span');
+      next.className = 'swap-w is-in';
+      next.textContent = words[i][0];
+      next.style.setProperty('--hl', words[i][1]);
+      box.appendChild(next);
+      box.style.width = next.offsetWidth + "px";
+      const old = cur; cur = next;
+      requestAnimationFrame(() => { old.classList.add('is-out'); next.classList.remove('is-in'); });
+      setTimeout(() => old.remove(), 700);
+    }, 2400);
   }
-  let t;
-  $('barForm').addEventListener('submit', wire('b', s => { const m = $('barMsg'); m.textContent = s; m.classList.add('is-on'); clearTimeout(t); t = setTimeout(() => m.classList.remove('is-on'), 2600); }));
-  $('mForm').addEventListener('submit', wire('m', (s, err) => { const m = $('mMsg'); m.textContent = s; m.classList.toggle('is-err', !!err); }));
-  $('toBar').addEventListener('click', e => { e.preventDefault(); $('b-type').focus(); });
+
+  // 상담 폼 (시안: 전송하지 않음)
+  const tel = $('f-tel'), msg = $('formMsg');
+  tel.addEventListener('input', () => {
+    const d = tel.value.replace(/\D/g,'').slice(0,11);
+    tel.value = d.length < 4 ? d : d.length < 8 ? `${d.slice(0,3)}-${d.slice(3)}` : `${d.slice(0,3)}-${d.slice(3,d.length-4)}-${d.slice(-4)}`;
+  });
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const say = (s, err) => { msg.textContent = s; msg.classList.toggle('is-err', !!err); };
+    if (!$('f-type').value) return say('상담받을 상품을 골라 주세요.', 1);
+    if (!$('f-name').value.trim()) return say('이름을 입력해 주세요.', 1);
+    if (tel.value.replace(/\D/g,'').length < 10) return say('연락처를 끝까지 입력해 주세요.', 1);
+    if (!$('f-agree').checked) return say('개인정보 수집·이용에 동의해 주세요.', 1);
+    say('시안 화면이라 실제로 전송되지는 않아요.');
+  });
 })();
 </script>
 </body>
