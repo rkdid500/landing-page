@@ -4,223 +4,249 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
 <title>연말 효도선물 무료체험</title>
 <meta name="description" content="부모님 관절 건강, 7일분 무료체험을 자녀가 대신 신청하면 부모님 댁으로 보내드려요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="image" href="assets/hero.webp">
 <style>
   :root {
-    --pine: #163d2e;
-    --pine-deep: #0e2a1f;
-    --berry: #c8323c;
-    --berry-deep: #a8242e;
-    --gold: #e2b04a;
-    --snow: #f4f7f3;
-    --paper: #ffffff;
-    --ink: #17221d;
-    --muted: #5b6a62;
-    --line: #dce4de;
-    --kraft: #d9b98c;
+    --bg: #ffffff;
+    --surface: #f4f6f8;
+    --ink: #18202b;
+    --muted: #616b79;
+    --line: #e4e8ec;
+    --red: #ee3a43;
+    --red-deep: #d42a33;
+    --red-bg: #fff0f0;
+    --sage: #2e7d61;
+    --sage-bg: #eaf4ef;
+    --butter: #fff3cf;
+    --wall: #dad1ca;
     --ease: cubic-bezier(.2,.8,.2,1);
-    --serif: "Gowun Batang", serif;
+    --hand: "Nanum Pen Script", cursive;
     --sans: "Pretendard Variable", Pretendard, -apple-system, "Malgun Gothic", sans-serif;
+    --shadow: 0 1px 2px rgba(24,32,43,.04), 0 12px 32px rgba(24,32,43,.08);
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { margin: 0; background: var(--snow); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; letter-spacing: -.02em; word-break: keep-all; overflow-x: hidden; }
-  img { display: block; max-width: 100%; height: auto; }
-  h1, h2, h3, p { margin: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; letter-spacing: -.025em; word-break: keep-all; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  img, video { display: block; max-width: 100%; }
+  h1, h2, h3, p, figure { margin: 0; }
   button, input, select, textarea { font: inherit; color: inherit; }
-  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
-  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 8px; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .ico { width: 22px; height: 22px; flex: none; }
 
-  /* 상단 마감 띠 */
-  .deadline { position: sticky; top: 0; z-index: 30; background: var(--pine-deep); color: #fff; font-size: 14px; }
-  .deadline .wrap { display: flex; align-items: center; justify-content: center; gap: 10px; height: 42px; }
-  .deadline b { color: var(--gold); font-variant-numeric: tabular-nums; font-weight: 700; }
+  /* 상단 띠 */
+  .topbar { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.6) blur(12px); -webkit-backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 52px; }
+  .logo { font-size: 18px; font-weight: 900; letter-spacing: -.04em; }
+  .logo i { font-style: normal; color: var(--red); }
+  .timer { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .timer b { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 8px; background: var(--red-bg); color: var(--red-deep); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0; }
 
   /* 히어로 */
-  .hero { position: relative; background: var(--pine); color: #fff; overflow: hidden; padding: 28px 0 0; }
-  .hero::before { content: ""; position: absolute; inset: 0; background:
-      radial-gradient(circle at 1px 1px, rgba(255,255,255,.09) 1px, transparent 1.5px) 0 0 / 22px 22px; pointer-events: none; }
-  .hero .wrap { position: relative; display: grid; gap: 0; }
-  .brand { font-size: 15px; font-weight: 800; letter-spacing: -.01em; opacity: .9; }
-  .to { margin-top: 22px; }
-  .to-label { font-family: var(--serif); font-size: 18px; color: var(--kraft); }
-  .to-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .to-pick button { min-height: 44px; padding: 0 18px; border: 1.5px solid rgba(255,255,255,.35); border-radius: 999px; background: transparent; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
-  .to-pick button[aria-pressed="true"] { background: var(--paper); border-color: var(--paper); color: var(--pine); }
-  .hero h1 { margin-top: 22px; font-family: var(--serif); font-weight: 700; font-size: 36px; line-height: 1.32; letter-spacing: -.04em; }
-  .hero .lead { margin-top: 14px; font-size: 17px; color: rgba(255,255,255,.82); max-width: 30em; }
-  .hero-visual { position: relative; margin: 24px 0 0; border-radius: 22px 22px 0 0; overflow: hidden; background: #eef0f0; }
-  .hero-visual img { width: 100%; aspect-ratio: 1/1; object-fit: cover; object-position: 50% 35%; }
-  .tag { position: absolute; left: 20px; bottom: 22px; width: 190px; padding: 14px 16px 14px 30px; background: var(--kraft); color: #3b2a14; border-radius: 4px 12px 12px 4px; box-shadow: 0 14px 30px rgba(0,0,0,.25); transform: rotate(-4deg); font-family: var(--serif); }
-  .tag::before { content: ""; position: absolute; left: 10px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border-radius: 50%; background: var(--pine); box-shadow: inset 0 0 0 2px rgba(255,255,255,.4); }
-  .tag small { display: block; font-size: 13px; opacity: .75; }
-  .tag strong { display: block; font-size: 20px; line-height: 1.3; }
-  .tag.pop { animation: tagpop .5s var(--ease); }
-  @keyframes tagpop { 40% { transform: rotate(-4deg) scale(1.08); } }
+  .hero { position: relative; background: var(--wall); overflow: hidden; }
+  .hero-media { position: relative; padding-top: 168px; background: var(--wall); }
+  .hero-media video, .hero-media img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 100%; }
+  .hero-media::after { content: ""; position: absolute; inset: 0 0 auto; height: 300px; background: linear-gradient(var(--wall) 168px, rgba(218,209,202,0)); pointer-events: none; }
+  .hero-copy { position: absolute; z-index: 2; left: 0; right: 0; top: 0; padding: 26px 20px 0; }
+  .pick-label { font-size: 15px; font-weight: 700; color: #5b4f47; }
+  .pick { display: flex; gap: 6px; margin-top: 10px; padding: 4px; width: max-content; border-radius: 999px; background: rgba(255,255,255,.6); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .pick button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; font-size: 16px; font-weight: 700; color: #5b4f47; cursor: pointer; transition: background-color .25s var(--ease), color .25s; }
+  .pick button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .hero h1 { margin-top: 18px; font-size: 34px; line-height: 1.28; font-weight: 800; letter-spacing: -.05em; }
+  .hero h1 .who { color: var(--red); }
+  .hero .lead { margin-top: 10px; font-size: 16px; color: #4d433c; }
+  .tag { position: absolute; z-index: 2; left: 16px; bottom: 48px; padding: 10px 16px 12px; background: #fff; border-radius: 14px; box-shadow: 0 16px 34px rgba(60,40,30,.18); transform: rotate(-4deg); font-family: var(--hand); color: #3a2f29; line-height: 1.05; }
+  .tag span { display: block; font-size: 30px; }
+  .tag small { display: block; font-size: 21px; color: var(--red-deep); }
+  .tag.pop { animation: tagpop .55s var(--ease); }
+  @keyframes tagpop { 40% { transform: rotate(-4deg) scale(1.12); } }
 
-  .zero { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--paper); color: var(--ink); border-radius: 18px; margin: -36px 0 0; position: relative; z-index: 2; box-shadow: 0 18px 40px rgba(14,42,31,.18); }
-  .zero div { padding: 16px 6px; text-align: center; }
-  .zero div + div { border-left: 1px solid var(--line); }
-  .zero dt { font-size: 13px; color: var(--muted); }
-  .zero dd { margin: 2px 0 0; font-size: 20px; font-weight: 800; color: var(--pine); }
-  .hero-cta { padding: 20px 0 34px; }
-
-  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; padding: 0 20px; border: 0; border-radius: 14px; background: var(--berry); color: #fff; font-size: 18px; font-weight: 800; text-decoration: none; cursor: pointer; box-shadow: 0 10px 22px rgba(200,50,60,.28); transition: background-color .2s, transform .15s; }
-  .btn:hover { background: var(--berry-deep); }
-  .btn:active { transform: scale(.985); }
-  .hero-cta p { margin-top: 10px; text-align: center; font-size: 14px; color: rgba(255,255,255,.7); }
-  .hero .zero-wrap { background: var(--snow); margin: 0 -20px; padding: 0 20px; }
-  .hero .zero-wrap .hero-cta p { color: var(--muted); }
+  .hero-panel-desk { display: none; }
+  .hero-panel { position: relative; z-index: 3; margin-top: -28px; padding: 22px 20px 30px; background: var(--bg); border-radius: 28px 28px 0 0; }
+  .perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .perks li { display: grid; justify-items: center; gap: 6px; padding: 14px 4px; border-radius: 16px; background: var(--surface); text-align: center; }
+  .perks .ico { color: var(--sage); }
+  .perks span { font-size: 13px; color: var(--muted); line-height: 1.2; }
+  .perks strong { font-size: 17px; font-weight: 800; line-height: 1.2; }
+  .cta-row { margin-top: 16px; }
+  .btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 58px; padding: 0 20px; border: 0; border-radius: 16px; background: var(--red); color: #fff; font-size: 18px; font-weight: 800; letter-spacing: -.03em; text-decoration: none; cursor: pointer; box-shadow: 0 10px 24px rgba(238,58,67,.28); transition: background-color .2s, transform .15s var(--ease); overflow: hidden; }
+  .btn:hover { background: var(--red-deep); }
+  .btn:active { transform: scale(.98); }
+  .btn .ico { width: 20px; height: 20px; }
+  .fine { margin-top: 10px; text-align: center; font-size: 14px; color: var(--muted); }
+  .trust { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 14px; font-size: 13px; color: var(--sage); font-weight: 700; }
+  .trust .ico { width: 18px; height: 18px; }
 
   /* 공통 섹션 */
-  section.blk { padding: 64px 0; }
-  .h2 { font-family: var(--serif); font-weight: 700; font-size: 28px; line-height: 1.38; letter-spacing: -.04em; }
+  .sec { padding: 72px 0; }
+  .sec.gray { background: var(--surface); }
+  .h2 { font-size: 28px; line-height: 1.36; font-weight: 800; letter-spacing: -.05em; }
+  .h2 .who { color: var(--red); }
   .sub { margin-top: 10px; color: var(--muted); font-size: 16px; }
 
   /* 통화 */
-  .call { background: var(--paper); }
-  .chat { margin-top: 28px; display: grid; gap: 10px; max-width: 420px; }
-  .chat-head { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
-  .chat-head i { width: 36px; height: 36px; border-radius: 13px; background: #e7ede9; display: grid; place-items: center; font-style: normal; font-size: 18px; }
-  .bub { max-width: 82%; padding: 11px 15px; border-radius: 18px; font-size: 16px; line-height: 1.5; }
-  .bub.them { justify-self: start; background: #eef2ef; border-top-left-radius: 6px; }
-  .bub.me { justify-self: end; background: #fde767; border-top-right-radius: 6px; }
-  .bub time { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
-  .after-call { margin-top: 30px; padding-top: 24px; border-top: 1px dashed var(--line); font-family: var(--serif); font-size: 22px; line-height: 1.45; }
+  .phone { margin-top: 28px; max-width: 400px; padding: 18px 16px 20px; border-radius: 28px; background: #b9cfe0; box-shadow: var(--shadow); }
+  .phone-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .avatar { width: 40px; height: 40px; border-radius: 15px; background: #fff; display: grid; place-items: center; color: var(--red); }
+  .avatar .ico { width: 22px; height: 22px; }
+  .phone-head b { font-size: 15px; }
+  .msgs { display: grid; gap: 8px; }
+  .bub { max-width: 84%; padding: 10px 14px; border-radius: 16px; font-size: 15.5px; line-height: 1.5; background: #fff; justify-self: start; border-top-left-radius: 4px; }
+  .bub.me { justify-self: end; background: #fee500; border-radius: 16px; border-top-right-radius: 4px; }
+  .bub time { display: block; margin-top: 2px; font-size: 12px; color: #6b7480; }
+  .after { margin-top: 30px; font-size: 22px; line-height: 1.45; font-weight: 800; letter-spacing: -.045em; }
+  .after em { font-style: normal; color: var(--red); }
 
   /* 체크 */
-  .check { background: var(--snow); }
-  .check-list { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 10px; }
-  .check-list label { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 14px 16px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; cursor: pointer; font-size: 16px; transition: border-color .2s, background-color .2s; }
-  .check-list input { position: absolute; opacity: 0; }
-  .check-list .box { flex: none; width: 26px; height: 26px; border-radius: 8px; border: 2px solid #b9c6bd; display: grid; place-items: center; transition: background-color .2s, border-color .2s; }
-  .check-list .box svg { width: 16px; height: 16px; opacity: 0; transition: opacity .15s; }
-  .check-list input:checked + label { border-color: var(--pine); background: #edf4ef; }
-  .check-list input:checked + label .box { background: var(--pine); border-color: var(--pine); }
-  .check-list input:checked + label .box svg { opacity: 1; }
-  .check-list input:focus-visible + label { outline: 3px solid var(--gold); outline-offset: 2px; }
-  .verdict { margin-top: 18px; padding: 18px; border-radius: 14px; background: var(--pine); color: #fff; font-size: 16px; min-height: 84px; }
-  .verdict b { color: var(--gold); }
+  .checks { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 10px; }
+  .checks input { position: absolute; opacity: 0; pointer-events: none; }
+  .checks label { display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 14px 18px; border-radius: 16px; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); font-size: 16px; font-weight: 600; cursor: pointer; transition: box-shadow .2s, background-color .2s; }
+  .checks .box { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px #c5ccd4; display: grid; place-items: center; color: #fff; transition: background-color .2s var(--ease), box-shadow .2s; }
+  .checks .box svg { width: 15px; height: 15px; opacity: 0; transform: scale(.5); transition: opacity .2s, transform .25s var(--ease); }
+  .checks input:checked + label { box-shadow: inset 0 0 0 2px var(--red); background: var(--red-bg); }
+  .checks input:checked + label .box { background: var(--red); box-shadow: none; }
+  .checks input:checked + label .box svg { opacity: 1; transform: none; }
+  .checks input:focus-visible + label { outline: 3px solid var(--red); outline-offset: 2px; }
+  .meter { margin-top: 18px; padding: 18px 20px; border-radius: 18px; background: var(--ink); color: #fff; }
+  .meter-bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.15); overflow: hidden; }
+  .meter-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--red); transition: width .5s var(--ease); }
+  .meter p { margin-top: 12px; font-size: 16px; font-weight: 600; }
+
+  /* 사진 밴드 */
+  .band { position: relative; overflow: hidden; }
+  .band img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; }
+  .band::after { content: ""; position: absolute; inset: auto 0 0; height: 55%; background: linear-gradient(rgba(10,16,24,0), rgba(10,16,24,.72)); }
+  .band p { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 28px; color: #fff; font-size: 26px; line-height: 1.38; font-weight: 800; letter-spacing: -.05em; }
 
   /* 제품 */
-  .prod { background: var(--paper); }
-  .prod-grid { display: grid; gap: 28px; margin-top: 28px; }
-  .prod-photo { border-radius: 20px; overflow: hidden; background: #eef2ef; }
+  .prod-grid { display: grid; gap: 26px; margin-top: 28px; }
+  .prod-photo { border-radius: 24px; overflow: hidden; background: #dfe5e0; }
   .prod-photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
-  .spec { display: grid; gap: 0; border-top: 2px solid var(--ink); }
-  .spec div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 99px; background: var(--sage-bg); color: var(--sage); font-size: 14px; font-weight: 700; }
+  .badge .ico { width: 16px; height: 16px; }
+  .dose { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .dose strong { font-size: 48px; line-height: 1.05; font-weight: 900; letter-spacing: -.05em; }
+  .dose span { font-size: 16px; color: var(--muted); white-space: nowrap; }
+  .spec { margin: 20px 0 0; border-radius: 18px; background: var(--surface); padding: 4px 18px; }
+  .spec div { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 13px 0; font-size: 15px; }
+  .spec div + div { border-top: 1px solid var(--line); }
   .spec dt { color: var(--muted); }
-  .spec dd { margin: 0; font-weight: 600; }
-  .big-dose { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 18px; }
-  .big-dose span { white-space: nowrap; }
-  .big-dose strong { font-family: var(--serif); font-size: 54px; line-height: 1; color: var(--pine); letter-spacing: -.04em; }
-  .big-dose span { font-size: 16px; color: var(--muted); }
+  .spec dd { margin: 0; font-weight: 700; }
   .note { margin-top: 12px; font-size: 13px; color: var(--muted); }
 
-  /* 연말 */
-  .yearend { background: var(--pine); color: #fff; }
-  .yearend .sub { color: rgba(255,255,255,.75); }
-  .price { margin-top: 28px; display: grid; gap: 12px; }
-  .price-row { display: flex; justify-content: space-between; align-items: baseline; padding: 18px 20px; border-radius: 16px; background: rgba(255,255,255,.07); }
-  .price-row span { font-size: 15px; color: rgba(255,255,255,.75); }
-  .price-row s { font-size: 18px; color: rgba(255,255,255,.55); }
-  .price-row.free { background: var(--paper); color: var(--ink); }
-  .price-row.free span { color: var(--muted); }
-  .price-row.free strong { font-family: var(--serif); font-size: 34px; line-height: 1; color: var(--berry); }
-  .card-perk { margin-top: 18px; display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: center; padding: 18px; border: 1.5px dashed rgba(226,176,74,.6); border-radius: 16px; }
-  .card-perk .env { width: 76px; height: 54px; border-radius: 6px; background: var(--berry); position: relative; overflow: hidden; }
-  .card-perk .env::after { content: ""; position: absolute; left: 0; right: 0; top: -27px; height: 54px; background: var(--berry-deep); transform: rotate(45deg) scale(.72); transform-origin: center; }
-  .card-perk b { display: block; color: var(--gold); font-size: 16px; }
-  .card-perk p { font-size: 15px; color: rgba(255,255,255,.82); }
+  /* 가격 */
+  .price-card { margin-top: 28px; padding: 24px 20px; border-radius: 24px; background: var(--bg); box-shadow: var(--shadow); }
+  .price-line { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; color: var(--muted); }
+  .price-line s { font-size: 17px; }
+  .price-line + .price-line { margin-top: 8px; }
+  .price-total { margin-top: 18px; padding-top: 18px; border-top: 1.5px dashed var(--line); display: flex; justify-content: space-between; align-items: center; }
+  .price-total span { font-size: 16px; font-weight: 700; }
+  .price-total strong { font-size: 40px; font-weight: 900; color: var(--red); letter-spacing: -.04em; line-height: 1; }
+  .rules { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+  .rules li { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+  .rules .ico { width: 18px; height: 18px; color: var(--sage); }
 
   /* 순서 */
-  .steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 0; counter-reset: s; }
-  .steps li { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding-bottom: 26px; }
-  .steps li::before { counter-increment: s; content: counter(s); width: 44px; height: 44px; border-radius: 50%; background: var(--paper); border: 2px solid var(--pine); color: var(--pine); display: grid; place-items: center; font-weight: 800; font-size: 17px; position: relative; z-index: 1; }
-  .steps li:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--line); }
-  .steps li:last-child::before { background: var(--pine); color: #fff; }
-  .steps b { display: block; font-size: 17px; padding-top: 9px; }
+  .steps { list-style: none; margin: 28px 0 0; padding: 0; counter-reset: s; }
+  .steps li { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding-bottom: 24px; }
+  .steps li::before { counter-increment: s; content: counter(s); width: 40px; height: 40px; border-radius: 50%; background: var(--surface); color: var(--ink); display: grid; place-items: center; font-weight: 800; position: relative; z-index: 1; }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 44px; bottom: 4px; width: 2px; background: var(--line); }
+  .steps li:last-child::before { background: var(--red); color: #fff; }
+  .steps b { display: block; padding-top: 7px; font-size: 17px; }
   .steps p { font-size: 15px; color: var(--muted); }
-  .parcel { margin-top: 8px; border-radius: 20px; overflow: hidden; }
-  .parcel img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+  .unbox { border-radius: 24px; overflow: hidden; margin-top: 4px; }
+  .unbox img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
 
   /* 후기 */
-  .voices { background: var(--paper); }
-  .voice-list { display: grid; gap: 12px; margin-top: 26px; }
-  .voice { padding: 20px; border-radius: 16px; background: var(--snow); }
-  .voice q { display: block; font-family: var(--serif); font-size: 18px; line-height: 1.55; quotes: none; }
+  .voices { display: grid; gap: 12px; margin-top: 26px; }
+  .voice { padding: 22px 20px; border-radius: 20px; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .stars { display: flex; gap: 2px; color: #ffb400; }
+  .stars svg { width: 16px; height: 16px; }
+  .voice q { display: block; margin-top: 10px; font-size: 16px; line-height: 1.6; font-weight: 600; quotes: none; }
   .voice p { margin-top: 10px; font-size: 14px; color: var(--muted); }
-  .sample { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .sample { margin-top: 14px; font-size: 13px; color: var(--muted); }
 
   /* 신청 */
-  .apply { background: var(--pine-deep); color: #fff; padding: 64px 0 120px; }
-  .apply .sub { color: rgba(255,255,255,.72); }
-  .form-card { margin-top: 26px; padding: 24px 20px; border-radius: 22px; background: var(--paper); color: var(--ink); }
-  .fld { margin-top: 16px; }
-  .fld:first-child { margin-top: 0; }
-  .fld > label, .fld > .lbl { display: block; font-size: 15px; font-weight: 700; margin-bottom: 7px; }
-  .fld > label small, .fld > .lbl small { font-weight: 500; color: var(--muted); }
-  .inp { width: 100%; min-height: 52px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fbfcfb; font-size: 16px; transition: border-color .2s; }
-  .inp:focus { border-color: var(--pine); outline: none; box-shadow: 0 0 0 3px rgba(22,61,46,.14); }
-  textarea.inp { min-height: 84px; resize: vertical; }
+  .apply { padding: 72px 0 120px; background: var(--surface); }
+  .card-preview { position: relative; margin-top: 26px; max-width: 360px; padding: 22px 22px 26px; border-radius: 6px; background: #fffdf8; box-shadow: 0 2px 4px rgba(24,32,43,.05), 0 18px 40px rgba(24,32,43,.12); transform: rotate(-1.5deg); }
+  .card-preview::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--red); border-radius: 6px 6px 0 0; }
+  .card-preview .to-line { font-family: var(--hand); font-size: 28px; line-height: 1.1; color: #3a2f29; }
+  .card-preview .msg { margin-top: 8px; min-height: 60px; font-family: var(--hand); font-size: 26px; line-height: 1.25; color: #3a2f29; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .card-preview .from { margin-top: 6px; text-align: right; font-family: var(--hand); font-size: 24px; color: var(--muted); }
+  .card-cap { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .form-card { margin-top: 28px; padding: 24px 20px; border-radius: 24px; background: var(--bg); box-shadow: var(--shadow); }
+  .fld + .fld { margin-top: 18px; }
+  .fld > label, .fld > .lbl { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 700; }
+  .fld small { font-weight: 500; color: var(--muted); }
+  .inp { width: 100%; min-height: 54px; padding: 13px 16px; border: 0; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1.5px transparent; font-size: 16px; transition: box-shadow .2s, background-color .2s; }
+  .inp::placeholder { color: #9aa3ae; }
+  .inp:focus { outline: none; background: var(--bg); box-shadow: inset 0 0 0 2px var(--ink); }
+  .inp[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--red); background: var(--red-bg); }
+  textarea.inp { min-height: 88px; resize: vertical; }
   .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .seg input { position: absolute; opacity: 0; }
-  .seg label { display: grid; place-items: center; min-height: 48px; border: 1.5px solid var(--line); border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; }
-  .seg input:checked + label { border-color: var(--pine); background: var(--pine); color: #fff; }
-  .seg input:focus-visible + label { outline: 3px solid var(--gold); outline-offset: 2px; }
-  .agree { margin-top: 18px; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); }
-  .agree input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--pine); flex: none; }
-  .err { margin-top: 12px; font-size: 14px; color: var(--berry); min-height: 20px; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label { display: grid; place-items: center; min-height: 50px; border-radius: 14px; background: var(--surface); font-size: 15px; font-weight: 700; color: var(--muted); cursor: pointer; transition: background-color .2s, color .2s; }
+  .seg input:checked + label { background: var(--ink); color: #fff; }
+  .seg input:focus-visible + label { outline: 3px solid var(--red); outline-offset: 2px; }
+  .count { margin-top: 6px; text-align: right; font-size: 13px; color: var(--muted); }
+  .agree { margin-top: 20px; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); cursor: pointer; }
+  .agree input { width: 22px; height: 22px; margin: 0; accent-color: var(--red); flex: none; }
+  .err { margin: 12px 0 0; min-height: 22px; font-size: 14px; font-weight: 600; color: var(--red-deep); }
   .form-card .btn { margin-top: 6px; }
-  .done { display: none; text-align: center; padding: 18px 0; }
-  .done strong { display: block; font-family: var(--serif); font-size: 24px; color: var(--pine); }
-  .done p { margin-top: 8px; color: var(--muted); }
+  .done { display: none; text-align: center; padding: 26px 0 14px; }
+  .done .check-big { width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; background: var(--sage-bg); color: var(--sage); display: grid; place-items: center; }
+  .done .check-big svg { width: 32px; height: 32px; }
+  .done strong { display: block; margin-top: 16px; font-size: 22px; font-weight: 800; }
+  .done p { margin-top: 6px; color: var(--muted); }
   .form-card.is-done form { display: none; }
   .form-card.is-done .done { display: block; }
 
-  .label-info { margin-top: 28px; font-size: 13px; color: rgba(255,255,255,.6); }
-  .label-info summary { cursor: pointer; padding: 6px 0; color: rgba(255,255,255,.8); }
-  .label-info dl { margin: 8px 0 0; display: grid; gap: 6px; }
-  .label-info dt { color: rgba(255,255,255,.85); font-weight: 700; }
-  .label-info dd { margin: 0 0 6px; }
+  .label-info { margin-top: 26px; font-size: 14px; color: var(--muted); }
+  .label-info summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700; color: var(--ink); }
+  .label-info dl { margin: 4px 0 0; display: grid; grid-template-columns: 76px 1fr; gap: 6px 12px; }
+  .label-info dd { margin: 0; }
 
-  /* 하단 고정 버튼 */
-  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); box-shadow: 0 -6px 20px rgba(14,42,31,.1); transform: translateY(110%); transition: transform .35s var(--ease); }
+  .foot { padding: 28px 0 110px; font-size: 13px; color: var(--muted); background: var(--bg); }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 -1px 0 var(--line); transform: translateY(110%); transition: transform .35s var(--ease); }
   .bar.show { transform: none; }
   .bar .btn { max-width: 520px; margin: 0 auto; min-height: 54px; font-size: 17px; }
 
   @media (min-width: 768px) {
     .wrap { padding: 0 40px; }
-    .hero { padding-top: 40px; }
-    .hero .wrap { grid-template-columns: 1.05fr .95fr; column-gap: 48px; align-items: center; }
-    .hero-copy { padding-bottom: 80px; }
-    .hero h1 { font-size: 52px; }
-    .hero-visual { margin: 0; align-self: end; }
-    .hero-visual img { aspect-ratio: 4/5; }
-    .hero .zero-wrap { grid-column: 1 / -1; margin: 0 -40px; padding: 0 40px; }
-    .zero { max-width: 640px; }
-    .hero-cta { max-width: 640px; }
-    .hero-cta .btn { max-width: 640px; }
-    section.blk { padding: 96px 0; }
-    .h2 { font-size: 38px; }
-    .call .wrap, .check .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
-    .chat, .check-list { margin-top: 0; }
-    .prod-grid { grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-    .yearend .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-    .price { margin-top: 0; }
-    .how .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-    .voice-list { grid-template-columns: repeat(3, 1fr); }
-    .apply .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
-    .form-card { margin-top: 0; padding: 34px 32px; }
-  }
-  @media (min-width: 768px) and (max-width: 900px) {
-    .hero h1 { font-size: 42px; }
+    .topbar .wrap { height: 60px; }
+    .hero { background: linear-gradient(90deg, var(--bg) 52%, var(--wall) 52%); }
+    .hero-inner { max-width: 1120px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+    .hero-copy { position: static; padding: 0 48px 0 0; }
+    .hero h1 { font-size: 54px; margin-top: 22px; }
+    .hero .lead { font-size: 18px; color: var(--muted); }
+    .pick { background: var(--surface); box-shadow: none; }
+    .pick button { color: var(--muted); }
+    .pick-label { color: var(--muted); }
+    .hero-media { padding-top: 0; }
+    .hero-media::after { display: none; }
+    .hero-media video, .hero-media img { aspect-ratio: 3/4; max-height: calc(100vh - 60px); min-height: 560px; object-position: 50% 80%; }
+    .hero-panel { margin: 30px 0 0; padding: 0; border-radius: 0; background: transparent; max-width: 480px; }
+    .tag { bottom: 32px; left: 24px; }
+    .sec { padding: 112px 0; }
+    .h2 { font-size: 40px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .split > :first-child .phone, .split .checks { margin-top: 0; }
+    .phone { margin-top: 0; }
+    .band img { aspect-ratio: 21/9; object-position: 50% 35%; }
+    .band p { left: max(40px, calc((100% - 1040px) / 2)); bottom: 48px; font-size: 40px; }
+    .prod-grid { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .price-card { margin-top: 0; padding: 32px; }
+    .voices { grid-template-columns: repeat(3, 1fr); }
+    .apply .split { align-items: start; }
+    .form-card { margin-top: 0; padding: 36px 32px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -229,90 +255,112 @@
 </head>
 <body>
 
-<div class="deadline" role="status">
-  <div class="wrap">연말 효도 이벤트 마감까지 <b id="cd">--일 --:--:--</b></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a1 1 0 0 0-1-1H3v13h2M15 18h-6M14 9h4l3 4v5h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M4 4l16 16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="logo">싹<i>딜</i></div>
+    <div class="timer" role="timer" aria-label="연말 이벤트 마감까지 남은 시간"><span>연말 마감까지</span><b id="cd">--일 --:--:--</b></div>
+  </div>
 </div>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="hero-inner">
     <div class="hero-copy">
-      <div class="brand">싹딜</div>
-      <div class="to">
-        <div class="to-label" id="toLabel">누구에게 보낼까요?</div>
-        <div class="to-pick" role="group" aria-labelledby="toLabel">
-          <button type="button" data-who="엄마" aria-pressed="true">엄마</button>
-          <button type="button" data-who="아빠" aria-pressed="false">아빠</button>
-          <button type="button" data-who="엄마 아빠" aria-pressed="false">두 분 다</button>
-        </div>
+      <p class="pick-label" id="pickLabel">누구에게 보낼까요?</p>
+      <div class="pick" role="group" aria-labelledby="pickLabel">
+        <button type="button" data-who="엄마" aria-pressed="true">엄마</button>
+        <button type="button" data-who="아빠" aria-pressed="false">아빠</button>
+        <button type="button" data-who="부모님" aria-pressed="false">두 분 다</button>
       </div>
       <h1>올해 연말 선물은<br><span class="who">엄마</span> 무릎에</h1>
-      <p class="lead">관절 영양제 7일분을 무료로 보내드려요. 내가 신청하면 <span class="who">엄마</span>께 바로 도착해요.</p>
+      <p class="lead">관절 영양제 7일분, 내가 신청하면<br><span class="who">엄마</span> 댁으로 무료로 보내드려요.</p>
+      <div class="hero-panel hero-panel-desk"></div>
     </div>
-    <div class="hero-visual">
-      <img src="assets/gift.webp" width="800" height="1000" alt="빨간 리본으로 묶은 초록 선물 상자">
-      <div class="tag" id="tag" aria-hidden="true"><small>To.</small><strong class="who">엄마</strong><small>무릎 건강 챙겨요</small></div>
+    <div class="hero-media">
+      <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero.webp" aria-label="딸이 엄마에게 빨간 리본 선물상자를 건네며 함께 웃는 모습">
+        <source src="assets/hero.mp4" type="video/mp4">
+      </video>
+      <div class="tag" id="tag" aria-hidden="true"><span>To. <b class="who" style="font-weight:400">엄마</b></span><small>올해도 고마워요</small></div>
     </div>
-    <div class="zero-wrap">
-      <dl class="zero">
-        <div><dt>체험비</dt><dd>0원</dd></div>
-        <div><dt>배송비</dt><dd>0원</dd></div>
-        <div><dt>카드등록</dt><dd>없음</dd></div>
-      </dl>
-      <div class="hero-cta">
-        <a class="btn" href="#apply"><span class="who">엄마</span>께 무료로 보내기</a>
-        <p>신청은 1분, 구매 의무는 없어요</p>
-      </div>
+  </div>
+  <div class="hero-panel" id="heroPanel">
+    <ul class="perks">
+      <li><svg class="ico"><use href="#i-gift"/></svg><span>체험비</span><strong>0원</strong></li>
+      <li><svg class="ico"><use href="#i-truck"/></svg><span>배송비</span><strong>0원</strong></li>
+      <li><svg class="ico"><use href="#i-card"/></svg><span>카드등록</span><strong>없음</strong></li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn" href="#apply" id="heroCta"><svg class="ico"><use href="#i-gift"/></svg><span><span class="who">엄마</span>께 무료로 보내기</span></a>
+      <p class="fine">신청 1분, 구매 의무 없어요</p>
     </div>
   </div>
 </header>
 
 <main>
-  <section class="blk call" aria-labelledby="callTitle">
-    <div class="wrap">
+  <section class="sec" aria-labelledby="callTitle">
+    <div class="wrap split">
       <div>
         <h2 class="h2" id="callTitle">통화할 때마다<br>흘려들은 그 말</h2>
-        <p class="sub">"괜찮아" 뒤에 숨은 신호, 한 번쯤 들어보셨을 거예요.</p>
+        <p class="sub">"괜찮아" 뒤에 숨은 신호, 한 번쯤 들어봤을 거예요.</p>
+        <p class="after">그냥 넘기던 그 말,<br><em>올해는 먼저 챙겨요.</em></p>
       </div>
-      <div>
-        <div class="chat" aria-label="부모님과의 대화 예시">
-          <div class="chat-head"><i aria-hidden="true">🏠</i><span class="who">엄마</span></div>
-          <div class="bub them">요즘 계단 내려갈 때 무릎이 좀 시큰해<time>오후 8:12</time></div>
+      <div class="phone" aria-label="부모님과 나눈 대화 예시">
+        <div class="phone-head"><span class="avatar"><svg class="ico"><use href="#i-home"/></svg></span><b class="who">엄마</b></div>
+        <div class="msgs">
+          <div class="bub">요즘 계단 내려갈 때 무릎이 좀 시큰해<time>오후 8:12</time></div>
           <div class="bub me">병원은 가봤어?<time>오후 8:13</time></div>
-          <div class="bub them">에이 나이 들면 다 그래~ 너나 밥 잘 챙겨 먹어<time>오후 8:13</time></div>
+          <div class="bub">에이 나이 들면 다 그래~<br>너나 밥 잘 챙겨 먹어<time>오후 8:13</time></div>
         </div>
-        <p class="after-call">그냥 넘기던 그 말,<br>올해는 먼저 챙겨드려요.</p>
       </div>
     </div>
   </section>
 
-  <section class="blk check" aria-labelledby="checkTitle">
-    <div class="wrap">
+  <section class="sec gray" aria-labelledby="checkTitle">
+    <div class="wrap split">
       <div>
         <h2 class="h2" id="checkTitle">요즘 <span class="who">엄마</span>,<br>이런 모습 있었나요?</h2>
-        <p class="sub">본가에 갔을 때를 떠올리며 눌러보세요.</p>
+        <p class="sub">본가에 갔던 날을 떠올리며 눌러보세요.</p>
       </div>
       <div>
-        <ul class="check-list" id="checks">
-          <li><input type="checkbox" id="c1"><label for="c1"><span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>계단에서 난간을 꼭 잡고 다녀요</label></li>
-          <li><input type="checkbox" id="c2"><label for="c2"><span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>앉았다 일어날 때 "아이고" 소리가 나요</label></li>
-          <li><input type="checkbox" id="c3"><label for="c3"><span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>같이 걷다 보면 자꾸 쉬었다 가자고 해요</label></li>
-          <li><input type="checkbox" id="c4"><label for="c4"><span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>김장이나 집안일 뒤엔 며칠씩 무릎을 주물러요</label></li>
+        <ul class="checks" id="checks">
+          <li><input type="checkbox" id="c1"><label for="c1"><span class="box"><svg><use href="#i-check"/></svg></span>계단에서 난간을 꼭 잡고 다녀요</label></li>
+          <li><input type="checkbox" id="c2"><label for="c2"><span class="box"><svg><use href="#i-check"/></svg></span>앉았다 일어날 때 "아이고" 소리가 나요</label></li>
+          <li><input type="checkbox" id="c3"><label for="c3"><span class="box"><svg><use href="#i-check"/></svg></span>같이 걷다 보면 자꾸 쉬었다 가자고 해요</label></li>
+          <li><input type="checkbox" id="c4"><label for="c4"><span class="box"><svg><use href="#i-check"/></svg></span>김장, 집안일 뒤엔 무릎을 주물러요</label></li>
         </ul>
-        <p class="verdict" id="verdict" aria-live="polite">하나라도 떠오르면, 지금이 챙겨드릴 때예요.</p>
+        <div class="meter">
+          <div class="meter-bar"><i id="meterFill"></i></div>
+          <p id="verdict" aria-live="polite">하나라도 떠오르면, 지금이 챙겨드릴 때예요.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="blk prod" aria-labelledby="prodTitle">
+  <figure class="band">
+    <img src="assets/active.webp" width="800" height="1000" alt="겨울 공원 계단을 웃으며 오르는 60대 부부" loading="lazy">
+    <p>올겨울엔 계단도, 산책도<br>같이 가볍게 걸어요</p>
+  </figure>
+
+  <section class="sec" aria-labelledby="prodTitle">
     <div class="wrap">
       <h2 class="h2" id="prodTitle">보내드리는 건<br>MSM 관절 영양제예요</h2>
-      <p class="sub">식약처가 인정한 기능성 원료로, 하루 한 번 두 알이면 돼요.</p>
+      <p class="sub">하루 한 번, 두 알이면 돼요.</p>
       <div class="prod-grid">
-        <div class="prod-photo"><img src="assets/couple.webp" width="800" height="1000" alt="겨울 공원 계단을 함께 오르며 웃는 60대 부부" loading="lazy"></div>
+        <div class="prod-photo"><img src="assets/product.webp" width="800" height="1000" alt="흰색 영양제 상자와 알약" loading="lazy"></div>
         <div>
-          <div class="big-dose"><strong>1,600mg</strong><span>하루 2정으로 채우는 MSM</span></div>
+          <span class="badge"><svg class="ico"><use href="#i-shield"/></svg>식약처 인정 기능성 원료</span>
+          <div class="dose"><strong>1,600mg</strong><span>하루 2정으로 채우는 MSM</span></div>
           <dl class="spec">
-            <div><dt>제품명</dt><dd>K-관절보연 MSM (동서바이오팜)</dd></div>
+            <div><dt>제품명</dt><dd>K-관절보연 MSM</dd></div>
             <div><dt>기능성</dt><dd>관절 및 연골 건강에 도움을 줄 수 있음</dd></div>
             <div><dt>먹는 법</dt><dd>1일 1회, 2정</dd></div>
             <div><dt>체험분</dt><dd>7일분 (14정)</dd></div>
@@ -323,57 +371,62 @@
     </div>
   </section>
 
-  <section class="blk yearend" aria-labelledby="yeTitle">
-    <div class="wrap">
+  <section class="sec gray" aria-labelledby="priceTitle">
+    <div class="wrap split">
       <div>
-        <h2 class="h2" id="yeTitle">12월 31일까지만<br>체험분이 0원이에요</h2>
-        <p class="sub">드셔보고 맞으면 그때 구매하셔도 돼요. 카드 등록도, 자동 결제도 없어요.</p>
+        <h2 class="h2" id="priceTitle">12월 31일까지만<br>체험분이 0원이에요</h2>
+        <p class="sub">드셔보고 맞으면 그때 구매하셔도 돼요.</p>
       </div>
-      <div>
-        <div class="price">
-          <div class="price-row"><span>정품 3개월분</span><s>698,000원</s></div>
-          <div class="price-row free"><span>7일 체험분 + 배송비</span><strong>0원</strong></div>
-        </div>
-        <div class="card-perk">
-          <div class="env" aria-hidden="true"></div>
-          <div><b>연말 손편지 카드 동봉</b><p>신청서에 적은 한마디를 카드에 옮겨 담아 함께 보내드려요.</p></div>
-        </div>
+      <div class="price-card">
+        <div class="price-line"><span>정품 3개월분</span><s>698,000원</s></div>
+        <div class="price-line"><span>7일 체험분 + 배송비</span><span>0원</span></div>
+        <div class="price-total"><span>내가 내는 돈</span><strong>0원</strong></div>
+        <ul class="rules">
+          <li><svg class="ico"><use href="#i-check"/></svg>카드 등록, 자동 결제 없음</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>구매 의무 없음</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>손편지 카드 함께 동봉</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="blk how" aria-labelledby="howTitle">
-    <div class="wrap">
+  <section class="sec" aria-labelledby="howTitle">
+    <div class="wrap split">
       <div>
         <h2 class="h2" id="howTitle">신청은 내가,<br>받는 건 <span class="who">엄마</span>가</h2>
         <ol class="steps">
-          <li><div><b>내가 1분 만에 신청</b><p>받으실 분 주소와 한마디만 적어요</p></div></li>
+          <li><div><b>내가 1분 만에 신청</b><p>받으실 주소와 한마디만 적어요</p></div></li>
           <li><div><b><span class="who">엄마</span> 댁으로 배송</b><p>7일분과 손편지 카드를 함께 담아요</p></div></li>
-          <li><div><b>7일 동안 드셔보기</b><p>하루 2정, 몸으로 직접 느껴보세요</p></div></li>
-          <li><div><b>맞으면 그때 구매</b><p>안 맞으면 그걸로 끝, 연락 한 통이면 돼요</p></div></li>
+          <li><div><b>7일 동안 드셔보기</b><p>하루 2정, 직접 드셔보고 판단해요</p></div></li>
+          <li><div><b>맞으면 그때 구매</b><p>안 맞으면 그걸로 끝이에요</p></div></li>
         </ol>
       </div>
-      <div class="parcel"><img src="assets/parcel.webp" width="800" height="800" alt="영양제 상자와 빨간 봉투 카드가 담긴 택배 상자" loading="lazy"></div>
+      <div class="unbox"><img src="assets/unbox.webp" width="800" height="800" alt="택배 상자를 열고 손편지를 읽으며 웃는 어머니" loading="lazy"></div>
     </div>
   </section>
 
-  <section class="blk voices" aria-labelledby="vTitle">
+  <section class="sec gray" aria-labelledby="vTitle">
     <div class="wrap">
       <h2 class="h2" id="vTitle">먼저 보내드린 분들</h2>
-      <div class="voice-list">
-        <figure class="voice" style="margin:0"><q>카드에 쓴 한마디 보고 엄마가 전화를 먼저 하셨어요. 그게 제일 좋았어요.</q><p>30대 딸, 엄마께 보냄</p></figure>
-        <figure class="voice" style="margin:0"><q>멀리 살아서 자주 못 가는데, 주소만 넣으면 돼서 편했어요.</q><p>20대 아들, 부모님께 보냄</p></figure>
-        <figure class="voice" style="margin:0"><q>비싼 거 덜컥 사기 전에 먼저 드셔보게 할 수 있어서 마음이 놓였어요.</q><p>30대 아들, 아빠께 보냄</p></figure>
+      <div class="voices">
+        <figure class="voice"><div class="stars" aria-label="별점 5점"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><q>카드에 쓴 한마디 보고 엄마가 먼저 전화하셨어요. 그게 제일 좋았어요.</q><p>30대 딸, 엄마께 보냄</p></figure>
+        <figure class="voice"><div class="stars" aria-label="별점 5점"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><q>멀리 살아서 자주 못 가는데, 주소만 넣으면 돼서 편했어요.</q><p>20대 아들, 부모님께 보냄</p></figure>
+        <figure class="voice"><div class="stars" aria-label="별점 5점"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><q>비싼 거 덜컥 사기 전에 먼저 드셔보게 할 수 있어서 마음이 놓였어요.</q><p>30대 아들, 아빠께 보냄</p></figure>
       </div>
       <p class="sample">※ 시안용 예시 문구예요. 실제 후기로 바꿔 넣어 주세요.</p>
     </div>
   </section>
 
   <section class="apply" id="apply" aria-labelledby="aTitle">
-    <div class="wrap">
+    <div class="wrap split">
       <div>
         <h2 class="h2" id="aTitle"><span class="who">엄마</span>께 보내는<br>7일 무료체험 신청</h2>
-        <p class="sub">신청하신 분께 배송 안내 연락을 드려요.</p>
+        <p class="sub">적어주신 한마디는 이렇게 카드에 담겨요.</p>
+        <div class="card-preview" aria-hidden="true">
+          <div class="to-line">To. <span class="who">엄마</span></div>
+          <div class="msg" id="cardMsg">올해도 고생 많았어요. 무릎 잘 챙겨요!</div>
+          <div class="from" id="cardFrom">from. 사랑하는 자식</div>
+        </div>
         <details class="label-info">
           <summary>건강기능식품 표시사항 보기</summary>
           <dl>
@@ -388,11 +441,11 @@
       <div class="form-card" id="formCard">
         <form id="form" novalidate>
           <div class="fld">
-            <label for="name">신청자 이름 <small>(나)</small></label>
-            <input class="inp" id="name" name="name" autocomplete="name" placeholder="홍길동" required>
+            <label for="name">내 이름</label>
+            <input class="inp" id="name" name="name" autocomplete="name" placeholder="이름을 적어 주세요" required>
           </div>
           <div class="fld">
-            <label for="tel">신청자 연락처</label>
+            <label for="tel">내 연락처</label>
             <input class="inp" id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required>
           </div>
           <div class="fld">
@@ -400,7 +453,7 @@
             <div class="seg" role="radiogroup" aria-labelledby="whoLbl">
               <input type="radio" name="who" id="w1" value="엄마" checked><label for="w1">엄마</label>
               <input type="radio" name="who" id="w2" value="아빠"><label for="w2">아빠</label>
-              <input type="radio" name="who" id="w3" value="엄마 아빠"><label for="w3">두 분 다</label>
+              <input type="radio" name="who" id="w3" value="부모님"><label for="w3">두 분 다</label>
             </div>
           </div>
           <div class="fld">
@@ -417,31 +470,47 @@
           </div>
           <div class="fld">
             <label for="msg">카드에 적을 한마디 <small>(선택)</small></label>
-            <textarea class="inp" id="msg" name="msg" maxlength="60" placeholder="올해도 고생 많으셨어요. 무릎 잘 챙기세요!"></textarea>
+            <textarea class="inp" id="msg" name="msg" maxlength="50" placeholder="올해도 고생 많았어요. 무릎 잘 챙겨요!"></textarea>
+            <div class="count"><span id="msgCount">0</span>/50</div>
           </div>
-          <label class="agree"><input type="checkbox" id="agree" required><span>[필수] 배송·안내 연락을 위한 개인정보(이름·연락처·주소) 수집·이용에 동의합니다.</span></label>
-          <p class="err" id="err" aria-live="assertive"></p>
-          <button class="btn" type="submit"><span class="who">엄마</span>께 무료로 보내기</button>
+          <label class="agree"><input type="checkbox" id="agree"><span>[필수] 배송과 안내 연락을 위한 개인정보(이름, 연락처, 주소) 수집·이용에 동의해요.</span></label>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn" type="submit"><svg class="ico"><use href="#i-gift"/></svg><span><span class="who">엄마</span>께 무료로 보내기</span></button>
         </form>
         <div class="done" role="status">
+          <div class="check-big"><svg><use href="#i-check"/></svg></div>
           <strong>신청이 완료됐어요</strong>
-          <p>배송 전에 신청하신 번호로 안내 연락을 드릴게요.</p>
+          <p>배송 전에 적어주신 번호로 안내 연락을 드릴게요.</p>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<div class="bar" id="bar"><a class="btn" href="#apply"><span class="who">엄마</span>께 무료로 보내기</a></div>
+<footer class="foot"><div class="wrap">싹딜 · 건강기능식품 체험 이벤트. 체험분 소진 시 조기 마감될 수 있어요.</div></footer>
+
+<div class="bar" id="bar"><a class="btn" href="#apply"><svg class="ico"><use href="#i-gift"/></svg><span><span class="who">엄마</span>께 무료로 보내기</span></a></div>
 
 <script>
 (function () {
-  // 받는 분 선택: 페이지 문구와 신청서 함께 바뀜
-  var whoEls = document.querySelectorAll('.who');
-  var picks = document.querySelectorAll('.to-pick button');
+  var mq = window.matchMedia('(min-width: 768px)');
+  // 데스크톱에선 혜택·버튼 패널을 왼쪽 문구 아래로 이동
+  var panel = document.getElementById('heroPanel');
+  var heroCopy = document.querySelector('.hero-copy');
+  var heroHost = document.querySelector('.hero');
+  var deskSlot = document.querySelector('.hero-panel-desk');
+  function placePanel() {
+    if (mq.matches) { deskSlot.replaceWith(panel); }
+    else if (panel.parentNode !== heroHost) { heroCopy.appendChild(deskSlot); heroHost.appendChild(panel); }
+  }
+  placePanel();
+  mq.addEventListener ? mq.addEventListener('change', placePanel) : mq.addListener(placePanel);
+
+  // 받는 분 선택: 문구·카드·신청서 연동
+  var picks = document.querySelectorAll('.pick button');
   var tag = document.getElementById('tag');
   function setWho(w, fromForm) {
-    whoEls.forEach(function (el) { el.textContent = w; });
+    document.querySelectorAll('.who').forEach(function (el) { el.textContent = w; });
     picks.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.who === w)); });
     if (!fromForm) {
       var r = document.querySelector('input[name="who"][value="' + w + '"]');
@@ -456,18 +525,34 @@
 
   // 체크리스트
   var verdict = document.getElementById('verdict');
+  var fill = document.getElementById('meterFill');
   var msgs = [
     '하나라도 떠오르면, 지금이 챙겨드릴 때예요.',
-    '1개 체크. 작은 신호일 때 챙겨드리면 좋아요.',
-    '2개 체크. 7일 체험으로 먼저 시작해 보세요.',
-    '3개 체크. 올해 선물은 이걸로 정해도 좋겠어요.',
-    '4개 모두. 이번 주 안에 꼭 보내드려요.'
+    '작은 신호일 때 챙겨드리면 좋아요.',
+    '7일 체험으로 먼저 시작해 보세요.',
+    '올해 선물은 이걸로 정해도 좋겠어요.',
+    '이번 주 안에 꼭 보내드려요.'
   ];
   document.querySelectorAll('#checks input').forEach(function (c) {
     c.addEventListener('change', function () {
       var n = document.querySelectorAll('#checks input:checked').length;
-      verdict.innerHTML = n ? '<b>' + msgs[n].split('.')[0] + '.</b>' + msgs[n].slice(msgs[n].indexOf('.') + 1) : msgs[0];
+      fill.style.width = (n * 25) + '%';
+      verdict.textContent = n ? n + '개 체크, ' + msgs[n] : msgs[0];
     });
+  });
+
+  // 카드 미리보기
+  var msg = document.getElementById('msg');
+  var cardMsg = document.getElementById('cardMsg');
+  var cardFrom = document.getElementById('cardFrom');
+  var nameIn = document.getElementById('name');
+  var defMsg = cardMsg.textContent;
+  msg.addEventListener('input', function () {
+    cardMsg.textContent = msg.value.trim() || defMsg;
+    document.getElementById('msgCount').textContent = msg.value.length;
+  });
+  nameIn.addEventListener('input', function () {
+    cardFrom.textContent = 'from. ' + (nameIn.value.trim() || '사랑하는 자식');
   });
 
   // 연말 마감 카운트다운 (한국시간 12/31 23:59:59)
@@ -481,14 +566,16 @@
   }
   tick(); setInterval(tick, 1000);
 
-  // 하단 고정 버튼: 히어로 버튼이 화면에 없을 때 보이고, 신청서에선 숨김
+  // 하단 고정 버튼: 첫 화면 버튼이 안 보일 때만, 신청서에선 숨김
   var bar = document.getElementById('bar');
-  var heroCta = document.querySelector('.hero-cta');
-  var apply = document.getElementById('apply');
-  var pastHero = false, atForm = false;
-  function upd() { bar.classList.toggle('show', pastHero && !atForm); }
-  new IntersectionObserver(function (e) { pastHero = !e[0].isIntersecting; upd(); }).observe(heroCta);
-  new IntersectionObserver(function (e) { atForm = e[0].isIntersecting; upd(); }, { rootMargin: '0px 0px -30% 0px' }).observe(apply);
+  var heroOut = false, atForm = false;
+  function upd() { bar.classList.toggle('show', heroOut && !atForm); }
+  new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; upd(); }).observe(document.getElementById('heroCta'));
+  new IntersectionObserver(function (e) { atForm = e[0].isIntersecting; upd(); }, { rootMargin: '0px 0px -35% 0px' }).observe(document.getElementById('apply'));
+
+  // 동작 줄이기 설정이면 영상 정지
+  var vid = document.getElementById('heroVideo');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.removeAttribute('autoplay'); vid.pause(); }
 
   // 연락처 자동 하이픈
   var tel = document.getElementById('tel');
@@ -502,15 +589,16 @@
   var err = document.getElementById('err');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = form.elements, msg = '';
-    if (!f.name.value.trim()) msg = '신청자 이름을 적어 주세요.';
-    else if (!/^01\d-\d{3,4}-\d{4}$/.test(f.tel.value)) msg = '연락처를 010-0000-0000 형식으로 적어 주세요.';
-    else if (!form.querySelector('input[name="age"]:checked')) msg = '받으실 분 연령대를 골라 주세요.';
-    else if (!f.addr.value.trim()) msg = '받으실 주소를 적어 주세요.';
-    else if (!f.agree.checked) msg = '개인정보 수집·이용에 동의해야 신청할 수 있어요.';
-    err.textContent = msg;
-    if (msg) return;
-    // TODO: 실제 DB 수집 주소(구글 시트·DB카트 등)로 전송 연결
+    var f = form.elements, msgTxt = '', bad = null;
+    form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    if (!f.name.value.trim()) { msgTxt = '내 이름을 적어 주세요.'; bad = f.name; }
+    else if (!/^01\d-\d{3,4}-\d{4}$/.test(f.tel.value)) { msgTxt = '연락처를 010-0000-0000 형식으로 적어 주세요.'; bad = f.tel; }
+    else if (!form.querySelector('input[name="age"]:checked')) { msgTxt = '받으실 분 연령대를 골라 주세요.'; bad = f.a1; }
+    else if (!f.addr.value.trim()) { msgTxt = '받으실 주소를 적어 주세요.'; bad = f.addr; }
+    else if (!f.agree.checked) { msgTxt = '개인정보 수집·이용에 동의해야 신청할 수 있어요.'; bad = f.agree; }
+    err.textContent = msgTxt;
+    if (bad) { if (bad.classList.contains('inp')) bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
+    // TODO: 실제 DB 수집 주소(구글 시트, DB카트 등)로 전송 연결
     document.getElementById('formCard').classList.add('is-done');
   });
 })();
