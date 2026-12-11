@@ -134,6 +134,9 @@
   .prod-photo { border-radius: 24px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); padding: 12px; }
   .prod-fig figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
   .prod-fig figcaption b { color: var(--red-deep); }
+  .nw { white-space: nowrap; }
+  h1, h2 { text-wrap: balance; }
+  p, li, dd, figcaption, q, summary { text-wrap: pretty; }
   .prod-photo img { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: contain; }
   .badge { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 99px; background: var(--sage-bg); color: var(--sage); font-size: 14px; font-weight: 700; }
   .badge .ico { width: 16px; height: 16px; }
@@ -390,7 +393,7 @@
       <div class="prod-grid">
         <figure class="prod-fig">
           <div class="prod-photo"><img src="assets/product.webp" width="800" height="800" alt="동서바이오팜 K-관절보연 MSM 정품 박스(6개입)와 낱알 포장" loading="lazy"></div>
-          <figcaption>사진은 정품 3개월분(소박스 6개, 698,000원)이에요. 무료체험은 이 중 <b>7일분(소박스 1개)</b>만 보내드려요.</figcaption>
+          <figcaption><span class="nw">사진은 정품 3개월분</span> <span class="nw">(소박스 6개, 698,000원)이에요.</span><br>무료체험은 이 중 <b class="nw">7일분(소박스 1개)</b>만 보내드려요.</figcaption>
         </figure>
         <div>
           <span class="badge"><svg class="ico"><use href="#i-shield"/></svg>식약처 인정 기능성</span>
@@ -466,9 +469,9 @@
       <h2 class="h2" id="vTitle">먼저 드셔보신 부모님들</h2>
       <p class="sub">무료체험을 받아보신 분들이 남겨주신 이야기예요.</p>
       <div class="voices">
-        <figure class="voice"><q>상자 열어보니 소박스가 6개 가지런히 들어있었어요. 포장이 고급스러워서 믿음이 가네요.</q><p>김○○, 60대 여성</p></figure>
-        <figure class="voice"><q>품질보증서까지 들어 있어서 안심하고 먹고 있어요. 먼저 먹어보고 정할 수 있어 좋았네요.</q><p>최○○, 70대 여성</p></figure>
-        <figure class="voice"><q>신청하고 금방 도착했어요. 안내지에 먹는 법이 잘 적혀 있어서 따라 하기 쉬웠어요.</q><p>정○○, 50대 여성</p></figure>
+        <figure class="voice"><q>상자 열어보니 소박스가 6개 가지런히 들어있었어요.<br>포장이 고급스러워서 믿음이 가네요.</q><p>김○○, 60대 여성</p></figure>
+        <figure class="voice"><q>품질보증서까지 들어 있어서 안심하고 먹고 있어요.<br>먼저 먹어보고 정할 수 있어 좋았네요.</q><p>최○○, 70대 여성</p></figure>
+        <figure class="voice"><q>신청하고 금방 도착했어요.<br>안내지에 먹는 법이 잘 적혀 있어서 따라 하기 쉬웠어요.</q><p>정○○, 50대 여성</p></figure>
       </div>
     </div>
   </section>
@@ -505,14 +508,6 @@
             <input class="inp" id="rname" name="rname" autocomplete="off" placeholder="택배 받으실 분 이름" required>
           </div>
           <div class="fld">
-            <span class="lbl" id="ageLbl">받으실 분 연령대 <small>(50대 이상)</small></span>
-            <div class="seg" role="radiogroup" aria-labelledby="ageLbl">
-              <input type="radio" name="age" id="a1" value="50대"><label for="a1">50대</label>
-              <input type="radio" name="age" id="a2" value="60대"><label for="a2">60대</label>
-              <input type="radio" name="age" id="a3" value="70대 이상"><label for="a3">70대 이상</label>
-            </div>
-          </div>
-          <div class="fld">
             <label for="addr">받으실 주소</label>
             <input class="inp" id="addr" name="addr" autocomplete="street-address" placeholder="부모님 댁 주소" required>
           </div>
@@ -520,7 +515,7 @@
             <label class="agree all"><input type="checkbox" id="agreeAll"><span>전체 동의 (선택 항목 포함)</span></label>
             <div class="agree-item">
               <label class="agree"><input type="checkbox" id="agree" class="agree-one"><span>[필수] 무료체험 신청을 위한 개인정보 수집·이용 동의</span></label>
-              <details><summary>내용 보기</summary><p>주식회사 투게더는 신청 확인, 배송 및 안내를 위해 신청자의 이름·연락처와 받으실 분의 성함·연령대·주소를 수집하며 상담 완료 또는 취소 후 1년간 보관합니다. 동의를 거부하실 수 있으며, 거부 시 무료체험 신청이 어렵습니다.</p></details>
+              <details><summary>내용 보기</summary><p>주식회사 투게더는 신청 확인, 배송 및 안내를 위해 신청자의 이름·연락처와 받으실 분의 성함·주소를 수집하며 상담 완료 또는 취소 후 1년간 보관합니다. 동의를 거부하실 수 있으며, 거부 시 무료체험 신청이 어렵습니다.</p></details>
             </div>
             <div class="agree-item">
               <label class="agree"><input type="checkbox" id="marketing" class="agree-one"><span>[선택] 마케팅을 위한 개인정보 이용 동의</span></label>
@@ -638,7 +633,6 @@
     if (!f.name.value.trim()) { msgTxt = '내 이름을 적어 주세요.'; bad = f.name; }
     else if (!/^01\d-\d{3,4}-\d{4}$/.test(f.tel.value)) { msgTxt = '연락처를 010-0000-0000 형식으로 적어 주세요.'; bad = f.tel; }
     else if (!f.rname.value.trim()) { msgTxt = '받으실 분 성함을 적어 주세요.'; bad = f.rname; }
-    else if (!form.querySelector('input[name="age"]:checked')) { msgTxt = '받으실 분 연령대를 골라 주세요.'; bad = f.a1; }
     else if (!f.addr.value.trim()) { msgTxt = '받으실 주소를 적어 주세요.'; bad = f.addr; }
     else if (!f.agree.checked) { msgTxt = '필수 동의를 확인해 주세요.'; bad = f.agree; }
     err.textContent = msgTxt;
