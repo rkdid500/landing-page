@@ -51,15 +51,11 @@
 
   /* 히어로 */
   .hero { position: relative; background: var(--wall); overflow: hidden; }
-  .hero-media { position: relative; padding-top: 168px; background: var(--wall); }
+  .hero-media { position: relative; padding-top: 84px; background: var(--wall); }
   .hero-media video, .hero-media img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 100%; }
-  .hero-media::after { content: ""; position: absolute; inset: 0 0 auto; height: 300px; background: linear-gradient(var(--wall) 168px, rgba(218,209,202,0)); pointer-events: none; }
+  .hero-media::after { content: ""; position: absolute; inset: 0 0 auto; height: 220px; background: linear-gradient(var(--wall) 84px, rgba(218,209,202,0)); pointer-events: none; }
   .hero-copy { position: absolute; z-index: 2; left: 0; right: 0; top: 0; padding: 26px 20px 0; }
-  .pick-label { font-size: 15px; font-weight: 700; color: #5b4f47; }
-  .pick { display: flex; gap: 6px; margin-top: 10px; padding: 4px; width: max-content; border-radius: 999px; background: rgba(255,255,255,.6); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-  .pick button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; font-size: 16px; font-weight: 700; color: #5b4f47; cursor: pointer; transition: background-color .25s var(--ease), color .25s; }
-  .pick button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-  .hero h1 { margin-top: 18px; font-size: 34px; line-height: 1.28; font-weight: 800; letter-spacing: -.05em; }
+  .hero h1 { margin-top: 12px; font-size: 34px; line-height: 1.28; font-weight: 800; letter-spacing: -.05em; }
   .hero h1 .who { color: var(--red); }
   .hero .lead { margin-top: 10px; font-size: 16px; color: #4d433c; }
   .tag { position: absolute; z-index: 2; left: 16px; bottom: 48px; padding: 10px 16px 12px; background: #fff; border-radius: 14px; box-shadow: 0 16px 34px rgba(60,40,30,.18); transform: rotate(-4deg); font-family: var(--hand); color: #3a2f29; line-height: 1.05; }
@@ -225,11 +221,8 @@
     .hero { background: linear-gradient(90deg, var(--bg) 52%, var(--wall) 52%); }
     .hero-inner { max-width: 1120px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
     .hero-copy { position: static; padding: 0 48px 0 0; }
-    .hero h1 { font-size: 54px; margin-top: 22px; }
+    .hero h1 { font-size: 54px; margin-top: 0; }
     .hero .lead { font-size: 18px; color: var(--muted); }
-    .pick { background: var(--surface); box-shadow: none; }
-    .pick button { color: var(--muted); }
-    .pick-label { color: var(--muted); }
     .hero-media { padding-top: 0; }
     .hero-media::after { display: none; }
     .hero-media video, .hero-media img { aspect-ratio: 3/4; max-height: calc(100vh - 60px); min-height: 560px; object-position: 50% 80%; }
@@ -275,12 +268,6 @@
 <header class="hero">
   <div class="hero-inner">
     <div class="hero-copy">
-      <p class="pick-label" id="pickLabel">누구에게 보낼까요?</p>
-      <div class="pick" role="group" aria-labelledby="pickLabel">
-        <button type="button" data-who="엄마" aria-pressed="true">엄마</button>
-        <button type="button" data-who="아빠" aria-pressed="false">아빠</button>
-        <button type="button" data-who="부모님" aria-pressed="false">두 분 다</button>
-      </div>
       <h1>올해 연말 선물은<br><span class="who">엄마</span> 무릎에</h1>
       <p class="lead">관절 영양제 7일분, 내가 신청하면<br><span class="who">엄마</span> 댁으로 무료로 보내드려요.</p>
       <div class="hero-panel hero-panel-desk"></div>
