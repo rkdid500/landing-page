@@ -149,8 +149,8 @@
   .price-src { margin-top: 14px; font-size: 13px; color: var(--muted); }
   .inbox { margin-top: 6px; padding: 20px; border-radius: 20px; background: var(--surface); }
   .inbox-head { font-size: 16px; font-weight: 800; }
-  .inbox ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .inbox li { padding: 12px 14px; border-radius: 14px; background: var(--bg); }
+  .inbox ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  .inbox li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 12px 14px; border-radius: 14px; background: var(--bg); }
   .inbox b { display: block; font-size: 15px; }
   .inbox span { display: block; font-size: 13px; color: var(--muted); line-height: 1.4; }
   .note { margin-top: 12px; font-size: 13px; color: var(--muted); }
@@ -196,11 +196,6 @@
 
   /* 신청 */
   .apply { padding: 72px 0 120px; background: var(--surface); }
-  .card-preview { position: relative; margin-top: 26px; max-width: 360px; padding: 22px 22px 26px; border-radius: 6px; background: #fffdf8; box-shadow: 0 2px 4px rgba(24,32,43,.05), 0 18px 40px rgba(24,32,43,.12); transform: rotate(-1.5deg); }
-  .card-preview::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--red); border-radius: 6px 6px 0 0; }
-  .card-preview .to-line { font-family: var(--hand); font-size: 28px; line-height: 1.1; color: #3a2f29; }
-  .card-preview .msg { margin-top: 8px; min-height: 60px; font-family: var(--hand); font-size: 26px; line-height: 1.25; color: #3a2f29; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .card-preview .from { margin-top: 6px; text-align: right; font-family: var(--hand); font-size: 24px; color: var(--muted); }
   .card-cap { margin-top: 14px; font-size: 14px; color: var(--muted); }
   .form-card { margin-top: 28px; padding: 24px 20px; border-radius: 24px; background: var(--bg); box-shadow: var(--shadow); }
   .fld + .fld { margin-top: 18px; }
@@ -216,7 +211,6 @@
   .seg label { display: grid; place-items: center; min-height: 50px; border-radius: 14px; background: var(--surface); font-size: 15px; font-weight: 700; color: var(--muted); cursor: pointer; transition: background-color .2s, color .2s; }
   .seg input:checked + label { background: var(--ink); color: #fff; }
   .seg input:focus-visible + label { outline: 3px solid var(--red); outline-offset: 2px; }
-  .count { margin-top: 6px; text-align: right; font-size: 13px; color: var(--muted); }
   .consent { margin-top: 20px; padding: 16px; border-radius: 16px; background: var(--surface); }
   .agree { display: flex; gap: 10px; align-items: flex-start; min-height: 28px; font-size: 14px; color: var(--ink); cursor: pointer; }
   .agree.all { padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--line); font-weight: 800; font-size: 15px; }
@@ -424,7 +418,6 @@
         <ul class="rules">
           <li><svg class="ico"><use href="#i-check"/></svg>카드 등록, 자동 결제 없음</li>
           <li><svg class="ico"><use href="#i-check"/></svg>구매 의무 없음</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>손편지 카드 함께 동봉</li>
         </ul>
         <p class="price-src">정품 판매가격: 제품 박스 표기 권장소비자가격</p>
       </div>
@@ -447,11 +440,10 @@
             <li><b>7일 체험분</b><span>소박스 1개, 하루 2정</span></li>
             <li><b>체험 안내문</b><span>드시는 방법과 체험 안내</span></li>
             <li><b>품질보증서</b><span>동서바이오팜 품질 보증</span></li>
-            <li><b>손편지 카드</b><span>신청서에 적은 한마디</span></li>
           </ul>
         </div>
       </div>
-      <div class="unbox"><img src="assets/unbox.webp" width="800" height="800" alt="택배 상자를 열고 손편지를 읽으며 웃는 어머니" loading="lazy"></div>
+      <div class="unbox"><img src="assets/unbox.webp" width="800" height="800" alt="택배 상자를 열어보며 웃는 어머니" loading="lazy"></div>
     </div>
   </section>
 
@@ -471,12 +463,7 @@
     <div class="wrap split">
       <div>
         <h2 class="h2" id="aTitle"><span class="who">엄마</span>께 보내는<br>7일 무료체험 신청</h2>
-        <p class="sub">적어주신 한마디는 이렇게 카드에 담겨요.</p>
-        <div class="card-preview" aria-hidden="true">
-          <div class="to-line">To. <span class="who">엄마</span></div>
-          <div class="msg" id="cardMsg">올해도 고생 많았어요. 무릎 잘 챙겨요!</div>
-          <div class="from" id="cardFrom">from. 사랑하는 자식</div>
-        </div>
+        <p class="sub">신청은 1분이면 끝나요. 카드 등록도, 구매 의무도 없어요.</p>
         <details class="label-info">
           <summary>건강기능식품 표시사항 보기</summary>
           <dl>
@@ -521,11 +508,6 @@
           <div class="fld">
             <label for="addr">받으실 주소</label>
             <input class="inp" id="addr" name="addr" autocomplete="street-address" placeholder="부모님 댁 주소" required>
-          </div>
-          <div class="fld">
-            <label for="msg">카드에 적을 한마디 <small>(선택)</small></label>
-            <textarea class="inp" id="msg" name="msg" maxlength="50" placeholder="올해도 고생 많았어요. 무릎 잘 챙겨요!"></textarea>
-            <div class="count"><span id="msgCount">0</span>/50</div>
           </div>
           <div class="consent">
             <label class="agree all"><input type="checkbox" id="agreeAll"><span>전체 동의 (선택 항목 포함)</span></label>
@@ -581,7 +563,7 @@
   placePanel();
   mq.addEventListener ? mq.addEventListener('change', placePanel) : mq.addListener(placePanel);
 
-  // 받는 분 선택: 문구·카드·신청서 연동
+  // 받는 분 선택: 문구·신청서 연동
   var picks = document.querySelectorAll('.pick button');
   var tag = document.getElementById('tag');
   function setWho(w, fromForm) {
@@ -616,19 +598,6 @@
     });
   });
 
-  // 카드 미리보기
-  var msg = document.getElementById('msg');
-  var cardMsg = document.getElementById('cardMsg');
-  var cardFrom = document.getElementById('cardFrom');
-  var nameIn = document.getElementById('name');
-  var defMsg = cardMsg.textContent;
-  msg.addEventListener('input', function () {
-    cardMsg.textContent = msg.value.trim() || defMsg;
-    document.getElementById('msgCount').textContent = msg.value.length;
-  });
-  nameIn.addEventListener('input', function () {
-    cardFrom.textContent = 'from. ' + (nameIn.value.trim() || '사랑하는 자식');
-  });
 
   // 연말 마감 카운트다운 (한국시간 12/31 23:59:59)
   var end = new Date('2026-12-31T23:59:59+09:00').getTime();
