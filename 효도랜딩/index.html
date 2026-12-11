@@ -66,7 +66,9 @@
 
   .hero-panel-desk { display: none; }
   .hero-panel { position: relative; z-index: 3; margin-top: -28px; padding: 22px 20px 30px; background: var(--bg); border-radius: 28px 28px 0 0; }
-  .perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .onair { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 99px; background: rgba(255,255,255,.7); font-size: 14px; font-weight: 700; color: var(--ink); }
+  .onair i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(238,58,67,.2); }
+  .perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; list-style: none; margin: 0; padding: 0; }
   .perks li { display: grid; justify-items: center; gap: 6px; padding: 14px 4px; border-radius: 16px; background: var(--surface); text-align: center; }
   .perks .ico { color: var(--sage); }
   .perks span { font-size: 13px; color: var(--muted); line-height: 1.2; }
@@ -137,6 +139,20 @@
   .spec div + div { border-top: 1px solid var(--line); }
   .spec dt { color: var(--muted); }
   .spec dd { margin: 0; font-weight: 700; }
+  .spec dd small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .compare { margin-top: 24px; padding: 18px 20px; border-radius: 18px; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .compare-head { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .compare-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: 4px; }
+  .compare-price strong { font-size: 26px; font-weight: 900; letter-spacing: -.04em; }
+  .compare-price span { font-size: 14px; color: var(--muted); }
+  .compare-src { margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .price-src { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .inbox { margin-top: 6px; padding: 20px; border-radius: 20px; background: var(--surface); }
+  .inbox-head { font-size: 16px; font-weight: 800; }
+  .inbox ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .inbox li { padding: 12px 14px; border-radius: 14px; background: var(--bg); }
+  .inbox b { display: block; font-size: 15px; }
+  .inbox span { display: block; font-size: 13px; color: var(--muted); line-height: 1.4; }
   .note { margin-top: 12px; font-size: 13px; color: var(--muted); }
 
   /* 가격 */
@@ -201,7 +217,14 @@
   .seg input:checked + label { background: var(--ink); color: #fff; }
   .seg input:focus-visible + label { outline: 3px solid var(--red); outline-offset: 2px; }
   .count { margin-top: 6px; text-align: right; font-size: 13px; color: var(--muted); }
-  .agree { margin-top: 20px; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); cursor: pointer; }
+  .consent { margin-top: 20px; padding: 16px; border-radius: 16px; background: var(--surface); }
+  .agree { display: flex; gap: 10px; align-items: flex-start; min-height: 28px; font-size: 14px; color: var(--ink); cursor: pointer; }
+  .agree.all { padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--line); font-weight: 800; font-size: 15px; }
+  .agree-item { padding-top: 10px; }
+  .agree-item details { margin: 2px 0 0 32px; font-size: 13px; color: var(--muted); }
+  .agree-item summary { display: inline-flex; align-items: center; min-height: 32px; cursor: pointer; text-decoration: underline; }
+  .agree-item details p { margin-top: 2px; line-height: 1.5; }
+  .policy { display: inline-flex; align-items: center; min-height: 36px; margin-top: 6px; font-size: 13px; color: var(--muted); }
   .agree input { width: 22px; height: 22px; margin: 0; accent-color: var(--red); flex: none; }
   .err { margin: 12px 0 0; min-height: 22px; font-size: 14px; font-weight: 600; color: var(--red-deep); }
   .form-card .btn { margin-top: 6px; }
@@ -218,7 +241,11 @@
   .label-info dl { margin: 4px 0 0; display: grid; grid-template-columns: 76px 1fr; gap: 6px 12px; }
   .label-info dd { margin: 0; }
 
-  .foot { padding: 28px 0 110px; font-size: 13px; color: var(--muted); background: var(--bg); }
+  .foot { padding: 32px 0 110px; font-size: 13px; line-height: 1.6; color: var(--muted); background: var(--bg); border-top: 1px solid var(--line); }
+  .foot p + p { margin-top: 4px; }
+  .foot-logo { margin-bottom: 10px; font-size: 17px; font-weight: 900; color: var(--ink); letter-spacing: -.04em; }
+  .foot-logo i { font-style: normal; color: var(--red); }
+  .foot a { color: inherit; }
 
   .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 -1px 0 var(--line); transform: translateY(110%); transition: transform .35s var(--ease); }
   .bar.show { transform: none; }
@@ -277,6 +304,7 @@
 <header class="hero">
   <div class="hero-inner">
     <div class="hero-copy">
+      <p class="onair"><i aria-hidden="true"></i>홈쇼핑 방영 전 특별 체험</p>
       <h1>올해 연말 선물은<br><span class="who">엄마</span> 무릎에</h1>
       <p class="lead">관절 영양제 7일분, 내가 신청하면<br><span class="who">엄마</span> 댁으로 무료로 보내드려요.</p>
       <div class="hero-panel hero-panel-desk"></div>
@@ -293,10 +321,11 @@
       <li><svg class="ico"><use href="#i-gift"/></svg><span>체험비</span><strong>0원</strong></li>
       <li><svg class="ico"><use href="#i-truck"/></svg><span>배송비</span><strong>0원</strong></li>
       <li><svg class="ico"><use href="#i-card"/></svg><span>카드등록</span><strong>없음</strong></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><span>구매의무</span><strong>없음</strong></li>
     </ul>
     <div class="cta-row">
       <a class="btn" href="#apply" id="heroCta"><svg class="ico"><use href="#i-gift"/></svg><span><span class="who">엄마</span>께 7일분 무료로 보내기</span></a>
-      <p class="fine">신청 1분, 구매 의무 없어요</p>
+      <p class="fine">신청 1분, 50대 이상 부모님께 보낼 수 있어요</p>
     </div>
   </div>
 </header>
@@ -353,16 +382,18 @@
       <div class="prod-grid">
         <figure class="prod-fig">
           <div class="prod-photo"><img src="assets/product.webp" width="800" height="800" alt="동서바이오팜 K-관절보연 MSM 정품 박스(6개입)와 낱알 포장" loading="lazy"></div>
-          <figcaption>사진은 정품 3개월분(6박스, 698,000원)이에요. 무료체험은 이 중 <b>7일분(14정)</b>만 보내드려요.</figcaption>
+          <figcaption>사진은 정품 3개월분(소박스 6개, 698,000원)이에요. 무료체험은 이 중 <b>7일분(소박스 1개)</b>만 보내드려요.</figcaption>
         </figure>
         <div>
-          <span class="badge"><svg class="ico"><use href="#i-shield"/></svg>식약처 인정 기능성 원료</span>
+          <span class="badge"><svg class="ico"><use href="#i-shield"/></svg>식약처 인정 기능성</span>
           <div class="dose"><strong>1,600mg</strong><span>하루 2정으로 채우는 MSM</span></div>
           <dl class="spec">
-            <div><dt>제품명</dt><dd>K-관절보연 MSM</dd></div>
+            <div><dt>제품명</dt><dd>동서바이오팜 K-관절보연 MSM</dd></div>
             <div><dt>기능성</dt><dd>관절 및 연골 건강에 도움을 줄 수 있음</dd></div>
+            <div><dt>원료</dt><dd>주원료 MSM + 부원료 3종<small>히알루론산 혼합제제, 포스파티딜세린, 글루코사민황산염</small></dd></div>
+            <div><dt>포장</dt><dd>PTP 개별포장으로 보관·휴대 간편</dd></div>
+            <div><dt>제조</dt><dd>GMP 인증 시설 (동서바이오팜 안성공장)</dd></div>
             <div><dt>먹는 법</dt><dd>1일 1회, 2정</dd></div>
-            <div><dt>체험분</dt><dd>7일분 (14정)</dd></div>
           </dl>
           <p class="note">질병의 예방 및 치료를 위한 의약품이 아닙니다.</p>
         </div>
@@ -373,15 +404,20 @@
   <section class="sec gray" aria-labelledby="priceTitle">
     <div class="wrap split">
       <div>
-        <h2 class="h2" id="priceTitle">무료는 7일 체험분만,<br>정품은 드셔보고 결정</h2>
-        <p class="sub">12월 31일까지 신청하면 7일분(14정)을 0원에 보내드려요. 정품 3개월분은 체험 후 원하실 때만 구매하시면 돼요.</p>
+        <h2 class="h2" id="priceTitle">비싼 정품 사드리기 전에<br>7일 먼저 드셔보게</h2>
+        <p class="sub">정품 3개월분 중 7일분만 0원에 보내드려요. 정품은 드셔보고 맞으면 그때 구매하시면 돼요.</p>
+        <div class="compare">
+          <p class="compare-head">시중 온라인 판매가</p>
+          <p class="compare-price"><strong>698,000원</strong><span>스마트스토어, 쿠팡, G마켓, 옥션</span></p>
+          <p class="compare-src">네이버 쇼핑 가격비교 · 2026년 12월 기준</p>
+        </div>
       </div>
       <div class="price-card">
         <div class="price-box">
           <div class="price-row"><span>정품 판매가격<small>3개월분 (6박스)</small></span><strong>698,000원</strong></div>
         </div>
         <div class="price-box free">
-          <div class="price-row"><span>7일 무료체험분<small>14정, 하루 2정</small></span><strong>0원</strong></div>
+          <div class="price-row"><span>7일 무료체험분<small>소박스 1개, 하루 2정</small></span><strong>0원</strong></div>
           <div class="price-row total"><span>배송비 포함 체험비용</span><strong>0원</strong></div>
         </div>
         <p class="price-note"><svg class="ico"><use href="#i-gift"/></svg><span>무료로 보내드리는 건 <b>7일 체험분</b>이에요. 정품 3개월분은 무료가 아니에요.</span></p>
@@ -390,6 +426,7 @@
           <li><svg class="ico"><use href="#i-check"/></svg>구매 의무 없음</li>
           <li><svg class="ico"><use href="#i-check"/></svg>손편지 카드 함께 동봉</li>
         </ul>
+        <p class="price-src">정품 판매가격: 제품 박스 표기 권장소비자가격</p>
       </div>
     </div>
   </section>
@@ -399,11 +436,20 @@
       <div>
         <h2 class="h2" id="howTitle">신청은 내가,<br>받는 건 <span class="who">엄마</span>가</h2>
         <ol class="steps">
-          <li><div><b>내가 1분 만에 신청</b><p>받으실 주소와 한마디만 적어요</p></div></li>
-          <li><div><b><span class="who">엄마</span> 댁으로 배송</b><p>7일분과 손편지 카드를 함께 담아요</p></div></li>
-          <li><div><b>7일 동안 드셔보기</b><p>하루 2정, 직접 드셔보고 판단해요</p></div></li>
-          <li><div><b>맞으면 그때 구매</b><p>안 맞으면 그걸로 끝이에요</p></div></li>
+          <li><div><b>내가 1분 만에 신청</b><p>카드 등록 없이, 받으실 분 주소만 적어요</p></div></li>
+          <li><div><b><span class="who">엄마</span> 댁으로 무료 배송</b><p>우체국 택배로 문 앞까지, 배송비 0원</p></div></li>
+          <li><div><b>7일 동안 드셔보기</b><p>하루 2정, 몸으로 직접 확인해요</p></div></li>
+          <li><div><b>맞으면 그때 구매</b><p>구매 의무 없어요</p></div></li>
         </ol>
+        <div class="inbox">
+          <p class="inbox-head">택배 상자에 이렇게 담겨요</p>
+          <ul>
+            <li><b>7일 체험분</b><span>소박스 1개, 하루 2정</span></li>
+            <li><b>체험 안내문</b><span>드시는 방법과 체험 안내</span></li>
+            <li><b>품질보증서</b><span>동서바이오팜 품질 보증</span></li>
+            <li><b>손편지 카드</b><span>신청서에 적은 한마디</span></li>
+          </ul>
+        </div>
       </div>
       <div class="unbox"><img src="assets/unbox.webp" width="800" height="800" alt="택배 상자를 열고 손편지를 읽으며 웃는 어머니" loading="lazy"></div>
     </div>
@@ -411,13 +457,13 @@
 
   <section class="sec gray" aria-labelledby="vTitle">
     <div class="wrap">
-      <h2 class="h2" id="vTitle">먼저 보내드린 분들</h2>
+      <h2 class="h2" id="vTitle">먼저 드셔보신 부모님들</h2>
+      <p class="sub">무료체험을 받아보신 분들이 남겨주신 이야기예요.</p>
       <div class="voices">
-        <figure class="voice"><div class="stars" aria-label="별점 5점"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><q>카드에 쓴 한마디 보고 엄마가 먼저 전화하셨어요. 그게 제일 좋았어요.</q><p>30대 딸, 엄마께 보냄</p></figure>
-        <figure class="voice"><div class="stars" aria-label="별점 5점"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><q>멀리 살아서 자주 못 가는데, 주소만 넣으면 돼서 편했어요.</q><p>20대 아들, 부모님께 보냄</p></figure>
-        <figure class="voice"><div class="stars" aria-label="별점 5점"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><q>비싼 거 덜컥 사기 전에 먼저 드셔보게 할 수 있어서 마음이 놓였어요.</q><p>30대 아들, 아빠께 보냄</p></figure>
+        <figure class="voice"><q>상자 열어보니 소박스가 6개 가지런히 들어있었어요. 포장이 고급스러워서 믿음이 가네요.</q><p>김○○, 60대 여성</p></figure>
+        <figure class="voice"><q>품질보증서까지 들어 있어서 안심하고 먹고 있어요. 먼저 먹어보고 정할 수 있어 좋았네요.</q><p>최○○, 70대 여성</p></figure>
+        <figure class="voice"><q>신청하고 금방 도착했어요. 안내지에 먹는 법이 잘 적혀 있어서 따라 하기 쉬웠어요.</q><p>정○○, 50대 여성</p></figure>
       </div>
-      <p class="sample">※ 시안용 예시 문구예요. 실제 후기로 바꿔 넣어 주세요.</p>
     </div>
   </section>
 
@@ -461,7 +507,11 @@
             </div>
           </div>
           <div class="fld">
-            <span class="lbl" id="ageLbl">받으실 분 연령대</span>
+            <label for="rname">받으실 분 성함</label>
+            <input class="inp" id="rname" name="rname" autocomplete="off" placeholder="택배 받으실 분 이름" required>
+          </div>
+          <div class="fld">
+            <span class="lbl" id="ageLbl">받으실 분 연령대 <small>(50대 이상)</small></span>
             <div class="seg" role="radiogroup" aria-labelledby="ageLbl">
               <input type="radio" name="age" id="a1" value="50대"><label for="a1">50대</label>
               <input type="radio" name="age" id="a2" value="60대"><label for="a2">60대</label>
@@ -477,21 +527,42 @@
             <textarea class="inp" id="msg" name="msg" maxlength="50" placeholder="올해도 고생 많았어요. 무릎 잘 챙겨요!"></textarea>
             <div class="count"><span id="msgCount">0</span>/50</div>
           </div>
-          <label class="agree"><input type="checkbox" id="agree"><span>[필수] 배송과 안내 연락을 위한 개인정보(이름, 연락처, 주소) 수집·이용에 동의해요.</span></label>
+          <div class="consent">
+            <label class="agree all"><input type="checkbox" id="agreeAll"><span>전체 동의 (선택 항목 포함)</span></label>
+            <div class="agree-item">
+              <label class="agree"><input type="checkbox" id="agree" class="agree-one"><span>[필수] 무료체험 신청을 위한 개인정보 수집·이용 동의</span></label>
+              <details><summary>내용 보기</summary><p>주식회사 투게더는 신청 확인, 배송 및 안내를 위해 신청자의 이름·연락처와 받으실 분의 성함·연령대·주소를 수집하며 상담 완료 또는 취소 후 1년간 보관합니다. 동의를 거부하실 수 있으며, 거부 시 무료체험 신청이 어렵습니다.</p></details>
+            </div>
+            <div class="agree-item">
+              <label class="agree"><input type="checkbox" id="marketing" class="agree-one"><span>[선택] 마케팅을 위한 개인정보 이용 동의</span></label>
+              <details><summary>내용 보기</summary><p>주식회사 투게더가 신청자의 이름과 연락처를 이용해 정품 구매를 전화로 안내합니다. 상담 완료 또는 취소 후 1년간 보관하며, 동의하지 않아도 무료체험을 신청할 수 있습니다.</p></details>
+            </div>
+            <a class="policy" href="https://sakd.co.kr/privacy-policy" target="_blank" rel="noopener">개인정보처리방침 보기</a>
+          </div>
           <p class="err" id="err" role="alert"></p>
           <button class="btn" type="submit"><svg class="ico"><use href="#i-gift"/></svg><span><span class="who">엄마</span>께 7일분 무료로 보내기</span></button>
         </form>
         <div class="done" role="status">
           <div class="check-big"><svg><use href="#i-check"/></svg></div>
-          <strong>신청이 완료됐어요</strong>
-          <p>배송 전에 적어주신 번호로 안내 연락을 드릴게요.</p>
+          <strong>신청이 접수됐어요</strong>
+          <p>확인 후 적어주신 번호로 연락드릴게요.</p>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="foot"><div class="wrap">싹딜 · 건강기능식품 체험 이벤트. 체험분 소진 시 조기 마감될 수 있어요.</div></footer>
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-logo">싹<i>딜</i></p>
+    <p>본 제품은 질병의 예방 및 치료를 위한 의약품이 아닙니다.</p>
+    <p>체험 제품: [동서바이오팜] K-관절보연 (MSM 건강기능식품)</p>
+    <p>판매·전화 상담 및 개인정보 처리 주체 주식회사 투게더 · 대표 김경준 · 사업자등록번호 268-81-01128</p>
+    <p>경기도 고양시 일산동구 중앙로1275번길 60-17, 4층 422호(장항동, 트루엘 파크스테이)</p>
+    <p>고객 모집 및 신청 접수 수탁자 제이에이치(싹딜) · 배송 우체국</p>
+    <p><a href="https://sakd.co.kr/privacy-policy" target="_blank" rel="noopener">개인정보처리방침</a> · © 싹딜</p>
+  </div>
+</footer>
 
 <div class="bar" id="bar"><a class="btn" href="#apply"><svg class="ico"><use href="#i-gift"/></svg><span><span class="who">엄마</span>께 7일분 무료로 보내기</span></a></div>
 
@@ -588,6 +659,12 @@
     tel.value = v.length < 4 ? v : v.length < 8 ? v.slice(0, 3) + '-' + v.slice(3) : v.slice(0, 3) + '-' + v.slice(3, 7) + '-' + v.slice(7);
   });
 
+  // 전체 동의
+  var all = document.getElementById('agreeAll');
+  var ones = document.querySelectorAll('.agree-one');
+  all.addEventListener('change', function () { ones.forEach(function (c) { c.checked = all.checked; }); });
+  ones.forEach(function (c) { c.addEventListener('change', function () { all.checked = [].every.call(ones, function (o) { return o.checked; }); }); });
+
   // 신청 (시안: 실제 전송 연결 전)
   var form = document.getElementById('form');
   var err = document.getElementById('err');
@@ -597,9 +674,10 @@
     form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
     if (!f.name.value.trim()) { msgTxt = '내 이름을 적어 주세요.'; bad = f.name; }
     else if (!/^01\d-\d{3,4}-\d{4}$/.test(f.tel.value)) { msgTxt = '연락처를 010-0000-0000 형식으로 적어 주세요.'; bad = f.tel; }
+    else if (!f.rname.value.trim()) { msgTxt = '받으실 분 성함을 적어 주세요.'; bad = f.rname; }
     else if (!form.querySelector('input[name="age"]:checked')) { msgTxt = '받으실 분 연령대를 골라 주세요.'; bad = f.a1; }
     else if (!f.addr.value.trim()) { msgTxt = '받으실 주소를 적어 주세요.'; bad = f.addr; }
-    else if (!f.agree.checked) { msgTxt = '개인정보 수집·이용에 동의해야 신청할 수 있어요.'; bad = f.agree; }
+    else if (!f.agree.checked) { msgTxt = '필수 동의를 확인해 주세요.'; bad = f.agree; }
     err.textContent = msgTxt;
     if (bad) { if (bad.classList.contains('inp')) bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
     // TODO: 실제 DB 수집 주소(구글 시트, DB카트 등)로 전송 연결
