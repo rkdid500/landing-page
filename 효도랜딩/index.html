@@ -190,6 +190,7 @@
   .price-row small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
   .price-row strong { font-size: 22px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
   .price-box.free .price-row strong { color: var(--red); }
+  .price-box:not(.free) .price-row strong { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--ink); }
   .price-row.total { margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed rgba(238,58,67,.3); }
   .price-row.total strong { font-size: 34px; font-weight: 900; line-height: 1; }
   .price-note { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; font-size: 14px; color: var(--ink); line-height: 1.5; }
