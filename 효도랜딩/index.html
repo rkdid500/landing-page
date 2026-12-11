@@ -139,12 +139,19 @@
 
   /* 가격 */
   .price-card { margin-top: 28px; padding: 24px 20px; border-radius: 24px; background: var(--bg); box-shadow: var(--shadow); }
-  .price-line { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; color: var(--muted); }
-  .price-line s { font-size: 17px; }
-  .price-line + .price-line { margin-top: 8px; }
-  .price-total { margin-top: 18px; padding-top: 18px; border-top: 1.5px dashed var(--line); display: flex; justify-content: space-between; align-items: center; }
-  .price-total span { font-size: 16px; font-weight: 700; }
-  .price-total strong { font-size: 40px; font-weight: 900; color: var(--red); letter-spacing: -.04em; line-height: 1; }
+  .price-box { padding: 16px 18px; border-radius: 16px; background: var(--surface); }
+  .price-box + .price-box { margin-top: 10px; }
+  .price-box.free { background: var(--red-bg); box-shadow: inset 0 0 0 1.5px rgba(238,58,67,.25); }
+  .price-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .price-row span { font-size: 16px; font-weight: 700; line-height: 1.35; }
+  .price-row small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .price-row strong { font-size: 22px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
+  .price-box.free .price-row strong { color: var(--red); }
+  .price-row.total { margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed rgba(238,58,67,.3); }
+  .price-row.total strong { font-size: 34px; font-weight: 900; line-height: 1; }
+  .price-note { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; font-size: 14px; color: var(--ink); line-height: 1.5; }
+  .price-note .ico { width: 18px; height: 18px; margin-top: 1px; color: var(--red); }
+  .price-note b { color: var(--red-deep); }
   .rules { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
   .rules li { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
   .rules .ico { width: 18px; height: 18px; color: var(--sage); }
@@ -286,7 +293,7 @@
       <li><svg class="ico"><use href="#i-card"/></svg><span>카드등록</span><strong>없음</strong></li>
     </ul>
     <div class="cta-row">
-      <a class="btn" href="#apply" id="heroCta"><svg class="ico"><use href="#i-gift"/></svg><span><span class="who">엄마</span>께 무료로 보내기</span></a>
+      <a class="btn" href="#apply" id="heroCta"><svg class="ico"><use href="#i-gift"/></svg><span><span class="who">엄마</span>께 7일분 무료로 보내기</span></a>
       <p class="fine">신청 1분, 구매 의무 없어요</p>
     </div>
   </div>
@@ -361,13 +368,18 @@
   <section class="sec gray" aria-labelledby="priceTitle">
     <div class="wrap split">
       <div>
-        <h2 class="h2" id="priceTitle">12월 31일까지만<br>체험분이 0원이에요</h2>
-        <p class="sub">드셔보고 맞으면 그때 구매하셔도 돼요.</p>
+        <h2 class="h2" id="priceTitle">무료는 7일 체험분만,<br>정품은 드셔보고 결정</h2>
+        <p class="sub">12월 31일까지 신청하면 7일분(14정)을 0원에 보내드려요. 정품 3개월분은 체험 후 원하실 때만 구매하시면 돼요.</p>
       </div>
       <div class="price-card">
-        <div class="price-line"><span>정품 3개월분</span><s>698,000원</s></div>
-        <div class="price-line"><span>7일 체험분 + 배송비</span><span>0원</span></div>
-        <div class="price-total"><span>내가 내는 돈</span><strong>0원</strong></div>
+        <div class="price-box">
+          <div class="price-row"><span>정품 판매가격<small>3개월분 (6박스)</small></span><strong>698,000원</strong></div>
+        </div>
+        <div class="price-box free">
+          <div class="price-row"><span>7일 무료체험분<small>14정, 하루 2정</small></span><strong>0원</strong></div>
+          <div class="price-row total"><span>배송비 포함 체험비용</span><strong>0원</strong></div>
+        </div>
+        <p class="price-note"><svg class="ico"><use href="#i-gift"/></svg><span>무료로 보내드리는 건 <b>7일 체험분</b>이에요. 정품 3개월분은 무료가 아니에요.</span></p>
         <ul class="rules">
           <li><svg class="ico"><use href="#i-check"/></svg>카드 등록, 자동 결제 없음</li>
           <li><svg class="ico"><use href="#i-check"/></svg>구매 의무 없음</li>
@@ -462,7 +474,7 @@
           </div>
           <label class="agree"><input type="checkbox" id="agree"><span>[필수] 배송과 안내 연락을 위한 개인정보(이름, 연락처, 주소) 수집·이용에 동의해요.</span></label>
           <p class="err" id="err" role="alert"></p>
-          <button class="btn" type="submit"><svg class="ico"><use href="#i-gift"/></svg><span><span class="who">엄마</span>께 무료로 보내기</span></button>
+          <button class="btn" type="submit"><svg class="ico"><use href="#i-gift"/></svg><span><span class="who">엄마</span>께 7일분 무료로 보내기</span></button>
         </form>
         <div class="done" role="status">
           <div class="check-big"><svg><use href="#i-check"/></svg></div>
@@ -476,7 +488,7 @@
 
 <footer class="foot"><div class="wrap">싹딜 · 건강기능식품 체험 이벤트. 체험분 소진 시 조기 마감될 수 있어요.</div></footer>
 
-<div class="bar" id="bar"><a class="btn" href="#apply"><svg class="ico"><use href="#i-gift"/></svg><span><span class="who">엄마</span>께 무료로 보내기</span></a></div>
+<div class="bar" id="bar"><a class="btn" href="#apply"><svg class="ico"><use href="#i-gift"/></svg><span><span class="who">엄마</span>께 7일분 무료로 보내기</span></a></div>
 
 <script>
 (function () {
