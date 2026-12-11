@@ -87,7 +87,8 @@
   .air-label::before, .air-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   .channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
   .channels li { display: grid; place-items: center; height: 64px; padding: 0 8px; border-radius: 14px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
-  .channels img { max-width: 100%; max-height: 34px; width: auto; height: auto; }
+  .channels img { width: 100%; max-width: 110px; height: auto; }
+  .channels .ch-box { max-width: 116px; border-radius: 6px; }
   @media (prefers-reduced-motion: reduce) { .air-badge .live::before { animation: none; } }
   .perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; list-style: none; margin: 0; padding: 0; }
   .perks li { display: grid; justify-items: center; gap: 6px; padding: 14px 4px; border-radius: 16px; background: var(--surface); text-align: center; }
@@ -368,9 +369,9 @@
         <p class="air-sub">50대 이상 7일 무료체험단 모집</p>
         <p class="air-label">방영 예정 채널</p>
         <ul class="channels">
-          <li><img src="assets/ch-hmall.svg" width="60" height="33" alt="현대홈쇼핑"></li>
-          <li><img src="assets/ch-cj.webp" width="300" height="79" alt="CJ온스타일"></li>
-          <li><img src="assets/ch-gs.webp" width="180" height="34" alt="GS SHOP"></li>
+          <li><img src="assets/ch-hmall.svg" width="36" height="12" alt="현대홈쇼핑 Hmall"></li>
+          <li><img class="ch-box" src="assets/ch-cj.webp" width="250" height="73" alt="CJ온스타일"></li>
+          <li><img src="assets/ch-gs.svg" width="1000" height="183" alt="GS SHOP"></li>
         </ul>
       </div>
     </div>
