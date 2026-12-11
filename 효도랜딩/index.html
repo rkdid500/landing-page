@@ -499,19 +499,15 @@
       <div class="form-card" id="formCard">
         <form id="form" novalidate>
           <div class="fld">
-            <label for="name">내 이름</label>
+            <label for="name">이름</label>
             <input class="inp" id="name" name="name" autocomplete="name" placeholder="이름을 적어 주세요" required>
           </div>
           <div class="fld">
-            <label for="tel">내 연락처</label>
+            <label for="tel">연락처</label>
             <input class="inp" id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required>
           </div>
           <div class="fld">
-            <label for="rname">받으실 분 성함</label>
-            <input class="inp" id="rname" name="rname" autocomplete="off" placeholder="택배 받으실 분 이름" required>
-          </div>
-          <div class="fld">
-            <label for="age">받으실 분 나이</label>
+            <label for="age">나이</label>
             <select class="inp" id="age" name="age" required>
               <option value="" selected disabled>선택해 주세요</option>
               <option value="50대">50대</option>
@@ -520,18 +516,18 @@
             </select>
           </div>
           <div class="fld">
-            <label for="addr">받으실 주소</label>
+            <label for="addr">주소</label>
             <input class="inp" id="addr" name="addr" autocomplete="street-address" placeholder="부모님 댁 주소" required>
           </div>
           <div class="consent">
             <label class="agree all"><input type="checkbox" id="agreeAll"><span>전체 동의 (선택 항목 포함)</span></label>
             <div class="agree-item">
               <label class="agree"><input type="checkbox" id="agree" class="agree-one"><span>[필수] 무료체험 신청을 위한 개인정보 수집·이용 동의</span></label>
-              <details><summary>내용 보기</summary><p>주식회사 투게더는 신청 확인, 배송 및 안내를 위해 신청자의 이름·연락처와 받으실 분의 성함·나이·주소를 수집하며 상담 완료 또는 취소 후 1년간 보관합니다. 동의를 거부하실 수 있으며, 거부 시 무료체험 신청이 어렵습니다.</p></details>
+              <details><summary>내용 보기</summary><p>주식회사 투게더는 신청 확인, 배송 및 안내를 위해 이름·연락처·나이·주소를 수집하며 상담 완료 또는 취소 후 1년간 보관합니다. 동의를 거부하실 수 있으며, 거부 시 무료체험 신청이 어렵습니다.</p></details>
             </div>
             <div class="agree-item">
               <label class="agree"><input type="checkbox" id="marketing" class="agree-one"><span>[선택] 마케팅을 위한 개인정보 이용 동의</span></label>
-              <details><summary>내용 보기</summary><p>주식회사 투게더가 신청자의 이름과 연락처를 이용해 정품 구매를 전화로 안내합니다. 상담 완료 또는 취소 후 1년간 보관하며, 동의하지 않아도 무료체험을 신청할 수 있습니다.</p></details>
+              <details><summary>내용 보기</summary><p>주식회사 투게더가 이름과 연락처를 이용해 정품 구매를 전화로 안내합니다. 상담 완료 또는 취소 후 1년간 보관하며, 동의하지 않아도 무료체험을 신청할 수 있습니다.</p></details>
             </div>
             <a class="policy" href="https://sakd.co.kr/privacy-policy" target="_blank" rel="noopener">개인정보처리방침 보기</a>
           </div>
@@ -642,11 +638,10 @@
     e.preventDefault();
     var f = form.elements, msgTxt = '', bad = null;
     form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
-    if (!f.name.value.trim()) { msgTxt = '내 이름을 적어 주세요.'; bad = f.name; }
+    if (!f.name.value.trim()) { msgTxt = '이름을 적어 주세요.'; bad = f.name; }
     else if (!/^01\d-\d{3,4}-\d{4}$/.test(f.tel.value)) { msgTxt = '연락처를 010-0000-0000 형식으로 적어 주세요.'; bad = f.tel; }
-    else if (!f.rname.value.trim()) { msgTxt = '받으실 분 성함을 적어 주세요.'; bad = f.rname; }
-    else if (!f.age.value) { msgTxt = '받으실 분 나이를 선택해 주세요. (50대 이상 신청 가능)'; bad = f.age; }
-    else if (!f.addr.value.trim()) { msgTxt = '받으실 주소를 적어 주세요.'; bad = f.addr; }
+    else if (!f.age.value) { msgTxt = '나이를 선택해 주세요. (50대 이상 신청 가능)'; bad = f.age; }
+    else if (!f.addr.value.trim()) { msgTxt = '주소를 적어 주세요.'; bad = f.addr; }
     else if (!f.agree.checked) { msgTxt = '필수 동의를 확인해 주세요.'; bad = f.agree; }
     err.textContent = msgTxt;
     if (bad) { if (bad.classList.contains('inp')) bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
