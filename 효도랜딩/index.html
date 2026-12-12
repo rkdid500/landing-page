@@ -25,10 +25,8 @@
     --gold: #b08d57;
     --gold-ink: #7d5f33;
     --gold-bg: #f7f1e7;
-    --brand-red: #ee3a43;
-    --onair: #e5484d;
-    --error: #c62828;
-    --error-bg: #fdeeee;
+    --error: #9a4a0a;
+    --error-bg: #fdf3e8;
     --wall: #dad1ca;
     --ease: cubic-bezier(.2,.8,.2,1);
     --hand: "Nanum Pen Script", cursive;
@@ -49,7 +47,7 @@
   .topbar { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.6) blur(12px); -webkit-backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid var(--line); }
   .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 52px; }
   .logo { font-size: 18px; font-weight: 900; letter-spacing: -.04em; }
-  .logo i { font-style: normal; color: var(--brand-red); }
+  .logo i { font-style: normal; color: var(--navy); }
   .timer { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
   .timer b { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 8px; background: var(--navy-bg); color: var(--navy-deep); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0; }
 
@@ -68,13 +66,13 @@
   .hero-panel-desk { display: none; }
   .hero-panel { position: relative; z-index: 3; margin-top: -28px; padding: 22px 20px 30px; background: var(--bg); border-radius: 28px 28px 0 0; }
   .onair { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 99px; background: rgba(255,255,255,.7); font-size: 14px; font-weight: 700; color: var(--ink); }
-  .onair i { width: 8px; height: 8px; border-radius: 50%; background: var(--onair); box-shadow: 0 0 0 3px rgba(229,72,77,.2); }
+  .onair i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(176,141,87,.25); }
   .form-cd { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; min-height: 40px; padding: 0 14px; border-radius: 99px; background: var(--navy-bg); font-size: 15px; font-weight: 700; color: var(--navy-deep); }
   .form-cd b { font-size: 18px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0; }
   .onair-sec { padding: 8px 0 12px; background: var(--bg); }
   .air-card { max-width: 760px; margin: 0 auto; padding: 22px 18px 20px; border-radius: 24px; background: var(--surface); text-align: center; }
   .air-badge { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; font-size: 14px; font-weight: 700; color: var(--ink); }
-  .air-badge .live { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 99px; background: var(--onair); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .02em; }
+  .air-badge .live { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 99px; background: var(--navy); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .02em; }
   .air-badge .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: blink 1.4s infinite; }
   @keyframes blink { 50% { opacity: .25; } }
   .air-title { margin-top: 12px; font-size: 24px; line-height: 1.35; font-weight: 800; letter-spacing: -.04em; }
@@ -298,7 +296,7 @@
   .foot { padding: 32px 0 110px; font-size: 13px; line-height: 1.6; color: var(--muted); background: var(--bg); border-top: 1px solid var(--line); }
   .foot p + p { margin-top: 4px; }
   .foot-logo { margin-bottom: 10px; font-size: 17px; font-weight: 900; color: var(--ink); letter-spacing: -.04em; }
-  .foot-logo i { font-style: normal; color: var(--brand-red); }
+  .foot-logo i { font-style: normal; color: var(--navy); }
   .foot a { color: inherit; }
 
   .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 -1px 0 var(--line); transform: translateY(110%); transition: transform .35s var(--ease); }
