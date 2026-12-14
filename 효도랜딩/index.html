@@ -237,7 +237,7 @@
   .unbox img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 70%; }
 
   /* 후기 */
-  .rv-scroller { margin-top: 26px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .rv-scroller { margin-top: 26px; overflow-x: hidden; scrollbar-width: none; }
   .rv-scroller::-webkit-scrollbar { display: none; }
   .rv-scroller:focus-visible { outline-offset: -3px; }
   .rv-track { display: flex; gap: 14px; width: max-content; padding: 4px 20px 10px; }
@@ -572,7 +572,7 @@
       <h2 class="h2" id="vTitle">먼저 드셔보신 부모님들</h2>
       <p class="sub">무료체험을 받아보신 분들이 남겨주신 이야기예요.</p>
     </div>
-    <div class="rv-scroller" id="rvScroller" tabindex="0" aria-label="체험 후기 목록, 옆으로 넘겨 볼 수 있어요">
+    <div class="rv-scroller" id="rvScroller" aria-label="체험 후기 목록">
       <div class="rv-track">
           <figure class="rv"><img src="assets/rv1.webp" width="480" height="480" alt="체험 고객이 보낸 사진: 소박스 6개가 담긴 K-관절보연 정품 상자" loading="lazy"><figcaption><q>상자 열어보니 소박스가 6개 가지런히 들어있었어요. 포장이 고급스러워서 믿음이 가네요.</q><span>김○○ · 60대 여성</span></figcaption></figure>
           <figure class="rv"><img src="assets/rv2.webp" width="480" height="480" alt="체험 고객이 보낸 사진: PTP 개별포장된 K-관절보연 알약" loading="lazy"><figcaption><q>한 알씩 따로 포장돼 있어서 출근할 때 두 알만 챙겨 다니기 편합니다.</q><span>박○○ · 50대 남성</span></figcaption></figure>
@@ -710,22 +710,19 @@
   });
 
 
-  // 후기: 자동으로 계속 흐르고, 손으로 넘기면 잠시 멈췄다가 다시 흐름
+  // 후기: 멈추지 않고 계속 자동으로 흐름
   var rvs = document.getElementById('rvScroller');
-  if (rvs && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var SPEED = 45; // 1초에 움직이는 거리(px)
-    var hold = 0, pos = rvs.scrollLeft, last = 0;
-    var pause = function () { hold = performance.now() + 2500; };
-    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) { rvs.addEventListener(ev, pause, { passive: true }); });
-    rvs.addEventListener('scroll', function () { if (performance.now() < hold) pos = rvs.scrollLeft; }, { passive: true });
+  if (rvs) {
+    var SPEED = 65; // 1초에 움직이는 거리(px)
+    var pos = 0, last = 0;
     (function step(now) {
       var dt = last ? Math.min(now - last, 100) : 0; last = now;
       var cards = rvs.querySelectorAll('.rv'), loop = cards[5].offsetLeft - cards[0].offsetLeft;
-      if (now >= hold && loop > 0) {
+      if (loop > 0) {
         pos += SPEED * dt / 1000;
         if (pos >= loop) pos -= loop;
         rvs.scrollLeft = pos;
-      } else if (rvs.scrollLeft >= loop) { rvs.scrollLeft -= loop; pos = rvs.scrollLeft; }
+      }
       requestAnimationFrame(step);
     })(performance.now());
   }
