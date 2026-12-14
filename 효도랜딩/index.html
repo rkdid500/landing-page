@@ -237,6 +237,16 @@
   .unbox img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 70%; }
 
   /* 후기 */
+  .rv-scroller { margin-top: 26px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .rv-scroller::-webkit-scrollbar { display: none; }
+  .rv-scroller:focus-visible { outline-offset: -3px; }
+  .rv-track { display: flex; gap: 14px; width: max-content; padding: 4px 20px 10px; }
+  .rv { flex: none; width: 260px; margin: 0; overflow: hidden; border-radius: 22px; background: var(--bg); box-shadow: 0 1px 2px rgba(24,32,43,.06), 0 10px 26px rgba(24,32,43,.08); }
+  .rv img { display: block; width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; }
+  .rv figcaption { padding: 16px 18px 18px; }
+  .rv q { display: block; min-height: 72px; font-size: 15px; line-height: 1.6; font-weight: 600; quotes: none; }
+  .rv span { display: block; margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--muted); }
+  .rv-note { margin-top: 10px; font-size: 13px; color: var(--muted); }
   .voices { display: grid; gap: 12px; margin-top: 26px; }
   .voice { position: relative; display: flex; flex-direction: column; padding: 24px 20px 20px; border-radius: 20px; background: var(--bg); box-shadow: var(--shadow); }
   .voice::before { content: "“"; display: block; height: 30px; font-size: 56px; line-height: 1; font-weight: 900; color: var(--gold); }
@@ -327,6 +337,8 @@
     .prod-grid { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
     .price-card { margin-top: 0; padding: 32px; }
     .voices { grid-template-columns: repeat(3, 1fr); }
+    .rv { width: 300px; }
+    .rv-track { padding-left: max(20px, calc((100vw - 1120px) / 2 + 20px)); }
     .apply .split { align-items: start; }
     .apply-info { grid-column: 2; margin-top: -48px; }
     .form-card { margin-top: 0; padding: 36px 32px; }
@@ -559,11 +571,23 @@
     <div class="wrap">
       <h2 class="h2" id="vTitle">먼저 드셔보신 부모님들</h2>
       <p class="sub">무료체험을 받아보신 분들이 남겨주신 이야기예요.</p>
-      <div class="voices">
-        <figure class="voice"><q>상자 열어보니 소박스가 6개 가지런히 들어있었어요.<br>포장이 고급스러워서 믿음이 가네요.</q><p>김○○, 60대 여성</p></figure>
-        <figure class="voice"><q>품질보증서까지 들어 있어서 안심하고 먹고 있어요.<br>먼저 먹어보고 정할 수 있어 좋았네요.</q><p>최○○, 70대 여성</p></figure>
-        <figure class="voice"><q>신청하고 금방 도착했어요.<br>안내지에 먹는 법이 잘 적혀 있어서 따라 하기 쉬웠어요.</q><p>정○○, 50대 여성</p></figure>
+    </div>
+    <div class="rv-scroller" id="rvScroller" tabindex="0" aria-label="체험 후기 목록, 옆으로 넘겨 볼 수 있어요">
+      <div class="rv-track">
+          <figure class="rv"><img src="assets/rv1.webp" width="480" height="480" alt="체험 고객이 보낸 사진: 소박스 6개가 담긴 K-관절보연 정품 상자" loading="lazy"><figcaption><q>상자 열어보니 소박스가 6개 가지런히 들어있었어요. 포장이 고급스러워서 믿음이 가네요.</q><span>김○○ · 60대 여성</span></figcaption></figure>
+          <figure class="rv"><img src="assets/rv2.webp" width="480" height="480" alt="체험 고객이 보낸 사진: PTP 개별포장된 K-관절보연 알약" loading="lazy"><figcaption><q>한 알씩 따로 포장돼 있어서 출근할 때 두 알만 챙겨 다니기 편합니다.</q><span>박○○ · 50대 남성</span></figcaption></figure>
+          <figure class="rv"><img src="assets/rv3.webp" width="480" height="480" alt="체험 고객이 보낸 사진: 품질보증서와 함께 놓인 K-관절보연 소박스" loading="lazy"><figcaption><q>하루 한 번 두 알이라 잊지 않고 챙겨 먹게 돼요. 알 크기도 생각보다 괜찮았어요.</q><span>이○○ · 60대 여성</span></figcaption></figure>
+          <figure class="rv"><img src="assets/rv4.webp" width="480" height="480" alt="체험 고객이 보낸 사진: K-관절보연 상자 속 품질보증서" loading="lazy"><figcaption><q>품질보증서까지 들어 있어서 안심하고 먹고 있어요. 먼저 먹어보고 정할 수 있어 좋았네요.</q><span>최○○ · 70대 여성</span></figcaption></figure>
+          <figure class="rv"><img src="assets/rv5.webp" width="480" height="480" alt="체험 고객이 보낸 사진: 택배 상자 안의 K-관절보연과 체험 안내문" loading="lazy"><figcaption><q>신청하고 금방 도착했어요. 안내지에 먹는 법이 잘 적혀 있어서 따라 하기 쉬웠어요.</q><span>정○○ · 50대 여성</span></figcaption></figure>
+          <figure class="rv" aria-hidden="true"><img src="assets/rv1.webp" width="480" height="480" alt="" loading="lazy"><figcaption><q>상자 열어보니 소박스가 6개 가지런히 들어있었어요. 포장이 고급스러워서 믿음이 가네요.</q><span>김○○ · 60대 여성</span></figcaption></figure>
+          <figure class="rv" aria-hidden="true"><img src="assets/rv2.webp" width="480" height="480" alt="" loading="lazy"><figcaption><q>한 알씩 따로 포장돼 있어서 출근할 때 두 알만 챙겨 다니기 편합니다.</q><span>박○○ · 50대 남성</span></figcaption></figure>
+          <figure class="rv" aria-hidden="true"><img src="assets/rv3.webp" width="480" height="480" alt="" loading="lazy"><figcaption><q>하루 한 번 두 알이라 잊지 않고 챙겨 먹게 돼요. 알 크기도 생각보다 괜찮았어요.</q><span>이○○ · 60대 여성</span></figcaption></figure>
+          <figure class="rv" aria-hidden="true"><img src="assets/rv4.webp" width="480" height="480" alt="" loading="lazy"><figcaption><q>품질보증서까지 들어 있어서 안심하고 먹고 있어요. 먼저 먹어보고 정할 수 있어 좋았네요.</q><span>최○○ · 70대 여성</span></figcaption></figure>
+          <figure class="rv" aria-hidden="true"><img src="assets/rv5.webp" width="480" height="480" alt="" loading="lazy"><figcaption><q>신청하고 금방 도착했어요. 안내지에 먹는 법이 잘 적혀 있어서 따라 하기 쉬웠어요.</q><span>정○○ · 50대 여성</span></figcaption></figure>
       </div>
+    </div>
+    <div class="wrap">
+      <p class="rv-note">실제 체험 고객이 보내주신 사진과 후기예요.</p>
     </div>
   </section>
 
@@ -685,6 +709,25 @@
     });
   });
 
+
+  // 후기: 천천히 자동으로 흐르고, 손대면 잠시 멈춤
+  var rvs = document.getElementById('rvScroller');
+  if (rvs && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var hold = 0, pos = 0;
+    var pause = function () { hold = Date.now() + 2500; pos = rvs.scrollLeft; };
+    ['pointerdown', 'touchstart', 'wheel', 'focusin', 'mouseenter'].forEach(function (ev) { rvs.addEventListener(ev, pause, { passive: true }); });
+    rvs.addEventListener('mousemove', pause, { passive: true });
+    rvs.addEventListener('scroll', function () { if (Date.now() < hold) pos = rvs.scrollLeft; }, { passive: true });
+    (function step() {
+      var cards = rvs.querySelectorAll('.rv'), half = cards[5].offsetLeft - cards[0].offsetLeft;
+      if (Date.now() >= hold && half > rvs.clientWidth) {
+        pos += 0.5;
+        if (pos >= half) pos -= half;
+        rvs.scrollLeft = pos;
+      } else if (rvs.scrollLeft >= half) { rvs.scrollLeft -= half; pos = rvs.scrollLeft; }
+      requestAnimationFrame(step);
+    })();
+  }
 
   // 오늘 자정(한국시간) 마감 카운트다운
   var cds = document.querySelectorAll('[data-cd]');
