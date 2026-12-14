@@ -710,23 +710,24 @@
   });
 
 
-  // 후기: 천천히 자동으로 흐르고, 손대면 잠시 멈춤
+  // 후기: 자동으로 계속 흐르고, 손으로 넘기면 잠시 멈췄다가 다시 흐름
   var rvs = document.getElementById('rvScroller');
   if (rvs && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var hold = 0, pos = 0;
-    var pause = function () { hold = Date.now() + 2500; pos = rvs.scrollLeft; };
-    ['pointerdown', 'touchstart', 'wheel', 'focusin', 'mouseenter'].forEach(function (ev) { rvs.addEventListener(ev, pause, { passive: true }); });
-    rvs.addEventListener('mousemove', pause, { passive: true });
-    rvs.addEventListener('scroll', function () { if (Date.now() < hold) pos = rvs.scrollLeft; }, { passive: true });
-    (function step() {
-      var cards = rvs.querySelectorAll('.rv'), half = cards[5].offsetLeft - cards[0].offsetLeft;
-      if (Date.now() >= hold && half > rvs.clientWidth) {
-        pos += 0.5;
-        if (pos >= half) pos -= half;
+    var SPEED = 45; // 1초에 움직이는 거리(px)
+    var hold = 0, pos = rvs.scrollLeft, last = 0;
+    var pause = function () { hold = performance.now() + 2500; };
+    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) { rvs.addEventListener(ev, pause, { passive: true }); });
+    rvs.addEventListener('scroll', function () { if (performance.now() < hold) pos = rvs.scrollLeft; }, { passive: true });
+    (function step(now) {
+      var dt = last ? Math.min(now - last, 100) : 0; last = now;
+      var cards = rvs.querySelectorAll('.rv'), loop = cards[5].offsetLeft - cards[0].offsetLeft;
+      if (now >= hold && loop > 0) {
+        pos += SPEED * dt / 1000;
+        if (pos >= loop) pos -= loop;
         rvs.scrollLeft = pos;
-      } else if (rvs.scrollLeft >= half) { rvs.scrollLeft -= half; pos = rvs.scrollLeft; }
+      } else if (rvs.scrollLeft >= loop) { rvs.scrollLeft -= loop; pos = rvs.scrollLeft; }
       requestAnimationFrame(step);
-    })();
+    })(performance.now());
   }
 
   // 오늘 자정(한국시간) 마감 카운트다운
