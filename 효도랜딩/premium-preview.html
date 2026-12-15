@@ -429,7 +429,8 @@
   .btn { background: var(--navy-deep); }
   .btn:hover { background: var(--navy); }
   .btn .ico { color: var(--gold); }
-  .hl { padding: 0; background: linear-gradient(transparent 84%, rgba(200,162,92,.9) 84%, rgba(200,162,92,.9) 93%, transparent 93%); }
+  .hl { padding: 0 .08em; background: linear-gradient(transparent 55%, rgba(200,162,92,.5) 55%, rgba(200,162,92,.5) 94%, transparent 94%); }
+  @media (max-width: 767px) { .hero .hl { background: linear-gradient(transparent 55%, rgba(200,162,92,.55) 55%, rgba(200,162,92,.55) 94%, transparent 94%); } }
 
   .hero { background: var(--wall); }
   .hero-media { background: var(--wall); padding-top: 150px; }
