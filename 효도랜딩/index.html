@@ -1035,7 +1035,7 @@
   function tick() {
     var kst = Math.floor((Date.now() + 9 * 3600000) / 1000);
     var s = 86400 - (kst % 86400);
-    if (s === 86400) s = 0;
+    // 매일 한국 시간 자정에 24:00:00부터 다시 시작
     var h = pad(Math.floor(s / 3600)), m = pad(Math.floor(s % 3600 / 60)), sec = pad(s % 60);
     cds.forEach(function (el) { el.textContent = h + ':' + m + ':' + sec; });
     var str = h + m + sec;
