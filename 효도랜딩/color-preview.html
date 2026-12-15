@@ -355,10 +355,34 @@
   .foot-logo img { display: block; width: auto; height: 26px; }
   .foot a { color: inherit; }
 
+  /* 마감 강조 */
+  .dl { padding: 72px 0 80px; background: radial-gradient(120% 80% at 50% 0%, #0e3290 0%, var(--navy-deep) 60%); color: #fff; text-align: center; overflow: hidden; }
+  .dl .h2 { color: #fff; }
+  .dl .sub { color: rgba(255,255,255,.75); }
+  .medal { position: relative; width: 300px; height: 300px; margin: 32px auto 0; }
+  .medal-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 28s linear infinite; }
+  .medal-ring text { fill: var(--gold); font-size: 15px; font-weight: 800; letter-spacing: .18em; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .medal-core { position: absolute; inset: 46px; display: grid; place-content: center; gap: 2px; border-radius: 50%; background: radial-gradient(circle at 35% 25%, #2a63e8, #0b2a80 70%); box-shadow: 0 0 0 1px rgba(16,221,216,.45), 0 0 48px rgba(16,221,216,.35), inset 0 2px 12px rgba(255,255,255,.12); }
+  .medal-core span { font-size: 15px; font-weight: 700; color: rgba(255,255,255,.8); }
+  .medal-core b { font-size: 46px; line-height: 1.1; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .dl .btn { max-width: 420px; margin: 36px auto 0; background: var(--gold); color: var(--navy-deep); box-shadow: 0 10px 30px rgba(16,221,216,.35); }
+  .dl .btn:hover { background: #4ae8e4; }
+  @media (min-width: 768px) { .medal { width: 340px; height: 340px; } .medal-core b { font-size: 52px; } .dl { padding: 104px 0 112px; } }
+  @media (prefers-reduced-motion: reduce) { .medal-ring { animation: none; } }
   .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 -1px 0 var(--line); transform: translateY(110%); transition: transform .35s var(--ease); }
   .bar.show { transform: none; }
-  .bar-in { display: flex; align-items: center; gap: 12px; max-width: 560px; margin: 0 auto; }
-  .bar .btn { flex: 1; min-width: 0; min-height: 54px; padding: 0 12px; font-size: 16px; }
+  .bar-in { display: flex; align-items: center; gap: 12px; max-width: 620px; margin: 0 auto; padding: 8px 8px 8px 18px; border-radius: 20px; background: var(--navy-deep); box-shadow: 0 12px 30px rgba(6,31,92,.35), inset 0 0 0 1px rgba(16,221,216,.35); }
+  .bar-cd { flex: none; display: grid; line-height: 1.15; }
+  .bar-cd span { font-size: 12px; font-weight: 700; color: var(--gold); }
+  .bar-cd b { font-size: 20px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+  .bar .btn { flex: 1; min-width: 0; min-height: 52px; padding: 0 8px 0 16px; justify-content: space-between; border-radius: 14px; background: var(--gold); color: var(--navy-deep); font-size: 16px; box-shadow: none; }
+  .bar .btn:hover { background: #4ae8e4; }
+  .bar .btn > span:first-child { white-space: nowrap; }
+  @media (max-width: 359px) { .bar-in { gap: 8px; padding-left: 14px; } .bar-cd b { font-size: 18px; } .bar .btn { font-size: 15px; padding-left: 12px; } .bar .arr { width: 32px; height: 32px; } }
+  .bar .arr { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--navy-deep); color: var(--gold); }
+  .bar .arr svg { width: 18px; height: 18px; }
+  .bar { background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 
   @media (min-width: 768px) {
     .wrap { padding: 0 40px; }
@@ -699,6 +723,18 @@
     </div>
   </section>
 
+  <section class="dl" aria-labelledby="dlTitle">
+    <div class="wrap">
+      <h2 class="h2" id="dlTitle">오늘 자정에<br>신청이 마감돼요</h2>
+      <p class="sub">마감 전에 부모님 댁 주소만 남겨주세요.</p>
+      <div class="medal">
+        <svg class="medal-ring" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="ringPath" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs><text><textPath href="#ringPath" textLength="796" lengthAdjust="spacing">15일분 무료체험 ✦ 체험비 0원 ✦ 배송비 0원 ✦ 15일분 무료체험 ✦ 체험비 0원 ✦ 배송비 0원 ✦ </textPath></text></svg>
+        <div class="medal-core" role="timer" aria-label="오늘 자정 마감까지 남은 시간"><span>마감까지</span><b data-cd>--:--:--</b><span>남았어요</span></div>
+      </div>
+      <a class="btn" href="#apply"><svg class="ico"><use href="#i-gift"/></svg><span><span class="who">부모님</span>께 15일분 무료로 보내기</span></a>
+    </div>
+  </section>
+
   <section class="apply" id="apply" aria-labelledby="aTitle">
     <div class="wrap split">
       <div>
@@ -779,7 +815,7 @@
   </div>
 </footer>
 
-<div class="bar" id="bar"><div class="bar-in"><a class="btn" href="#apply"><svg class="ico"><use href="#i-gift"/></svg><span><span class="who">부모님</span>께 15일분 무료체험 신청</span></a></div></div>
+<div class="bar" id="bar"><div class="bar-in"><div class="bar-cd" role="timer"><span>오늘 자정 마감</span><b data-cd>--:--:--</b></div><a class="btn" href="#apply"><span>15일 무료체험 신청</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></div></div>
 
 <script>
 (function () {
