@@ -547,7 +547,24 @@
   @media (prefers-reduced-motion: reduce) { .apply .form-cd-l i { animation: none; } }
   .apply .form-cd b { font-size: 44px; font-weight: 900; line-height: 1; color: #f3dca8; letter-spacing: .01em; text-shadow: 0 2px 18px rgba(200,162,92,.35); }
   .apply .form-cd-r { font-size: 17px; font-weight: 700; color: rgba(255,255,255,.85); }
-  @media (max-width: 359px) { .apply .form-cd b { font-size: 36px; } }
+  .apply .form-cd { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .apply .form-cd .flips { gap: 6px; }
+  .apply .form-cd .fd { width: 38px; height: 56px; font-size: 38px; }
+  .apply .form-cd .fd .h i { line-height: 56px; }
+  .apply .form-cd .fcolon { font-size: 24px; margin-top: -18px; }
+  .apply .form-cd .fgroup small { font-size: 13px; color: rgba(255,255,255,.7); }
+  @media (max-width: 359px) { .apply .form-cd .fd { width: 31px; height: 48px; font-size: 31px; } .apply .form-cd .fd .h i { line-height: 48px; } .apply .form-cd { padding: 16px 12px 18px; } }
+  @media (min-width: 768px) {
+    .apply .form-cd { max-width: 520px; margin-top: 28px; padding: 26px 30px 26px; gap: 16px; }
+    .apply .form-cd-l { font-size: 18px; }
+    .apply .form-cd .flips { gap: 8px; }
+    .apply .form-cd .fpair { gap: 5px; }
+    .apply .form-cd .fd { width: 56px; height: 82px; font-size: 56px; }
+    .apply .form-cd .fd .h i { line-height: 82px; }
+    .apply .form-cd .fcolon { font-size: 34px; margin-top: -22px; }
+    .apply .form-cd .fgroup small { font-size: 14px; }
+    .apply .form-cd-r { font-size: 19px; }
+  }
   @media (min-width: 768px) { .apply .split .form-cd { margin-left: 0; } }
   .pm-tint { background: linear-gradient(180deg, #ffffff 0%, #eaf0fa 100%); }
   .pm-tint .rv { background: #fff; }
@@ -892,7 +909,7 @@
       <div>
         <h2 class="h2" id="aTitle"><span class="who">부모님</span>께 보내는<br><span class="hl">15일 무료체험</span> 신청</h2>
         <p class="sub">신청은 1분이면 끝나요.<br>카드 등록도, 구매 의무도 없어요.</p>
-        <p class="form-cd" role="timer"><span class="form-cd-l"><i aria-hidden="true"></i>오늘 자정 마감까지</span><b data-cd>--:--:--</b><span class="form-cd-r">남았어요</span></p>
+        <div class="form-cd" role="timer" aria-label="오늘 자정 마감까지 남은 시간"><span class="form-cd-l"><i aria-hidden="true"></i>오늘 자정 마감까지</span><div class="flips" aria-hidden="true"><span class="fgroup"><span class="fpair"><span class="fd" data-fd="6"><span class="h t"><i>0</i></span><span class="h b"><i>0</i></span><span class="h t ft"><i>0</i></span><span class="h b fb"><i>0</i></span></span><span class="fd" data-fd="7"><span class="h t"><i>0</i></span><span class="h b"><i>0</i></span><span class="h t ft"><i>0</i></span><span class="h b fb"><i>0</i></span></span></span><small>시간</small></span><span class="fcolon">:</span><span class="fgroup"><span class="fpair"><span class="fd" data-fd="8"><span class="h t"><i>0</i></span><span class="h b"><i>0</i></span><span class="h t ft"><i>0</i></span><span class="h b fb"><i>0</i></span></span><span class="fd" data-fd="9"><span class="h t"><i>0</i></span><span class="h b"><i>0</i></span><span class="h t ft"><i>0</i></span><span class="h b fb"><i>0</i></span></span></span><small>분</small></span><span class="fcolon">:</span><span class="fgroup"><span class="fpair"><span class="fd" data-fd="10"><span class="h t"><i>0</i></span><span class="h b"><i>0</i></span><span class="h t ft"><i>0</i></span><span class="h b fb"><i>0</i></span></span><span class="fd" data-fd="11"><span class="h t"><i>0</i></span><span class="h b"><i>0</i></span><span class="h t ft"><i>0</i></span><span class="h b fb"><i>0</i></span></span></span><small>초</small></span></div><span class="form-cd-r">남았어요</span></div>
       </div>
       <div class="form-card" id="formCard">
         <form id="form" novalidate>
@@ -1046,7 +1063,7 @@
     var h = pad(Math.floor(s / 3600)), m = pad(Math.floor(s % 3600 / 60)), sec = pad(s % 60);
     cds.forEach(function (el) { el.textContent = h + ':' + m + ':' + sec; });
     var str = h + m + sec;
-    fds.forEach(function (el, i) { setFlip(el, str[i]); });
+    fds.forEach(function (el, i) { setFlip(el, str[i % 6]); });
   }
   tick(); setInterval(tick, 1000);
 
