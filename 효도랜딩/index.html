@@ -84,6 +84,49 @@
   .channels li { display: grid; place-items: center; height: 64px; padding: 0 8px; border-radius: 14px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
   .channels img { width: 100%; max-width: 110px; height: auto; }
   .channels .ch-box { max-width: 116px; border-radius: 6px; }
+  /* 상세 구간 */
+  .dt-core { padding: 72px 0; background: var(--navy-deep); color: #fff; }
+  .dt-core .h2 { color: #fff; }
+  .dt-core .sub { color: rgba(255,255,255,.72); }
+  .pill { margin-top: 34px; }
+  .pill-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; color: rgba(255,255,255,.72); }
+  .pill-head b { font-size: 15px; color: #fff; }
+  .pill-bar { display: flex; height: 64px; margin-top: 10px; border-radius: 32px; overflow: hidden; background: rgba(255,255,255,.12); }
+  .pill-msm { flex: 0 0 80%; display: flex; align-items: center; padding-left: 22px; background: var(--gold); color: var(--navy-deep); font-weight: 900; font-size: 20px; letter-spacing: -.03em; }
+  .pill-etc { flex: 1; }
+  .pill-legend { display: grid; gap: 8px; margin-top: 14px; font-size: 15px; color: rgba(255,255,255,.85); }
+  .pill-legend span { display: flex; align-items: center; gap: 8px; }
+  .pill-legend i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
+  .pill-legend i.etc { background: rgba(255,255,255,.3); }
+  .dt-claim { margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.16); font-size: 17px; line-height: 1.65; }
+  .dt-claim b { color: #e7cf9f; }
+  .dt-body { padding: 64px 0 72px; }
+  .dt-row { display: grid; gap: 18px; padding: 32px 0; border-top: 1px solid var(--line); }
+  .dt-row:first-child { padding-top: 0; border-top: 0; }
+  .dt-row h3 { font-size: 21px; line-height: 1.4; font-weight: 800; letter-spacing: -.04em; }
+  .dt-row p { margin-top: 8px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+  .dt-row img { display: block; width: 100%; height: auto; border-radius: 18px; }
+  .sub-list { display: grid; gap: 0; margin-top: 14px; border-radius: 16px; background: var(--surface); }
+  .sub-list li { list-style: none; padding: 15px 18px; font-size: 16px; font-weight: 700; border-top: 1px solid var(--line); }
+  .sub-list li:first-child { border-top: 0; }
+  .dt-how { display: flex; gap: 10px; margin-top: 14px; }
+  .dt-how div { flex: 1; padding: 16px 12px; border-radius: 16px; background: var(--navy-bg); text-align: center; }
+  .dt-how strong { display: block; font-size: 24px; font-weight: 900; color: var(--navy); letter-spacing: -.03em; }
+  .dt-how span { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+  .caution { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--error-bg); font-size: 14px; line-height: 1.6; color: var(--error); }
+  .dt-cta { margin-top: 8px; padding: 26px 20px; border-radius: 22px; background: var(--navy-bg); }
+  .dt-cta > p:first-child { margin-bottom: 14px; font-size: 17px; font-weight: 800; text-align: center; }
+  @media (min-width: 768px) {
+    .dt-core { padding: 104px 0; }
+    .dt-core .wrap, .dt-body .wrap { max-width: 880px; }
+    .pill-bar { height: 76px; border-radius: 38px; }
+    .pill-msm { font-size: 24px; padding-left: 30px; }
+    .pill-legend { grid-template-columns: auto auto; justify-content: start; gap: 8px 28px; }
+    .dt-body { padding: 96px 0 104px; }
+    .dt-row { grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 44px 0; }
+    .dt-row h3 { font-size: 24px; }
+    .dt-cta { max-width: 520px; margin: 8px auto 0; }
+  }
   @media (prefers-reduced-motion: reduce) { .air-badge .live::before { animation: none; } }
   .perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; list-style: none; margin: 0; padding: 0; }
   .perks li { display: grid; justify-items: center; gap: 6px; padding: 14px 4px; border-radius: 16px; background: var(--surface); text-align: center; }
@@ -204,9 +247,6 @@
   .inbox b { display: block; font-size: 15px; }
   .inbox span { display: block; font-size: 13px; color: var(--muted); line-height: 1.4; }
   .note { margin-top: 12px; font-size: 13px; color: var(--muted); }
-  .more-btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; margin-top: 16px; padding: 0 18px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--navy); color: var(--navy); font-size: 16px; font-weight: 800; text-decoration: none; }
-  .more-btn:hover { background: var(--navy-bg); }
-  .more-btn svg { width: 18px; height: 18px; }
 
   /* 가격 */
   .price-card { margin-top: 28px; padding: 24px 20px; border-radius: 24px; background: var(--bg); box-shadow: var(--shadow); }
@@ -483,9 +523,70 @@
             <div><dt>제조</dt><dd>GMP 인증 시설 (동서바이오팜 안성공장)</dd></div>
             <div><dt>먹는 법</dt><dd>1일 1회, 2정</dd></div>
           </dl>
-          <a class="more-btn" href="detail.html">제품 자세히 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
           <p class="note">질병의 예방 및 치료를 위한 의약품이 아닙니다.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-core" aria-labelledby="dTitle">
+    <div class="wrap">
+      <h2 class="h2" id="dTitle">하루 두 알,<br>무엇이 들어 있을까요</h2>
+      <p class="sub">정품 박스의 영양·기능정보 표에 적힌 숫자 그대로예요.</p>
+      <div class="pill" role="img" aria-label="하루 2정 2,000mg 중 MSM이 1,600mg, 80%를 차지해요">
+        <div class="pill-head"><span>하루 섭취량</span><b>2정 · 2,000mg</b></div>
+        <div class="pill-bar" aria-hidden="true"><div class="pill-msm">MSM 1,600mg</div><div class="pill-etc"></div></div>
+        <div class="pill-legend" aria-hidden="true">
+          <span><i></i>MSM 1,600mg (80%)</span>
+          <span><i class="etc"></i>부원료와 기타 원료 400mg</span>
+        </div>
+      </div>
+      <p class="dt-claim">MSM은 식약처가 <b>'관절 및 연골 건강에 <span class="nw">도움을 줄 수 있음'</span></b>으로 인정한 기능성 원료예요.</p>
+    </div>
+  </section>
+
+  <section class="dt-body" aria-label="제품 상세 정보">
+    <div class="wrap">
+      <div class="dt-row">
+        <div>
+          <h3>MSM과 함께<br>부원료 3종을 담았어요</h3>
+          <p>주원료 MSM에 아래 세 가지 원료를 더했어요.</p>
+        </div>
+        <ul class="sub-list">
+          <li>히알루론산 혼합제제</li>
+          <li>포스파티딜세린</li>
+          <li>글루코사민황산염</li>
+        </ul>
+      </div>
+      <div class="dt-row">
+        <div>
+          <h3>한 알씩 따로<br>포장돼 있어요</h3>
+          <p>PTP 개별포장이라 보관이 편하고, 외출하실 때는 두 알만 챙기시면 돼요.</p>
+        </div>
+        <img src="assets/rv2.webp" width="480" height="480" alt="한 알씩 개별 포장된 K-관절보연 알약" loading="lazy">
+      </div>
+      <div class="dt-row">
+        <div>
+          <h3>동서바이오팜<br>안성공장에서 만들어요</h3>
+          <p>건강기능식품 GMP 인증을 받은 시설에서 제조해요. 상자에는 품질보증서가 함께 들어 있어요.</p>
+        </div>
+        <img src="assets/rv4.webp" width="480" height="360" alt="K-관절보연 상자 속 품질보증서" loading="lazy">
+      </div>
+      <div class="dt-row">
+        <div>
+          <h3>드시는 법은<br>간단해요</h3>
+          <div class="dt-how">
+            <div><strong>1일 1회</strong><span>하루 한 번</span></div>
+            <div><strong>2정</strong><span>물과 함께</span></div>
+          </div>
+          <p class="caution">대두·메밀·게·새우를 함유하고 있어요. 신장질환이 있거나 약을 드시는 분은 전문가와 상담 후 드세요.</p>
+        </div>
+        <img src="assets/label-photo.webp" width="900" height="601" alt="정품 박스의 영양·기능정보 표: 1일 섭취량 2정(2,000mg), MSM 1,600mg" loading="lazy">
+      </div>
+      <div class="dt-cta">
+        <p>15일 동안 직접 드셔보고 정하세요</p>
+        <a class="btn" href="#apply"><svg class="ico"><use href="#i-gift"/></svg><span><span class="who">부모님</span>께 15일분 무료로 보내기</span></a>
+        <p class="fine">질병의 예방 및 치료를 위한 의약품이 아닙니다.</p>
       </div>
     </div>
   </section>
