@@ -182,7 +182,7 @@
 
   /* 사진 밴드 */
   .band { position: relative; overflow: hidden; }
-  .band img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 28%; }
+  .band img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 0%; }
   .band::after { content: ""; position: absolute; inset: auto 0 0; height: 70%; background: linear-gradient(rgba(10,16,24,0), rgba(10,16,24,.72)); }
   .band p { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 22px; color: #fff; font-size: 22px; line-height: 1.38; font-weight: 800; letter-spacing: -.05em; }
 
@@ -408,7 +408,7 @@
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
     .split > :first-child .phone, .split .checks { margin-top: 0; }
     .phone { margin-top: 0; }
-    .band img { aspect-ratio: 21/9; object-position: 50% 8%; }
+    .band img { aspect-ratio: 21/9; object-position: 50% 100%; }
     .band p { left: max(40px, calc((100% - 1040px) / 2)); bottom: 48px; font-size: 40px; }
     .prod-grid { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
     .price-card { margin-top: 0; padding: 32px; }
@@ -574,7 +574,7 @@
   </section>
 
   <figure class="band">
-    <img src="assets/active.webp" width="800" height="1000" alt="초록 나무가 있는 공원 계단을 손잡고 웃으며 오르는 60대 부부" loading="lazy">
+    <picture><source media="(min-width: 768px)" srcset="assets/active-wide.webp" width="1344" height="752"><img src="assets/active.webp" width="800" height="1000" alt="초록 나무가 있는 공원 계단을 손잡고 웃으며 오르는 60대 부부" loading="lazy"></picture>
     <p>계단도, 산책도<br>오래오래 같이 걸어요</p>
   </figure>
 
