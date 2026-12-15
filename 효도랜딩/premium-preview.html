@@ -467,6 +467,35 @@
     .pm-cap { right: 20px; bottom: 28px; font-size: 13px; }
     .pm-fig { max-width: 720px; }
   }
+
+  /* 세련형: 가운데 정렬 + 연구실 제품컷 + POINT */
+  .sec .h2, .sec .sub, .dt-core .h2, .dt-core .sub, .apply .h2, .apply .sub { text-align: center; }
+  .pm-prod { padding-top: 0; }
+  .pm-lab { position: relative; background: linear-gradient(#eef0f6, #e6e8ee 55%, #d3d6db); }
+  .pm-lab img { display: block; width: 100%; height: auto; max-height: 760px; object-fit: cover; object-position: 50% 100%; }
+  .pm-lab-copy { position: absolute; left: 0; right: 0; top: 52px; padding: 0 20px; }
+  .pm-lab-copy .sub { color: #4a5363; }
+  .pm-prod .prod-grid { margin-top: 48px; }
+  .pm-ing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 6px; padding: 0; }
+  .pm-ing li { list-style: none; text-align: center; }
+  .pm-ing img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 1px var(--line), 0 10px 24px rgba(10,22,51,.08); }
+  .pm-ing span { display: block; margin-top: 10px; font-size: 14px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
+  .dt-row, .dt-row > div { text-align: center; }
+  .dt-row { padding: 48px 0; }
+  .pm-point { display: inline-block; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1.5px solid var(--gold); color: var(--gold-ink); font-size: 13px; font-weight: 800; letter-spacing: .14em; }
+  .dt-row .dt-how { justify-content: center; }
+  .dt-row .caution { text-align: center; }
+  .pm-laurel { display: block; width: 104px; height: auto; margin: 0 auto 14px; color: var(--gold); }
+  @media (min-width: 768px) {
+    .split .h2, .split .sub { text-align: left; }
+    .split .pm-laurel { margin-left: 0; }
+    .pm-lab img { max-width: 640px; max-height: none; margin: 0 auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+    .pm-lab-copy { top: 72px; }
+    .pm-ing { gap: 20px; }
+    .dt-row { grid-template-columns: 1fr; gap: 28px; padding: 64px 0; }
+    .dt-row img { max-width: 640px; margin: 0 auto; }
+    .pm-ing { max-width: 560px; margin: 6px auto 0; }
+  }
 </style>
 </head>
 <body>
@@ -578,10 +607,15 @@
     <p>계단도, 산책도<br>오래오래 같이 걸어요</p>
   </figure>
 
-  <section class="sec" aria-labelledby="prodTitle">
+  <section class="sec pm-prod" aria-labelledby="prodTitle">
+    <div class="pm-lab">
+      <img src="assets/pm-lab.webp" width="896" height="1120" alt="흰 대리석 위 유리 비커 사이에 놓인 K-관절보연 정품 상자와 낱알 포장" loading="lazy">
+      <div class="pm-lab-copy">
+        <h2 class="h2" id="prodTitle">보내드리는 건<br><span class="hl">MSM 관절 영양제</span>예요</h2>
+        <p class="sub">하루 한 번, 두 알이면 돼요.</p>
+      </div>
+    </div>
     <div class="wrap">
-      <h2 class="h2" id="prodTitle">보내드리는 건<br><span class="hl">MSM 관절 영양제</span>예요</h2>
-      <p class="sub">하루 한 번, 두 알이면 돼요.</p>
       <div class="prod-grid">
         <figure class="prod-fig">
           <div class="prod-photo"><img src="assets/product.webp" width="800" height="800" alt="동서바이오팜 K-관절보연 MSM 정품 박스(6개입)와 낱알 포장" loading="lazy"></div>
@@ -625,17 +659,19 @@
     <div class="wrap">
       <div class="dt-row">
         <div>
+          <span class="pm-point" aria-hidden="true">POINT 01</span>
           <h3>MSM과 함께<br>부원료 3종을 담았어요</h3>
           <p>주원료 MSM에 아래 세 가지 원료를 더했어요.</p>
         </div>
-        <ul class="sub-list">
-          <li>히알루론산 혼합제제</li>
-          <li>포스파티딜세린</li>
-          <li>글루코사민황산염</li>
+        <ul class="pm-ing">
+          <li><img src="assets/pm-ing1.webp" width="480" height="480" alt="" loading="lazy"><span>히알루론산 혼합제제</span></li>
+          <li><img src="assets/pm-ing2.webp" width="480" height="480" alt="" loading="lazy"><span>포스파티딜세린</span></li>
+          <li><img src="assets/pm-ing3.webp" width="480" height="480" alt="" loading="lazy"><span>글루코사민황산염</span></li>
         </ul>
       </div>
       <div class="dt-row">
         <div>
+          <span class="pm-point" aria-hidden="true">POINT 02</span>
           <h3>한 알씩 따로<br>포장돼 있어요</h3>
           <p>PTP 개별포장이라 보관이 편하고, 외출하실 때는 두 알만 챙기시면 돼요.</p>
         </div>
@@ -643,6 +679,7 @@
       </div>
       <div class="dt-row">
         <div>
+          <span class="pm-point" aria-hidden="true">POINT 03</span>
           <h3>동서바이오팜<br>안성공장에서 만들어요</h3>
           <p>건강기능식품 GMP 인증을 받은 시설에서 제조해요.<br>상자에는 품질보증서가 함께 들어 있어요.</p>
         </div>
@@ -650,6 +687,7 @@
       </div>
       <div class="dt-row">
         <div>
+          <span class="pm-point" aria-hidden="true">POINT 04</span>
           <h3>드시는 법은<br>간단해요</h3>
           <div class="dt-how">
             <div><strong>1일 1회</strong><span>하루 한 번</span></div>
@@ -699,6 +737,7 @@
   <section class="sec gray" aria-labelledby="priceTitle">
     <div class="wrap split">
       <div>
+        <svg class="pm-laurel" viewBox="0 0 120 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M52 36C34 34 20 24 14 6"/><path d="M68 36c18-2 32-12 38-30"/></g><g fill="currentColor"><ellipse cx="19" cy="13" rx="5" ry="2.2" transform="rotate(-55 19 13)"/><ellipse cx="25" cy="21" rx="5" ry="2.2" transform="rotate(-40 25 21)"/><ellipse cx="33" cy="27" rx="5" ry="2.2" transform="rotate(-25 33 27)"/><ellipse cx="42" cy="32" rx="5" ry="2.2" transform="rotate(-12 42 32)"/><ellipse cx="101" cy="13" rx="5" ry="2.2" transform="rotate(55 101 13)"/><ellipse cx="95" cy="21" rx="5" ry="2.2" transform="rotate(40 95 21)"/><ellipse cx="87" cy="27" rx="5" ry="2.2" transform="rotate(25 87 27)"/><ellipse cx="78" cy="32" rx="5" ry="2.2" transform="rotate(12 78 32)"/><circle cx="60" cy="34" r="2.4"/></g></svg>
         <h2 class="h2" id="priceTitle">비싼 정품 사드리기 전에<br><span class="who hl">15일</span> 먼저 드셔보세요</h2>
         <p class="sub">정품 3개월분 중 15일분만 0원에 보내드려요.<br><span class="nw">정품은 드셔보고</span> 맞으면 그때 구매하시면 돼요.</p>
       </div>
