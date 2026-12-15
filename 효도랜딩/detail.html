@@ -351,6 +351,8 @@
   .foot p + p { margin-top: 4px; }
   .foot-logo { margin-bottom: 10px; font-size: 17px; font-weight: 900; color: var(--ink); letter-spacing: -.04em; }
   .foot-logo i { font-style: normal; color: var(--navy); }
+  .logo img { display: block; width: auto; height: 30px; }
+  .foot-logo img { display: block; width: auto; height: 26px; }
   .foot a { color: inherit; }
 
   .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 -1px 0 var(--line); transform: translateY(110%); transition: transform .35s var(--ease); }
@@ -427,7 +429,7 @@
 
 <div class="topbar">
   <div class="wrap">
-    <a class="logo" href="./">싹<i>딜</i></a>
+    <a class="logo" href="./"><img src="assets/logo.webp" width="318" height="160" alt="싹딜"></a>
     <a class="back" href="./">무료체험 페이지로</a>
   </div>
 </div>
@@ -547,7 +549,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p class="foot-logo">싹<i>딜</i></p>
+    <p class="foot-logo"><img src="assets/logo.webp" width="318" height="160" alt="싹딜" loading="lazy"></p>
     <p>본 제품은 질병의 예방 및 치료를 위한 의약품이 아닙니다.</p>
     <p>체험 제품: [동서바이오팜] K-관절보연 (MSM 건강기능식품)</p>
     <p>판매·전화 상담 및 개인정보 처리 주체 주식회사 투게더 · 대표 김경준 · 사업자등록번호 268-81-01128</p>
