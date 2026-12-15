@@ -496,6 +496,37 @@
     .dt-row img { max-width: 640px; margin: 0 auto; }
     .pm-ing { max-width: 560px; margin: 6px auto 0; }
   }
+
+  /* 세련형 2차: 통화·체크·절차·후기 */
+  .pm-call { position: relative; margin-top: 28px; }
+  .pm-call-img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; border-radius: 200px 200px 24px 24px; }
+  .pm-call .phone { position: relative; width: 88%; margin: -150px auto 0; background: rgba(206,221,234,.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 18px 40px rgba(10,22,51,.18); }
+  .after { padding: 18px 0 0; border-left: 0; text-align: center; position: relative; }
+  .after::before { content: ""; position: absolute; top: 0; left: 50%; width: 40px; height: 2px; margin-left: -20px; background: var(--gold); }
+  .pm-stair { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: 50% 40%; margin-top: 24px; border-radius: 24px; }
+  .checks label { background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 4px 14px rgba(10,22,51,.04); }
+  .checks .box { box-shadow: inset 0 0 0 2px var(--gold); background: #fff; }
+  .checks input:checked + label .box { background: var(--gold); }
+  .checks input:checked + label { box-shadow: inset 0 0 0 1.5px var(--gold); background: var(--gold-bg); }
+  .meter-bar i { background: linear-gradient(90deg, var(--gold), var(--navy)); }
+  .steps li::before { background: #fff; color: var(--gold-ink); box-shadow: inset 0 0 0 1.5px var(--gold); font-size: 15px; }
+  .steps li:not(:last-child)::after { background: linear-gradient(var(--gold), rgba(200,162,92,.15)); width: 1.5px; }
+  .steps li:last-child::before { background: var(--navy-deep); color: var(--gold); box-shadow: none; }
+  .inbox { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .inbox-head { text-align: center; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .inbox li { background: var(--surface); }
+  .unbox { border-radius: 200px 200px 24px 24px; }
+  .unbox img { aspect-ratio: 4/5; object-position: 50% 50%; }
+  .rv { position: relative; box-shadow: inset 0 3px 0 var(--gold), 0 1px 2px rgba(24,32,43,.06), 0 12px 28px rgba(10,22,51,.08); }
+  .rv figcaption { position: relative; padding-top: 30px; }
+  .rv figcaption::before { content: "\201C"; position: absolute; top: 2px; left: 16px; font-size: 40px; line-height: 1; font-weight: 800; color: var(--gold); }
+  .rv-note { text-align: center; }
+  @media (min-width: 768px) {
+    .pm-call { margin-top: 0; max-width: 440px; justify-self: center; }
+    .split .after { text-align: left; }
+    .split .after::before { left: 0; margin-left: 0; }
+    .unbox { max-width: 460px; justify-self: center; }
+  }
 </style>
 </head>
 <body>
@@ -569,6 +600,8 @@
         <p class="sub">"괜찮아" 뒤에 숨은 신호, 한 번쯤 들어봤을 거예요.</p>
         <p class="after">그냥 넘기던 그 말,<br><em>이번엔 내가 먼저 챙겨요.</em></p>
       </div>
+      <div class="pm-call">
+      <img class="pm-call-img" src="assets/pm-call.webp" width="720" height="900" alt="거실 소파에 앉아 웃으며 전화를 받는 어머니" loading="lazy">
       <div class="phone" aria-label="부모님과 나눈 대화 예시">
         <div class="phone-head"><span class="avatar"><svg class="ico"><use href="#i-home"/></svg></span><b>부모님</b></div>
         <div class="msgs">
@@ -576,6 +609,7 @@
           <div class="bub me">병원은 가봤어?<time>오후 8:13</time></div>
           <div class="bub">에이 나이 들면 다 그래~<br>너나 밥 잘 챙겨 먹어<time>오후 8:13</time></div>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -585,6 +619,7 @@
       <div>
         <h2 class="h2" id="checkTitle">요즘 <span class="who">부모님</span>,<br>이런 모습 있었나요?</h2>
         <p class="sub">본가에 갔던 날을 떠올리며 눌러보세요.</p>
+        <img class="pm-stair" src="assets/pm-stair.webp" width="720" height="900" alt="계단을 내려가며 난간을 꼭 잡은 손" loading="lazy">
       </div>
       <div>
         <ul class="checks" id="checks">
