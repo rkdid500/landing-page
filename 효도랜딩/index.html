@@ -530,6 +530,23 @@
     .split .after::before { left: 0; margin-left: 0; }
     .unbox { max-width: 460px; justify-self: center; }
   }
+
+  /* 배색 3차: 베이지 → 쿨톤 교차 배색 */
+  :root { --surface: #f1f4f9; }
+  .sec.gray { background: linear-gradient(180deg, #f4f7fb 0%, #e9eef6 100%); }
+  .kit-sec { background: linear-gradient(180deg, #e6eef9 0%, #f6f8fc 100%); }
+  .pm-dark { position: relative; background: radial-gradient(90% 60% at 85% 0%, #1d3266 0%, rgba(29,50,102,0) 70%), radial-gradient(70% 50% at 0% 100%, #142650 0%, rgba(20,38,80,0) 70%), #0a1633; color: #fff; }
+  .pm-dark .h2 { color: #fff; }
+  .pm-dark .sub { color: rgba(255,255,255,.76); }
+  .pm-dark .hl { background: linear-gradient(transparent 55%, rgba(200,162,92,.6) 55%, rgba(200,162,92,.6) 94%, transparent 94%); }
+  .pm-dark .price-card { color: var(--ink); box-shadow: 0 30px 70px rgba(0,0,0,.35); }
+  .apply .form-cd { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
+  @media (min-width: 768px) { .apply .split .form-cd { margin-left: 0; } }
+  .pm-tint { background: linear-gradient(180deg, #ffffff 0%, #eaf0fa 100%); }
+  .pm-tint .rv { background: #fff; }
+  .apply { background: linear-gradient(180deg, #e3ebf7 0%, #f3f6fb 100%); }
+  .apply .form-card { box-shadow: 0 1px 2px rgba(10,22,51,.06), 0 24px 56px rgba(10,22,51,.12); }
+  .pm-lab { background: linear-gradient(#eef1f7, #e4e8f0 55%, #d2d7e0); }
 </style>
 </head>
 <body>
@@ -772,7 +789,7 @@
     </div>
   </section>
 
-  <section class="sec gray" aria-labelledby="priceTitle">
+  <section class="sec pm-dark" aria-labelledby="priceTitle">
     <div class="wrap split">
       <div>
         <svg class="pm-laurel" viewBox="0 0 120 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M52 36C34 34 20 24 14 6"/><path d="M68 36c18-2 32-12 38-30"/></g><g fill="currentColor"><ellipse cx="19" cy="13" rx="5" ry="2.2" transform="rotate(-55 19 13)"/><ellipse cx="25" cy="21" rx="5" ry="2.2" transform="rotate(-40 25 21)"/><ellipse cx="33" cy="27" rx="5" ry="2.2" transform="rotate(-25 33 27)"/><ellipse cx="42" cy="32" rx="5" ry="2.2" transform="rotate(-12 42 32)"/><ellipse cx="101" cy="13" rx="5" ry="2.2" transform="rotate(55 101 13)"/><ellipse cx="95" cy="21" rx="5" ry="2.2" transform="rotate(40 95 21)"/><ellipse cx="87" cy="27" rx="5" ry="2.2" transform="rotate(25 87 27)"/><ellipse cx="78" cy="32" rx="5" ry="2.2" transform="rotate(12 78 32)"/><circle cx="60" cy="34" r="2.4"/></g></svg>
@@ -827,7 +844,7 @@
     </div>
   </section>
 
-  <section class="sec gray" aria-labelledby="vTitle">
+  <section class="sec pm-tint" aria-labelledby="vTitle">
     <div class="wrap">
       <h2 class="h2" id="vTitle">먼저 드셔보신 부모님들</h2>
       <p class="sub">무료체험을 받아보신 분들이 남겨주신 이야기예요.</p>
