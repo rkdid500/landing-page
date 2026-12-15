@@ -547,6 +547,18 @@
   .apply { background: linear-gradient(180deg, #e3ebf7 0%, #f3f6fb 100%); }
   .apply .form-card { box-shadow: 0 1px 2px rgba(10,22,51,.06), 0 24px 56px rgba(10,22,51,.12); }
   .pm-lab { background: linear-gradient(#eef1f7, #e4e8f0 55%, #d2d7e0); }
+
+  /* 배경 4차: 힉스필드 빛·분자 배경 */
+  .dt-core { background: linear-gradient(rgba(6,14,40,0) 40%, rgba(6,14,40,.45)), url(assets/pm-bg-dark.webp) 50% 100% / cover no-repeat, #0a1a44; }
+  .dt-claim { padding: 16px 18px; border-radius: 16px; background: rgba(6,14,40,.62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(200,162,92,.35); }
+  .pm-dark { background: linear-gradient(rgba(6,14,40,.35), rgba(6,14,40,.1)), url(assets/pm-bg-dark.webp) 50% 100% / cover no-repeat, #0a1a44; }
+  .sec.gray, .kit-sec, .pm-tint, .apply { background: url(assets/pm-bg-light.webp) 50% 50% / cover no-repeat, #f3f6fb; }
+  .pm-fig img { box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+  .pill-etc { background: rgba(255,255,255,.14); }
+  @media (min-width: 768px) {
+    .hero { background: linear-gradient(90deg, rgba(8,18,46,.92) 0%, rgba(8,18,46,.55) 50%, rgba(8,18,46,.2) 100%), url(assets/pm-bg-dark.webp) 50% 100% / cover no-repeat, #0a1a44; }
+    .pm-fig { max-width: 520px; margin-left: auto; margin-right: auto; }
+  }
 </style>
 </head>
 <body>
@@ -705,7 +717,7 @@
           <span><i class="etc"></i>부원료와 기타 원료 400mg</span>
         </div>
       </div>
-      <figure class="pm-fig"><img src="assets/pm-tablet.webp" width="960" height="723" alt="K-관절보연 흰색 타원형 정제 근접 사진" loading="lazy"></figure>
+      <figure class="pm-fig"><img src="assets/pm-float.webp" width="800" height="1000" alt="푸른 빛 속에 떠 있는 K-관절보연 정품 상자와 흰색 타원형 정제" loading="lazy"></figure>
       <p class="dt-claim">MSM은 식약처가 <b>'관절 및 연골 건강에 <span class="nw">도움을 줄 수 있음'</span></b>으로 인정한 기능성 원료예요.</p>
     </div>
   </section>
