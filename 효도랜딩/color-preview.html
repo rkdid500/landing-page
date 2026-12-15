@@ -386,14 +386,13 @@
   .dl .h2 { color: #fff; }
   .dl .sub { color: rgba(255,255,255,.75); }
   .dl-grid { display: grid; gap: 28px; margin-top: 32px; }
-  .cal { position: relative; width: 240px; margin: 0 auto; padding-top: 14px; transform: rotate(-3deg); }
-  .cal-page { position: relative; overflow: hidden; border-radius: 18px; background: #fff; color: var(--navy-deep); text-align: center; box-shadow: 0 6px 0 -2px #cfdaf0, 0 12px 0 -4px #9fb3df, 0 30px 50px rgba(0,0,0,.35); }
-  .cal-head { padding: 16px 0 12px; background: var(--navy); color: #fff; font-size: 16px; font-weight: 800; letter-spacing: .02em; }
-  .cal-day { padding: 6px 0 0; font-size: 104px; line-height: 1; font-weight: 900; letter-spacing: -.05em; }
-  .cal-dow { padding: 6px 0 22px; font-size: 17px; font-weight: 700; color: var(--muted); }
-  .cal-rings { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; justify-content: center; gap: 96px; }
-  .cal-rings i { width: 12px; height: 30px; border-radius: 6px; background: linear-gradient(90deg, #8a97b5, #e9eef7 50%, #8a97b5); box-shadow: 0 2px 4px rgba(0,0,0,.3); }
-  .cal-stamp { position: absolute; z-index: 3; right: -30px; bottom: 14px; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; border: 3px solid var(--gold); background: rgba(6,31,92,.92); color: var(--gold); font-size: 17px; font-weight: 900; line-height: 1.2; text-align: center; transform: rotate(12deg); box-shadow: 0 0 0 4px rgba(6,31,92,.92), 0 10px 24px rgba(0,0,0,.35); }
+  .cal { position: relative; width: min(300px, 100%); margin: -10px auto -14px; container-type: inline-size; }
+  .cal img { display: block; width: 100%; height: auto; -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%); mask-image: radial-gradient(closest-side, #000 78%, transparent 100%); }
+  .cal-ym, .cal-day, .cal-dow { position: absolute; left: 16%; right: 18.5%; text-align: center; letter-spacing: -.02em; }
+  .cal .cal-ym { top: 17.4%; left: 33.5%; right: 31.5%; height: 13.5%; display: grid; place-items: center; padding-top: 2.5%; color: #fff; font-size: 4.9cqw; font-weight: 800; white-space: nowrap; letter-spacing: -.03em; }
+  .cal-day { top: 33%; color: var(--navy-deep); font-size: 31cqw; line-height: 1; font-weight: 900; letter-spacing: -.06em; }
+  .cal-dow { top: 64%; color: var(--muted); font-size: 6.4cqw; font-weight: 700; }
+  .cal-stamp { position: absolute; z-index: 3; right: 2%; bottom: 15%; display: grid; place-items: center; width: 27cqw; height: 27cqw; border-radius: 50%; border: 3px solid var(--gold); background: rgba(6,31,92,.94); color: var(--gold); font-size: 5.4cqw; font-weight: 900; line-height: 1.2; text-align: center; transform: rotate(12deg); box-shadow: 0 0 0 4px rgba(6,31,92,.94), 0 10px 24px rgba(0,0,0,.35); }
   .daybar { max-width: 460px; margin: 0 auto; width: 100%; }
   .daybar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .daybar-top span { font-size: 15px; font-weight: 700; color: rgba(255,255,255,.75); }
@@ -407,8 +406,7 @@
     .dl { padding: 104px 0 112px; }
     .dl .wrap { max-width: 920px; }
     .dl-grid { grid-template-columns: auto 1fr; gap: 72px; align-items: center; margin-top: 44px; }
-    .cal { width: 270px; }
-    .cal-day { font-size: 120px; }
+    .cal { width: 360px; }
   }
   .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 -1px 0 var(--line); transform: translateY(110%); transition: transform .35s var(--ease); }
   .bar.show { transform: none; }
@@ -770,19 +768,16 @@
       <p class="sub">마감 전에 부모님 댁 주소만 남겨주세요.</p>
       <div class="dl-grid">
         <div class="cal" aria-hidden="true">
-          <div class="cal-rings"><i></i><i></i></div>
-          <div class="cal-page">
-            <div class="cal-head" data-cal-ym>2026년 12월</div>
-            <div class="cal-day" data-cal-d>15</div>
-            <div class="cal-dow" data-cal-w>월요일</div>
-          </div>
+          <img src="assets/calendar.webp" width="720" height="720" alt="" loading="lazy">
+          <div class="cal-ym" data-cal-ym>2026년 12월</div>
+          <div class="cal-day" data-cal-d>15</div>
+          <div class="cal-dow" data-cal-w>화요일</div>
           <div class="cal-stamp">오늘<br>마감</div>
         </div>
         <div class="daybar">
           <div class="daybar-top" role="timer" aria-label="오늘 자정 마감까지 남은 시간"><span>오늘 남은 시간</span><b data-cd>--:--:--</b></div>
           <div class="daybar-track" aria-hidden="true"><div class="daybar-fill" id="dayFill"></div></div>
           <p>막대가 다 줄어들면 오늘 신청이 마감돼요.</p>
-          <a class="btn" href="#apply"><svg class="ico"><use href="#i-gift"/></svg><span><span class="who">부모님</span>께 15일분 무료로 보내기</span></a>
         </div>
       </div>
     </div>
