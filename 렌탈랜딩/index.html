@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>싹딜 렌탈 | 브랜드별 렌탈 조건 한 번에 비교 상담</title>
+<meta name="description" content="정수기, 공기청정기, 매트리스, 안마의자까지 주요 브랜드 렌탈 조건을 한 번의 상담으로 비교해 드려요.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="image" href="assets/hero-m.webp" media="(max-width: 959px)">
+<link rel="preload" as="image" href="assets/hero-w.webp" media="(min-width: 960px)">
+<style>
+  :root {
+    --ink: #102027;
+    --ink-2: #3c4f55;
+    --muted: #66787d;
+    --pine: #0d5c63;
+    --pine-deep: #08393e;
+    --pine-ink: #062a2e;
+    --mint: #7fdcc6;
+    --mist: #eef4f3;
+    --paper: #ffffff;
+    --line: #d8e3e1;
+    --line-2: #e7eeed;
+    --warn: #9a4a0a;
+    --font: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --ease: cubic-bezier(.22, .8, .24, 1);
+    --wrap: 1120px;
+    --pad: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font); font-size: 16px; line-height: 1.6; letter-spacing: -.02em;
+    color: var(--ink); background: var(--paper); word-break: keep-all; overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  button, input, select { font: inherit; color: inherit; }
+  a { color: inherit; }
+  .nw { white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; }
+  .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :focus-visible { outline: 3px solid #2aa58f; outline-offset: 2px; border-radius: 6px; }
+
+  /* 시안 전환 띠 (확정 후 CONFIG.showDraftBar = false) */
+  .draftbar { background: var(--pine-ink); color: #cfe6e1; font-size: 13px; }
+  .draftbar .wrap { display: flex; align-items: center; gap: 10px; min-height: 44px; overflow-x: auto; scrollbar-width: none; }
+  .draftbar .wrap::-webkit-scrollbar { display: none; }
+  .draftbar b { flex: none; font-weight: 700; color: #fff; }
+  .draftbar a { flex: none; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); text-decoration: none; font-weight: 600; }
+  .draftbar a[aria-current="true"] { background: var(--mint); border-color: var(--mint); color: var(--pine-ink); }
+
+  /* 상단 */
+  .top { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line-2); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: -.05em; }
+  .logo i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--pine); color: #fff; font-style: normal; font-size: 15px; }
+  .logo span { color: var(--pine); }
+  .top-call { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px; background: var(--mist); color: var(--pine); font-weight: 700; font-size: 15px; text-decoration: none; }
+  .top-call svg { width: 16px; height: 16px; }
+  .top-nav { display: none; }
+
+  /* 버튼 */
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 60px; padding: 0 22px; border: 0; border-radius: 16px; background: var(--pine); color: #fff; font-size: 17.5px; font-weight: 800; letter-spacing: -.03em; text-decoration: none; cursor: pointer; transition: background-color .2s, transform .15s; }
+  .btn:hover { background: #0a4c52; }
+  .btn:active { transform: scale(.985); }
+  .btn.light { background: #fff; color: var(--pine-ink); }
+  .btn.light:hover { background: #f1f7f6; }
+
+  /* 첫 화면 */
+  .hero { position: relative; background: var(--mist); overflow: hidden; }
+  .hero-photo { position: relative; height: 300px; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 60%; }
+  .hero-photo::after { content: ""; position: absolute; inset: auto 0 0 0; height: 90px; background: linear-gradient(180deg, rgba(238,244,243,0), var(--mist)); }
+  .hero-body { position: relative; padding-bottom: 44px; margin-top: -54px; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 999px; background: #fff; color: var(--pine); font-size: 14px; font-weight: 700; box-shadow: 0 6px 18px rgba(8,57,62,.08); }
+  .hero-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #23a88f; box-shadow: 0 0 0 4px rgba(35,168,143,.18); }
+  .hero h1 { margin-top: 16px; font-size: clamp(31px, 8.8vw, 54px); line-height: 1.22; font-weight: 800; letter-spacing: -.06em; text-wrap: balance; }
+  .hero-sub { margin-top: 14px; color: var(--ink-2); font-size: 16.5px; line-height: 1.7; }
+
+  /* 견적서 */
+  .quote { margin-top: 26px; background: #fff; border-radius: 22px; box-shadow: 0 1px 2px rgba(8,57,62,.06), 0 22px 48px rgba(8,57,62,.12); overflow: hidden; }
+  .quote-head { display: flex; align-items: baseline; justify-content: space-between; padding: 18px 20px 0; }
+  .quote-head h2 { font-size: 17px; font-weight: 800; letter-spacing: -.04em; }
+  .quote-head small { color: var(--muted); font-size: 13px; font-weight: 600; }
+  .cats { display: flex; gap: 6px; padding: 14px 20px 4px; overflow-x: auto; scrollbar-width: none; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat { flex: none; height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-2); font-size: 15px; font-weight: 700; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+  .cat[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
+  .quote-lines { list-style: none; padding: 10px 20px 4px; }
+  .quote-lines li { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 0; border-bottom: 1px dashed var(--line); font-size: 15.5px; color: var(--ink-2); }
+  .quote-lines li b { font-weight: 700; color: var(--ink); }
+  .quote-lines li.minus b { color: #1f7f6e; }
+  .quote-total { display: flex; justify-content: space-between; align-items: center; margin: 0 20px; padding: 14px 0 16px; }
+  .quote-total span { font-size: 15.5px; font-weight: 700; }
+  .quote-total strong { font-size: 30px; font-weight: 800; letter-spacing: -.05em; color: var(--pine); }
+  .quote-total strong small { font-size: 17px; font-weight: 700; margin-left: 2px; }
+  .quote-gift { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px; background: var(--pine-deep); color: #fff; }
+  .quote-gift span { font-size: 15px; color: #cfe6e1; font-weight: 600; }
+  .quote-gift b { font-size: 19px; font-weight: 800; letter-spacing: -.04em; color: var(--mint); }
+  .quote-note { padding: 12px 20px 16px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .hero-cta { margin-top: 18px; }
+  .hero-trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; list-style: none; }
+  .hero-trust li { padding: 12px 6px; border-radius: 14px; background: rgba(255,255,255,.7); text-align: center; font-size: 13.5px; color: var(--muted); font-weight: 600; line-height: 1.35; }
+  .hero-trust b { display: block; color: var(--ink); font-size: 16px; font-weight: 800; letter-spacing: -.04em; }
+
+  /* 공통 구간 */
+  .sec { padding: 72px 0; }
+  section[id] { scroll-margin-top: 60px; }
+  .sec.mist { background: var(--mist); }
+  .sec-head { margin-bottom: 30px; }
+  .kicker { color: var(--pine); font-size: 15px; font-weight: 700; }
+  .h2 { margin-top: 8px; font-size: clamp(27px, 7.4vw, 40px); font-weight: 800; line-height: 1.3; letter-spacing: -.055em; text-wrap: balance; }
+  .lead { margin-top: 12px; color: var(--ink-2); font-size: 16.5px; line-height: 1.7; }
+
+  /* 혜택 */
+  .perks { display: grid; gap: 12px; }
+  .perk { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 12px; padding: 22px 22px 20px; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+  .perk h3 { grid-column: 1 / -1; font-size: 15px; font-weight: 700; color: var(--muted); }
+  .perk .v { font-size: 34px; font-weight: 800; letter-spacing: -.055em; line-height: 1.15; color: var(--ink); }
+  .perk .v small { font-size: 19px; font-weight: 700; margin-left: 2px; }
+  .perk p { grid-column: 1 / -1; margin-top: 8px; color: var(--ink-2); font-size: 15.5px; line-height: 1.65; }
+  .perk.main { background: var(--pine-deep); border-color: var(--pine-deep); color: #fff; }
+  .perk.main h3 { color: #a9d3cb; }
+  .perk.main .v { color: var(--mint); }
+  .perk.main p { color: #d6e9e5; }
+
+  /* 제품 */
+  .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--pad) * -1) 18px; padding: 0 var(--pad); }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; height: 42px; padding: 0 16px; border: 0; border-radius: 12px; background: #fff; color: var(--ink-2); font-size: 15.5px; font-weight: 700; cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); }
+  .tab[aria-selected="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+  .prods { display: grid; gap: 14px; }
+  .prod { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 14px; border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgba(8,57,62,.05), 0 10px 26px rgba(8,57,62,.06); }
+  .prod-img { aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #e9eeef; }
+  .prod-img img { width: 100%; height: 100%; object-fit: cover; }
+  .prod-type { color: var(--muted); font-size: 13.5px; font-weight: 600; }
+  .prod h3 { margin-top: 2px; font-size: 17px; font-weight: 800; letter-spacing: -.045em; line-height: 1.35; }
+  .prod-price { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .prod-price s { color: var(--muted); }
+  .prod-price strong { display: block; color: var(--ink); font-size: 21px; font-weight: 800; letter-spacing: -.045em; }
+  .prod-price strong em { font-style: normal; font-size: 14px; font-weight: 700; color: var(--pine); margin-right: 4px; }
+  .prod-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; list-style: none; }
+  .prod-tags li { padding: 3px 8px; border-radius: 7px; background: var(--mist); color: var(--pine); font-size: 13px; font-weight: 700; }
+  .prod-more { margin-top: 16px; text-align: center; color: var(--muted); font-size: 14px; }
+
+  /* 상황별 */
+  .needs { display: grid; gap: 14px; }
+  .need { position: relative; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+  .need-img { aspect-ratio: 16 / 10; overflow: hidden; }
+  .need-img img { width: 100%; height: 100%; object-fit: cover; }
+  .need-body { display: flex; flex-direction: column; flex: 1; padding: 20px 20px 18px; }
+  .need h3 { font-size: 21px; font-weight: 800; letter-spacing: -.05em; line-height: 1.35; }
+  .need p { margin-top: 8px; color: var(--ink-2); font-size: 15.5px; line-height: 1.65; }
+  .need ul { margin-top: 12px; list-style: none; display: grid; gap: 6px; }
+  .need li { display: flex; gap: 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .need li svg { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--pine); }
+  .need-btn { margin-top: auto; padding-top: 16px; }
+  .need-btn button { width: 100%; height: 48px; border: 1px solid var(--pine); border-radius: 12px; background: #fff; color: var(--pine); font-weight: 800; font-size: 15.5px; cursor: pointer; }
+  .need-btn button:hover { background: var(--mist); }
+
+  /* 비교 */
+  .compare { border-radius: 22px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+  .compare table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .compare th, .compare td { padding: 15px 12px; text-align: left; vertical-align: top; font-size: 15px; line-height: 1.5; border-bottom: 1px solid var(--line-2); }
+  .compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
+  .compare thead th { font-size: 14.5px; font-weight: 800; background: var(--mist); }
+  .compare thead th.us { background: var(--pine); color: #fff; }
+  .compare tbody th { width: 24%; color: var(--muted); font-weight: 700; font-size: 14px; }
+  .compare td { color: var(--ink-2); }
+  .compare td.us { color: var(--ink); font-weight: 700; background: #f6fbfa; }
+  .brands { margin-top: 22px; }
+  .brands p { color: var(--muted); font-size: 14px; font-weight: 600; }
+  .brands ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; list-style: none; }
+  .brands li { padding: 8px 14px; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: 15px; font-weight: 700; color: var(--ink-2); }
+
+  /* 진행 순서 */
+  .steps { list-style: none; counter-reset: s; display: grid; gap: 0; }
+  .step { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding-bottom: 24px; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--pine); color: #fff; font-weight: 800; font-size: 17px; position: relative; z-index: 1; }
+  .step::after { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--line); }
+  .step:last-child { padding-bottom: 0; }
+  .step:last-child::after { display: none; }
+  .step h3 { font-size: 18.5px; font-weight: 800; letter-spacing: -.045em; padding-top: 9px; }
+  .step p { margin-top: 4px; color: var(--ink-2); font-size: 15.5px; line-height: 1.65; }
+  .install { margin-top: 32px; border-radius: 22px; overflow: hidden; background: var(--pine-deep); color: #fff; }
+  .install img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .install-body { padding: 22px; }
+  .install h3 { font-size: 21px; font-weight: 800; letter-spacing: -.05em; line-height: 1.4; }
+  .install ul { margin-top: 14px; list-style: none; display: grid; gap: 8px; }
+  .install li { display: flex; gap: 8px; font-size: 15.5px; color: #d6e9e5; }
+  .install li svg { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--mint); }
+
+  /* 후기 */
+  .reviews { display: grid; gap: 12px; }
+  .review { padding: 22px; border-radius: 20px; background: #fff; border: 1px solid var(--line); }
+  .review-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .review-meta b { font-size: 15px; font-weight: 800; }
+  .review-meta span { padding: 3px 9px; border-radius: 7px; background: var(--mist); color: var(--pine); font-size: 13px; font-weight: 700; }
+  .review p { margin-top: 12px; color: var(--ink-2); font-size: 15.5px; line-height: 1.7; }
+  .review small { display: block; margin-top: 12px; color: var(--muted); font-size: 13px; }
+
+  /* FAQ */
+  .faq { border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 64px; padding: 14px 0; font-size: 16.5px; font-weight: 700; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary svg { flex: none; width: 20px; height: 20px; color: var(--muted); transition: transform .25s var(--ease); }
+  .faq details[open] summary svg { transform: rotate(180deg); }
+  .faq details p { padding: 0 0 20px; color: var(--ink-2); font-size: 15.5px; line-height: 1.7; }
+
+  /* 신청서 */
+  .apply { padding: 72px 0 96px; background: var(--pine-deep); color: #fff; }
+  .apply .kicker { color: var(--mint); }
+  .apply .lead { color: #cfe6e1; }
+  .form { margin-top: 28px; padding: 24px 20px; border-radius: 24px; background: #fff; color: var(--ink); }
+  .field + .field { margin-top: 18px; }
+  .field > label, .field legend { display: block; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .field legend small { font-weight: 600; color: var(--muted); font-size: 13.5px; margin-left: 4px; }
+  .input { width: 100%; height: 54px; padding: 0 16px; border: 1px solid var(--line); border-radius: 14px; background: #fbfdfd; font-size: 16.5px; transition: border-color .2s, box-shadow .2s; }
+  .input:focus { outline: none; border-color: var(--pine); box-shadow: 0 0 0 4px rgba(13,92,99,.12); background: #fff; }
+  .input[aria-invalid="true"] { border-color: var(--warn); }
+  .err { display: none; margin-top: 6px; color: var(--warn); font-size: 14px; font-weight: 600; }
+  .err.on { display: block; }
+  fieldset { border: 0; }
+  .picks { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pick { position: relative; }
+  .pick input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .pick span { display: inline-flex; align-items: center; height: 42px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); font-size: 15px; font-weight: 700; color: var(--ink-2); background: #fff; transition: background-color .15s, color .15s, border-color .15s; }
+  .pick input:checked + span { background: var(--pine); border-color: var(--pine); color: #fff; }
+  .pick input:focus-visible + span { outline: 3px solid #2aa58f; outline-offset: 2px; }
+  select.input { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366787d' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 20px; padding-right: 44px; }
+  .agree { display: flex; align-items: flex-start; gap: 10px; margin-top: 20px; font-size: 14.5px; color: var(--ink-2); cursor: pointer; }
+  .agree input { flex: none; width: 22px; height: 22px; margin-top: 1px; accent-color: var(--pine); }
+  .agree-more { margin-top: 6px; padding-left: 32px; }
+  .agree-more summary { color: var(--muted); font-size: 13.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .agree-more p { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .form .btn { margin-top: 20px; }
+  .form-foot { margin-top: 12px; text-align: center; color: var(--muted); font-size: 13.5px; }
+  .done { display: none; text-align: center; padding: 18px 4px 8px; }
+  .done svg { width: 56px; height: 56px; margin: 0 auto; color: var(--pine); }
+  .done h3 { margin-top: 14px; font-size: 22px; font-weight: 800; letter-spacing: -.05em; }
+  .done p { margin-top: 8px; color: var(--ink-2); font-size: 15.5px; line-height: 1.7; }
+  .form.is-done .form-fields { display: none; }
+  .form.is-done .done { display: block; }
+
+  footer { padding: 32px 0 120px; background: var(--pine-ink); color: #8fb0ab; font-size: 13px; line-height: 1.75; }
+  footer b { color: #d6e9e5; font-weight: 700; }
+  footer .note { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.06); color: #cfe6e1; }
+
+  /* 하단 고정 */
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); border-top: 1px solid var(--line-2); display: grid; grid-template-columns: 56px 1fr; gap: 8px; transform: translateY(110%); transition: transform .35s var(--ease); }
+  .dock.on { transform: none; }
+  .dock a { display: grid; place-items: center; height: 54px; border-radius: 14px; text-decoration: none; font-weight: 800; }
+  .dock .call { background: var(--mist); color: var(--pine); }
+  .dock .call svg { width: 22px; height: 22px; }
+  .dock .go { background: var(--pine); color: #fff; font-size: 17px; }
+
+  @media (min-width: 640px) {
+    .perks { grid-template-columns: repeat(3, 1fr); }
+    .perk { grid-template-columns: 1fr; align-content: start; }
+    .prods { grid-template-columns: repeat(2, 1fr); }
+    .needs { grid-template-columns: repeat(3, 1fr); }
+    .reviews { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 960px) {
+    :root { --pad: 32px; }
+    .top-nav { display: flex; gap: 26px; font-size: 15.5px; font-weight: 600; color: var(--ink-2); }
+    .top-nav a { text-decoration: none; }
+    .top-nav a:hover { color: var(--pine); }
+    .hero { min-height: 720px; }
+    .hero-photo { position: absolute; inset: 0; height: auto; }
+    .hero-photo img { object-position: 70% 50%; }
+    .hero-photo::after { inset: 0; height: auto; background: linear-gradient(90deg, rgba(238,244,243,.97) 0%, rgba(238,244,243,.9) 34%, rgba(238,244,243,0) 62%); }
+    .hero-body { margin-top: 0; padding-top: 72px; padding-bottom: 80px; display: grid; grid-template-columns: minmax(0, 560px) 380px; justify-content: space-between; align-items: center; gap: 40px; }
+    .hero-sub { font-size: 18px; }
+    .hero-copy .hero-trust { max-width: 480px; }
+    .quote { margin-top: 0; }
+    .hero-cta { max-width: 360px; }
+    .sec { padding: 112px 0; }
+    .sec-head { margin-bottom: 44px; }
+    .lead { font-size: 17.5px; }
+    .prods { grid-template-columns: repeat(3, 1fr); }
+    .prod { grid-template-columns: 1fr; padding: 16px; }
+    .prod-img { aspect-ratio: 4 / 3; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .install { margin-top: 0; }
+    .apply { padding: 112px 0; }
+    .apply-in { display: grid; grid-template-columns: 1fr 480px; gap: 64px; align-items: start; }
+    .form { margin-top: 0; padding: 32px; }
+    .dock { display: none; }
+    footer { padding-bottom: 40px; }
+  }
+  @media (max-width: 359px) {
+    :root { --pad: 16px; }
+    .prod { grid-template-columns: 92px 1fr; gap: 12px; }
+    .hero-trust li { font-size: 13px; }
+    .compare th, .compare td { padding: 13px 9px; font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<nav class="draftbar" id="draftbar" aria-label="시안 미리보기"></nav>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="싹딜 렌탈 처음으로"><i>S</i>싹딜<span>렌탈</span></a>
+    <nav class="top-nav" aria-label="구간 이동">
+      <a href="#benefit">혜택</a>
+      <a href="#products">제품</a>
+      <a href="#needs">상황별 추천</a>
+      <a href="#compare">비교 상담</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <a class="top-call" data-tel href="tel:"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-phone></span></a>
+  </div>
+</header>
+
+<main>
+  <!-- 1. 첫 화면 : 광고 유형(?ad=)에 따라 제목·순서가 바뀝니다 -->
+  <section class="hero" data-block="hero">
+    <div class="hero-photo">
+      <picture>
+        <source media="(min-width: 960px)" srcset="assets/hero-w.webp" width="1600" height="900">
+        <img src="assets/hero-m.webp" width="900" height="1125" alt="햇살이 드는 주방 상판 위에 놓인 하얀 정수기">
+      </picture>
+    </div>
+    <div class="wrap hero-body">
+      <div class="hero-copy">
+        <span class="hero-tag" data-hero="tag"></span>
+        <h1 data-hero="title"></h1>
+        <p class="hero-sub" data-hero="sub"></p>
+        <a class="btn hero-cta" href="#apply" data-cta></a>
+        <ul class="hero-trust" data-trust></ul>
+      </div>
+
+      <aside class="quote" aria-labelledby="quote-title">
+        <div class="quote-head">
+          <h2 id="quote-title">예상 렌탈 견적서</h2>
+          <small>예시 금액</small>
+        </div>
+        <div class="cats" role="group" aria-label="품목 고르기" data-cats></div>
+        <ul class="quote-lines num">
+          <li><span>월 렌탈료</span><b data-q="fee"></b></li>
+          <li class="minus"><span>제휴카드 할인</span><b data-q="card"></b></li>
+        </ul>
+        <div class="quote-total num">
+          <span>실제 월 부담</span>
+          <strong data-q="total"></strong>
+        </div>
+        <div class="quote-gift num">
+          <span>설치 당일 지원금</span>
+          <b data-q="gift"></b>
+        </div>
+        <p class="quote-note" data-q="note"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. 혜택 강조형 -->
+  <section class="sec" id="benefit" data-block="benefit">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">싹딜 렌탈 혜택</p>
+        <h2 class="h2">같은 제품이라도 받는 혜택은 다를 수 있어요</h2>
+        <p class="lead">브랜드마다 진행 중인 지원금과 카드 할인을 <span class="nw">모아서 비교해 드려요.</span><br>상담만 받아도 비용은 들지 않아요.</p>
+      </div>
+      <div class="perks" data-perks></div>
+    </div>
+  </section>
+
+  <!-- 3. 제품 강조형 -->
+  <section class="sec mist" id="products" data-block="products">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">품목별 인기 조건</p>
+        <h2 class="h2">지금 많이 찾는 렌탈 제품</h2>
+        <p class="lead">카드 할인을 받으면 월 부담이 얼마인지 <span class="nw">함께 보여드려요.</span><br>정확한 금액은 상담에서 조건에 맞춰 <span class="nw">다시 계산해 드려요.</span></p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="품목" data-tabs></div>
+      <div class="prods" role="tabpanel" data-prods></div>
+      <p class="prod-more">이 밖의 모델과 브랜드도 상담에서 함께 비교해 드려요.</p>
+    </div>
+  </section>
+
+  <!-- 4. 수요 맞춤형 -->
+  <section class="sec" id="needs" data-block="needs">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">상황별 추천</p>
+        <h2 class="h2">지금 우리 집 상황에 맞춰 골라 드려요</h2>
+      </div>
+      <div class="needs" data-needs></div>
+    </div>
+  </section>
+
+  <!-- 5. 브랜드 비교형 -->
+  <section class="sec mist" id="compare" data-block="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">한 번에 비교 상담</p>
+        <h2 class="h2">여러 곳에 따로 물어보지 않아도 돼요</h2>
+        <p class="lead">원하는 품목과 예산만 알려 주시면 브랜드별 조건을 나란히 놓고 <span class="nw">안내해 드려요.</span></p>
+      </div>
+      <div class="compare">
+        <table>
+          <thead>
+            <tr><th scope="col"><span class="sr">항목</span></th><th scope="col">브랜드마다 직접 문의</th><th scope="col" class="us">싹딜 렌탈 비교 상담</th></tr>
+          </thead>
+          <tbody data-compare></tbody>
+        </table>
+      </div>
+      <div class="brands">
+        <p>상담 가능한 브랜드 (예시)</p>
+        <ul data-brands></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 진행 순서와 설치 -->
+  <section class="sec" id="process" data-block="process">
+    <div class="wrap split">
+      <div>
+        <div class="sec-head">
+          <p class="kicker">진행 순서</p>
+          <h2 class="h2">신청부터 설치까지 이렇게 진행돼요</h2>
+        </div>
+        <ol class="steps" data-steps></ol>
+      </div>
+      <div class="install">
+        <img src="assets/install.webp" width="900" height="679" loading="lazy" alt="설치 기사가 주방 싱크대 아래에 정수기 필터를 설치하는 모습">
+        <div class="install-body">
+          <h3>설치는 브랜드 본사 기사님이 직접 방문해요</h3>
+          <ul data-install></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 후기 -->
+  <section class="sec mist" id="reviews" data-block="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">상담 후기 (예시)</p>
+        <h2 class="h2">먼저 상담받은 분들의 이야기</h2>
+      </div>
+      <div class="reviews" data-reviews></div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="sec" id="faq" data-block="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">자주 묻는 질문</p>
+        <h2 class="h2">상담 전에 많이 물어보세요</h2>
+      </div>
+      <div class="faq" data-faq></div>
+    </div>
+  </section>
+
+  <!-- 9. 신청서 -->
+  <section class="apply" id="apply">
+    <div class="wrap apply-in">
+      <div>
+        <p class="kicker">무료 비교 상담 신청</p>
+        <h2 class="h2">조건에 맞는 견적,<br>전화 한 통으로 받아 보세요</h2>
+        <p class="lead">이름과 연락처만 남겨 주시면 담당 상담사가 순서대로 연락드려요.<br>상담 후 가입하지 않으셔도 괜찮아요.</p>
+      </div>
+
+      <form class="form" id="form" novalidate>
+        <div class="form-fields">
+          <div class="field">
+            <label for="f-name">이름</label>
+            <input class="input" id="f-name" name="name" autocomplete="name" placeholder="홍길동" required aria-describedby="e-name">
+            <p class="err" id="e-name">이름을 입력해 주세요.</p>
+          </div>
+          <div class="field">
+            <label for="f-tel">연락처</label>
+            <input class="input num" id="f-tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required aria-describedby="e-tel">
+            <p class="err" id="e-tel">휴대폰 번호 11자리를 입력해 주세요.</p>
+          </div>
+          <fieldset class="field">
+            <legend>관심 품목<small>여러 개 골라도 돼요</small></legend>
+            <div class="picks" data-picks></div>
+          </fieldset>
+          <div class="field">
+            <label for="f-reason">상담 이유</label>
+            <select class="input" id="f-reason" name="reason" data-reasons></select>
+          </div>
+          <label class="agree">
+            <input type="checkbox" id="f-agree" name="agree" required aria-describedby="e-agree">
+            <span>[필수] 상담을 위한 개인정보 수집과 이용에 동의합니다.</span>
+          </label>
+          <details class="agree-more">
+            <summary>동의 내용 보기</summary>
+            <p>수집 항목: 이름, 연락처, 관심 품목, 상담 이유<br>이용 목적: 렌탈 상담 안내<br>보유 기간: 상담 완료 후 6개월 (예시 문구, 확정 시 교체)</p>
+          </details>
+          <p class="err" id="e-agree">개인정보 수집과 이용에 동의해 주세요.</p>
+          <button class="btn" type="submit">무료로 비교 견적 받기</button>
+          <p class="form-foot">상담 가능 시간 <span data-hours></span></p>
+        </div>
+        <div class="done" role="status" aria-live="polite">
+          <svg aria-hidden="true"><use href="#i-check"/></svg>
+          <h3>상담 신청을 받았어요</h3>
+          <p>담당 상담사가 순서대로 연락드릴게요.<br>(시안이라 실제로 접수되지는 않아요.)</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>싹딜 렌탈</b> (상호·대표자·사업자등록번호·통신판매업 신고번호는 확정 후 입력)</p>
+    <p>고객센터 <span data-phone></span> · 상담 시간 <span data-hours></span></p>
+    <p class="note">이 페이지는 구성 확인용 시안이에요.<br>표시된 렌탈료, 지원금, 할인 금액, 후기는 모두 예시이며 실제 조건과 다를 수 있어요.</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="call" data-tel href="tel:" aria-label="전화 상담"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
+  <a class="go" href="#apply">무료로 비교 견적 받기</a>
+</div>
+
+<script>
+/* ================================================================
+   CONFIG : 방향이 정해지면 이 부분만 고치면 돼요
+   - 모든 금액·문구·품목·브랜드는 예시입니다
+   - 광고별 링크: ?ad=benefit | product | target | compare
+     품목 지정:  &item=water | air | mattress | massage | bidet | food
+     예) index.html?ad=product&item=mattress
+   ================================================================ */
+const CONFIG = {
+  showDraftBar: true,
+  phone: '1600-0000',
+  hours: '평일 09:00~18:00',
+
+  // 품목: 첫 화면 견적서, 제품 탭, 신청서 관심 품목에 함께 쓰여요
+  items: {
+    water:    { name: '정수기',     img: 'assets/p-water.webp',    fee: 34900, card: 17000, gift: 30 },
+    air:      { name: '공기청정기', img: 'assets/p-air.webp',      fee: 29900, card: 15000, gift: 20 },
+    mattress: { name: '매트리스',   img: 'assets/p-mattress.webp', fee: 39900, card: 17000, gift: 25 },
+    massage:  { name: '안마의자',   img: 'assets/p-massage.webp',  fee: 69900, card: 20000, gift: 50 },
+    bidet:    { name: '비데',       img: 'assets/p-bidet.webp',    fee: 19900, card: 15000, gift: 10 },
+    food:     { name: '음식물처리기', img: 'assets/p-food.webp',   fee: 32900, card: 15000, gift: 20 }
+  },
+  cardNote: '제휴카드 전월 실적 30만원 이상일 때 할인 기준이에요. 지원금은 품목·모델·약정에 따라 달라져요.',
+
+  // 광고 유형별 첫 화면 문구와 구간 순서
+  ads: {
+    benefit: {
+      label: '혜택 강조형',
+      tag: '이번 달 렌탈 혜택 비교',
+      title: '렌탈하고 설치 당일<br>지원금까지 받아 보세요',
+      sub: '브랜드마다 다른 지원금과 카드 할인,<br class="m">한 번의 상담으로 모아서 비교해 드려요.',
+      order: ['hero', 'benefit', 'products', 'compare', 'needs', 'process', 'reviews', 'faq']
+    },
+    product: {
+      label: '제품 강조형',
+      tag: '품목별 인기 모델 비교',
+      title: '{item} 렌탈,<br>월 부담부터 비교하세요',
+      sub: '인기 모델의 월 렌탈료와 카드 할인 후 금액을<br class="m">한눈에 보여드려요.',
+      order: ['hero', 'products', 'benefit', 'compare', 'needs', 'process', 'reviews', 'faq']
+    },
+    target: {
+      label: '수요 맞춤형',
+      tag: '약정 만료·이사·교체 고객',
+      title: '렌탈 약정이 끝났다면<br>지금 바꾸기 좋아요',
+      sub: '지금 상황에 맞는 제품과 조건을 골라<br class="m">상담사가 직접 안내해 드려요.',
+      order: ['hero', 'needs', 'benefit', 'products', 'compare', 'process', 'reviews', 'faq']
+    },
+    compare: {
+      label: '브랜드 비교형',
+      tag: '주요 렌탈 브랜드 한 번에 비교',
+      title: '렌탈 브랜드 조건,<br>한 번에 비교 상담',
+      sub: '여러 업체에 따로 물어보지 않아도<br class="m">조건에 맞는 제품과 렌탈료를 정리해 드려요.',
+      order: ['hero', 'compare', 'products', 'benefit', 'needs', 'process', 'reviews', 'faq']
+    }
+  },
+  defaultAd: 'compare',
+
+  cta: '내 조건으로 견적 받기',
+  trust: [
+    { b: '8개 브랜드', t: '한 번에 비교' },
+    { b: '상담 무료', t: '가입 의무 없음' },
+    { b: '전국 설치', t: '본사 기사 방문' }
+  ],
+
+  perks: [
+    { main: true, h: '설치 당일 지원금', v: '최대 50', unit: '만원', p: '설치를 마친 날 바로 지급해 드려요.<br>품목과 약정 기간에 따라 금액이 달라져요.' },
+    { h: '제휴카드 할인 적용 시', v: '월 0', unit: '원부터', p: '전월 실적에 따라 렌탈료를 할인받을 수 있어요.<br>내 카드 사용 금액에 맞는 카드를 골라 드려요.' },
+    { h: '타사 위약금 보상', v: '최대 30', unit: '만원', p: '쓰던 렌탈을 바꾸면서 생기는 위약금을 보상해 드려요.<br>보상 조건은 상담에서 자세히 안내해 드려요.' }
+  ],
+
+  // 품목별 제품 카드 (브랜드명 대신 유형으로 표시한 예시)
+  products: {
+    water: [
+      { type: '직수형', name: '슬림 냉온정수기', fee: 34900, card: 17000, tags: ['방문관리', '셀프살균'] },
+      { type: '얼음 정수기', name: '아이스 냉온정수기', fee: 49900, card: 17000, tags: ['방문관리', '얼음'] },
+      { type: '정수 전용', name: '미니 정수기', fee: 19900, card: 15000, tags: ['셀프관리', '초소형'] }
+    ],
+    air: [
+      { type: '거실용', name: '대용량 공기청정기', fee: 29900, card: 15000, tags: ['방문관리', '60㎡형'] },
+      { type: '방용', name: '컴팩트 공기청정기', fee: 15900, card: 15000, tags: ['셀프관리', '저소음'] },
+      { type: '가습 겸용', name: '가습 공기청정기', fee: 36900, card: 17000, tags: ['방문관리', '가습'] }
+    ],
+    mattress: [
+      { type: '퀸', name: '프리미엄 하이브리드 매트리스', fee: 39900, card: 17000, tags: ['정기 케어', '7단계 관리'] },
+      { type: '킹', name: '호텔식 필로우탑 매트리스', fee: 49900, card: 17000, tags: ['정기 케어', '토퍼 포함'] },
+      { type: '슈퍼싱글', name: '라텍스 매트리스', fee: 25900, card: 15000, tags: ['정기 케어'] }
+    ],
+    massage: [
+      { type: '프리미엄', name: '전신 안마의자', fee: 69900, card: 20000, tags: ['무상 AS', '다리 안마'] },
+      { type: '컴팩트', name: '슬림 안마의자', fee: 49900, card: 17000, tags: ['무상 AS', '좁은 공간'] },
+      { type: '체어형', name: '리클라이너 안마의자', fee: 39900, card: 17000, tags: ['무상 AS'] }
+    ],
+    bidet: [
+      { type: '방문관리', name: '살균 비데', fee: 19900, card: 15000, tags: ['방문관리', '노즐 살균'] },
+      { type: '셀프관리', name: '슬림 비데', fee: 14900, card: 15000, tags: ['셀프관리'] }
+    ],
+    food: [
+      { type: '건조분쇄형', name: '음식물처리기', fee: 32900, card: 15000, tags: ['냄새 차단', '필터 교체'] },
+      { type: '미생물형', name: '대용량 음식물처리기', fee: 44900, card: 17000, tags: ['방문관리'] }
+    ]
+  },
+
+  needs: [
+    { key: 'expire', img: 'assets/t-expire.webp', alt: '식탁에서 휴대폰 달력과 계약서를 보는 여성', title: '렌탈 약정이 곧 끝나요',
+      p: '약정이 끝난 뒤 그대로 두면 렌탈료가 <span class="nw">계속 나갈 수 있어요.</span><br>재렌탈과 새 제품 중 무엇이 나은지 비교해 드려요.',
+      li: ['약정 만료일 확인 도와드려요', '재렌탈과 교체 조건 비교'], btn: '약정 만료 상담 받기', reason: '기존 렌탈 약정 만료' },
+    { key: 'move', img: 'assets/t-move.webp', alt: '이삿짐 상자 사이에서 태블릿을 함께 보는 신혼부부', title: '신혼집으로, 새집으로 이사해요',
+      p: '여러 가전을 한 번에 들이면 조건을 <span class="nw">묶어서 받을 수 있어요.</span><br>입주일에 맞춰 설치 일정을 잡아 드려요.',
+      li: ['여러 품목 묶음 조건 안내', '입주일 맞춤 설치'], btn: '이사·신혼 상담 받기', reason: '신혼·이사 준비' },
+    { key: 'old', img: 'assets/t-old.webp', alt: '주방에서 오래된 가전을 보며 이야기하는 부부', title: '쓰던 가전이 오래됐어요',
+      p: '오래된 가전은 전기요금과 관리 비용이 <span class="nw">더 들 수 있어요.</span><br>쓰던 제품 상황을 듣고 바꿀 만한 <span class="nw">제품을 골라 드려요.</span>',
+      li: ['타사 제품 교체 보상 안내', '관리 방식까지 비교'], btn: '가전 교체 상담 받기', reason: '노후 가전 교체' }
+  ],
+
+  compare: [
+    ['조건 확인', '브랜드마다 전화나 매장 방문', '한 번의 상담으로 여러 브랜드 비교'],
+    ['지원금', '브랜드 행사에 따라 따로 확인', '받을 수 있는 지원금을 모아서 안내'],
+    ['카드 할인', '카드사 조건을 직접 찾아봐야 해요', '사용 금액에 맞는 제휴카드 추천'],
+    ['설치·관리', '브랜드 본사 기사 방문', '똑같이 본사 기사 방문']
+  ],
+  brands: ['코웨이', 'SK매직', 'LG전자', '쿠쿠', '청호나이스', '교원웰스', '바디프랜드', '세라젬'],
+
+  steps: [
+    { h: '상담 신청', p: '이름과 연락처, 관심 품목만 남겨 주세요.' },
+    { h: '비교 견적 안내', p: '상담사가 전화로 조건을 듣고 브랜드별 견적을 비교해 드려요.' },
+    { h: '계약과 설치', p: '원하는 날짜에 본사 기사님이 방문해 설치해 드려요.' },
+    { h: '지원금 지급', p: '설치를 마친 날 약속한 지원금을 지급해 드려요.' }
+  ],
+  install: ['설치비와 기본 배송비는 들지 않아요', '정기 방문관리 또는 셀프관리 중 고를 수 있어요', '약정 기간 동안 무상 AS를 받을 수 있어요'],
+
+  reviews: [
+    { who: '김○○님', tag: '정수기', p: '브랜드 세 곳 조건을 한 번에 비교해 주셔서 고르기 쉬웠어요.<br>카드 할인까지 넣으니 생각보다 월 부담이 적었어요.', d: '예시 후기' },
+    { who: '이○○님', tag: '신혼 묶음', p: '이사 날짜에 맞춰 정수기랑 공기청정기를 같이 설치했어요.<br>따로 알아봤으면 시간이 꽤 들었을 것 같아요.', d: '예시 후기' },
+    { who: '박○○님', tag: '안마의자', p: '부모님 댁에 놓을 안마의자를 상담받았어요.<br>모델별 차이를 차분하게 설명해 주셔서 좋았어요.', d: '예시 후기' }
+  ],
+
+  faq: [
+    { q: '상담만 받아도 되나요?', a: '네, 상담은 무료이고 가입 의무가 없어요.<br>조건을 들어 보시고 천천히 결정하셔도 돼요.' },
+    { q: '지원금은 언제, 어떻게 받나요?', a: '설치를 마친 날 지급하는 것을 기준으로 안내해 드려요.<br>정확한 금액과 지급 방법은 품목과 약정에 따라 상담에서 알려 드려요.' },
+    { q: '카드 할인은 어떻게 받나요?', a: '렌탈료를 제휴카드로 자동이체하고 전월 실적 조건을 채우면 할인돼요.<br>평소 카드 사용 금액에 맞는 카드를 추천해 드려요.' },
+    { q: '지금 쓰는 렌탈이 있는데 바꿀 수 있나요?', a: '네, 약정이 남아 있어도 바꿀 수 있어요.<br>위약금 보상 조건이 맞는지 상담에서 확인해 드려요.' },
+    { q: '설치는 누가 해 주나요?', a: '계약한 브랜드의 본사 기사님이 직접 방문해 설치해 드려요.' }
+  ],
+
+  reasons: ['처음 렌탈해요', '기존 렌탈 약정 만료', '신혼·이사 준비', '노후 가전 교체', '여러 브랜드 비교']
+};
+
+/* ================================================================ */
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const won = n => n.toLocaleString('ko-KR');
+  const params = new URLSearchParams(location.search);
+  const adKey = CONFIG.ads[params.get('ad')] ? params.get('ad') : CONFIG.defaultAd;
+  const ad = CONFIG.ads[adKey];
+  let item = CONFIG.items[params.get('item')] ? params.get('item') : 'water';
+
+  // 공통 값
+  $$('[data-phone]').forEach(el => el.textContent = CONFIG.phone);
+  $$('[data-tel]').forEach(el => el.href = 'tel:' + CONFIG.phone.replace(/\D/g, ''));
+  $$('[data-hours]').forEach(el => el.textContent = CONFIG.hours);
+
+  // 시안 전환 띠
+  const bar = $('#draftbar');
+  if (CONFIG.showDraftBar) {
+    bar.innerHTML = '<div class="wrap"><b>시안 보기</b>' + Object.entries(CONFIG.ads).map(([k, v]) =>
+      `<a href="?ad=${k}${params.get('item') ? '&item=' + item : ''}" aria-current="${k === adKey}">${v.label}</a>`).join('') + '</div>';
+  } else bar.remove();
+
+  // 구간 순서
+  const main = $('main'), apply = $('#apply');
+  ad.order.forEach(k => { const el = $(`[data-block="${k}"]`); if (el) main.insertBefore(el, apply); });
+
+  // 첫 화면
+  const renderHero = () => {
+    const name = CONFIG.items[item].name;
+    $('[data-hero="tag"]').textContent = ad.tag;
+    $('[data-hero="title"]').innerHTML = ad.title.replace('{item}', name);
+    $('[data-hero="sub"]').innerHTML = ad.sub.replace(/<br class="m">/g, '<br>');
+  };
+  $('[data-cta]').textContent = CONFIG.cta;
+  $('[data-trust]').innerHTML = CONFIG.trust.map(t => `<li><b>${t.b}</b>${t.t}</li>`).join('');
+
+  // 견적서
+  const cats = $('[data-cats]');
+  cats.innerHTML = Object.entries(CONFIG.items).map(([k, v]) =>
+    `<button type="button" class="cat" data-item="${k}" aria-pressed="false">${v.name}</button>`).join('');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tween = (el, to, fmt) => {
+    const from = +(el.dataset.v || 0); el.dataset.v = to;
+    if (reduce || !from) { el.innerHTML = fmt(to); return; }
+    const t0 = performance.now(), dur = 420;
+    const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.innerHTML = fmt(Math.round(from + (to - from) * e)); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const renderQuote = () => {
+    const it = CONFIG.items[item];
+    $$('.cat', cats).forEach(b => b.setAttribute('aria-pressed', b.dataset.item === item));
+    tween($('[data-q="fee"]'), it.fee, n => won(n) + '원');
+    tween($('[data-q="card"]'), it.card, n => '−' + won(n) + '원');
+    tween($('[data-q="total"]'), Math.max(0, it.fee - it.card), n => `월 ${won(n)}<small>원</small>`);
+    tween($('[data-q="gift"]'), it.gift, n => `최대 ${n}만원`);
+    $('[data-q="note"]').textContent = CONFIG.cardNote;
+  };
+  cats.addEventListener('click', e => {
+    const b = e.target.closest('.cat'); if (!b) return;
+    item = b.dataset.item; renderQuote(); renderHero(); selectTab(item, false);
+  });
+
+  // 혜택
+  $('[data-perks]').innerHTML = CONFIG.perks.map(p =>
+    `<article class="perk${p.main ? ' main' : ''}"><h3>${p.h}</h3><div class="v num">${p.v}<small>${p.unit}</small></div><p>${p.p}</p></article>`).join('');
+
+  // 제품 탭
+  const tabs = $('[data-tabs]'), prods = $('[data-prods]');
+  tabs.innerHTML = Object.entries(CONFIG.items).filter(([k]) => CONFIG.products[k]).map(([k, v]) =>
+    `<button type="button" class="tab" role="tab" id="tab-${k}" data-item="${k}" aria-selected="false" tabindex="-1">${v.name}</button>`).join('');
+  const selectTab = (k, focus) => {
+    $$('.tab', tabs).forEach(t => { const on = t.dataset.item === k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    prods.setAttribute('aria-labelledby', 'tab-' + k);
+    const img = CONFIG.items[k].img;
+    prods.innerHTML = CONFIG.products[k].map(p => `
+      <article class="prod">
+        <div class="prod-img"><img src="${img}" width="640" height="640" loading="lazy" alt=""></div>
+        <div>
+          <p class="prod-type">${CONFIG.items[k].name} · ${p.type}</p>
+          <h3>${p.name}</h3>
+          <p class="prod-price num">월 렌탈료 ${won(p.fee)}원<strong><em>카드 할인 시</em>월 ${won(Math.max(0, p.fee - p.card))}원</strong></p>
+          <ul class="prod-tags">${p.tags.map(t => `<li>${t}</li>`).join('')}</ul>
+        </div>
+      </article>`).join('');
+  };
+  tabs.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) selectTab(t.dataset.item, false); });
+  tabs.addEventListener('keydown', e => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    const list = $$('.tab', tabs), i = list.findIndex(t => t.getAttribute('aria-selected') === 'true');
+    const n = list[(i + (e.key === 'ArrowRight' ? 1 : -1) + list.length) % list.length];
+    selectTab(n.dataset.item, true); e.preventDefault();
+  });
+
+  // 상황별
+  const check = '<svg aria-hidden="true"><use href="#i-check"/></svg>';
+  $('[data-needs]').innerHTML = CONFIG.needs.map(n => `
+    <article class="need">
+      <div class="need-img"><img src="${n.img}" width="900" height="679" loading="lazy" alt="${n.alt}"></div>
+      <div class="need-body">
+        <h3>${n.title}</h3>
+        <p>${n.p}</p>
+        <ul>${n.li.map(l => `<li>${check}${l}</li>`).join('')}</ul>
+        <div class="need-btn"><button type="button" data-reason="${n.reason}">${n.btn}</button></div>
+      </div>
+    </article>`).join('');
+
+  // 비교·브랜드·순서·설치·후기·FAQ
+  $('[data-compare]').innerHTML = CONFIG.compare.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td class="us">${r[2]}</td></tr>`).join('');
+  $('[data-brands]').innerHTML = CONFIG.brands.map(b => `<li>${b}</li>`).join('');
+  $('[data-steps]').innerHTML = CONFIG.steps.map(s => `<li class="step"><div><h3>${s.h}</h3><p>${s.p}</p></div></li>`).join('');
+  $('[data-install]').innerHTML = CONFIG.install.map(t => `<li>${check}${t}</li>`).join('');
+  $('[data-reviews]').innerHTML = CONFIG.reviews.map(r =>
+    `<article class="review"><div class="review-meta"><b>${r.who}</b><span>${r.tag}</span></div><p>${r.p}</p><small>${r.d}</small></article>`).join('');
+  $('[data-faq]').innerHTML = CONFIG.faq.map(f =>
+    `<details><summary>${f.q}<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>${f.a}</p></details>`).join('');
+
+  // 신청서
+  $('[data-picks]').innerHTML = Object.entries(CONFIG.items).map(([k, v]) =>
+    `<label class="pick"><input type="checkbox" name="items" value="${k}"><span>${v.name}</span></label>`).join('');
+  const reasonSel = $('[data-reasons]');
+  reasonSel.innerHTML = CONFIG.reasons.map(r => `<option>${r}</option>`).join('');
+  const syncPick = () => $$('[name="items"]').forEach(c => c.checked = c.value === item);
+  const goForm = () => { syncPick(); $('#apply').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+  $$('a[href="#apply"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goForm(); }));
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-reason]'); if (!b) return;
+    reasonSel.value = b.dataset.reason; goForm();
+  });
+  if (adKey === 'compare') reasonSel.value = '여러 브랜드 비교';
+
+  const tel = $('#f-tel');
+  tel.addEventListener('input', () => {
+    const d = tel.value.replace(/\D/g, '').slice(0, 11);
+    tel.value = d.length > 7 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d;
+  });
+  const setErr = (input, errId, bad) => { input.setAttribute('aria-invalid', bad); $('#' + errId).classList.toggle('on', bad); };
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('#f-name'), agree = $('#f-agree');
+    const badName = !name.value.trim(), badTel = !/^01\d-\d{3,4}-\d{4}$/.test(tel.value), badAgree = !agree.checked;
+    setErr(name, 'e-name', badName); setErr(tel, 'e-tel', badTel); setErr(agree, 'e-agree', badAgree);
+    const first = [badName && name, badTel && tel, badAgree && agree].find(Boolean);
+    if (first) { first.focus(); return; }
+    // TODO: 실제 접수 주소가 정해지면 여기서 전송
+    $('#form').classList.add('is-done');
+    $('.done').focus?.();
+  });
+
+  // 하단 고정 버튼: 첫 화면을 지나면 보이고, 신청서에서는 숨김
+  const dock = $('#dock');
+  let pastHero = false, atForm = false;
+  const upd = () => dock.classList.toggle('on', pastHero && !atForm);
+  new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; upd(); }).observe($('.hero-cta'));
+  new IntersectionObserver(([en]) => { atForm = en.isIntersecting; upd(); }, { threshold: .15 }).observe(apply);
+
+  renderHero(); renderQuote(); selectTab(item, false); syncPick();
+})();
+</script>
+</body>
+</html>
