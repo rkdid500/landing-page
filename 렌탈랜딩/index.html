@@ -407,6 +407,48 @@
     .hero-trust li { font-size: 13px; }
     .compare th, .compare td { padding: 13px 9px; font-size: 14px; }
   }
+
+  /* ---- 품목 바로가기 (첫 화면 바로 아래) ---- */
+  .cat-sec { padding: 44px 0 56px; }
+  .cat-sec .sec-head { margin-bottom: 22px; }
+  .catalog { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 10px; }
+  .cat-tile { display: grid; justify-items: center; gap: 8px; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink); font: inherit; }
+  .cat-img { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 18px; background: #f2f5fa; transition: background .25s, transform .25s var(--ease), box-shadow .25s; }
+  .cat-img img { width: 78%; height: 78%; object-fit: contain; transition: transform .35s var(--ease); }
+  .cat-img svg { width: 28px; height: 28px; color: #8a9cbb; }
+  .cat-tile:hover .cat-img { background: #e8effc; transform: translateY(-3px); box-shadow: 0 12px 24px rgba(31,86,224,.12); }
+  .cat-tile:hover .cat-img img { transform: scale(1.06); }
+  .cat-name { font-size: 14px; font-weight: 600; letter-spacing: -.03em; line-height: 1.3; text-align: center; }
+  .cat-hot { position: absolute; top: 7px; left: 7px; padding: 2px 7px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 800; line-height: 1.5; }
+  /* 혜택 띠 */
+  .perk-strip { position: relative; overflow: hidden; display: grid; gap: 18px; margin-top: 34px; padding: 22px 20px; border-radius: 22px; background: var(--navy-ink); color: #fff; }
+  .perk-strip::before { content: ""; position: absolute; inset: 0; background: var(--glow); pointer-events: none; }
+  .perk-strip > * { position: relative; }
+  .perk-strip ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .perk-strip li { display: grid; gap: 2px; padding: 12px 6px; border-radius: 14px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); text-align: center; }
+  .perk-strip li span { color: #9fb4d6; font-size: 13px; font-weight: 600; }
+  .perk-strip li b { color: #fff; font-size: 17px; font-weight: 800; letter-spacing: -.04em; }
+  .perk-strip h3 { font-size: 20px; font-weight: 800; letter-spacing: -.05em; line-height: 1.4; }
+  .perk-strip .btn { height: 54px; background: linear-gradient(135deg, #a9c8ff, #4a84ff); color: var(--navy-ink); }
+  /* 제품 카드: 배지 */
+  .prod-img { position: relative; }
+  .prod-badge { position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 7px; background: var(--navy); color: #fff; font-size: 12px; font-weight: 800; line-height: 1.6; }
+  @media (min-width: 640px) {
+    .catalog { grid-template-columns: repeat(8, 1fr); gap: 22px 14px; }
+    .perk-strip { grid-template-columns: 1fr 1.4fr auto; align-items: center; padding: 24px 28px; }
+    .perk-strip .btn { width: auto; padding: 0 26px; }
+  }
+  @media (min-width: 960px) {
+    .prods { grid-template-columns: repeat(3, 1fr); }
+    .prod { grid-template-columns: 1fr; padding: 16px; }
+    .prod-img { aspect-ratio: 4 / 3; }
+    .prod-img img { object-fit: contain; padding: 8%; }
+  }
+  @media (max-width: 359px) {
+    .catalog { gap: 14px 8px; }
+    .cat-name { font-size: 13px; }
+    .perk-strip li b { font-size: 15.5px; }
+  }
   /* ---- 움직임 (motion 클래스는 움직임 줄이기 설정이 꺼져 있을 때만 붙음) ---- */
   @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   @keyframes pop-in { from { opacity: 0; transform: scale(.86) translateY(14px); } to { opacity: 1; transform: none; } }
@@ -517,6 +559,22 @@
         </div>
         <p class="quote-note" data-q="note"></p>
       </aside>
+    </div>
+  </section>
+
+  <!-- 1-2. 품목 바로가기 -->
+  <section class="sec cat-sec" id="catalog" data-block="catalog">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">렌탈 품목</p>
+        <h2 class="h2">어떤 제품을 찾으세요?</h2>
+      </div>
+      <ul class="catalog" data-catalog></ul>
+      <div class="perk-strip">
+        <h3>지금 렌탈하면<br>받을 수 있는 혜택</h3>
+        <ul data-strip></ul>
+        <a class="btn" href="#apply" data-cta>혜택 확인하고 상담받기</a>
+      </div>
     </div>
   </section>
 
@@ -701,14 +759,39 @@ const CONFIG = {
 
   // 품목: 첫 화면 견적서, 제품 탭, 신청서 관심 품목에 함께 쓰여요
   items: {
-    water:    { name: '정수기',     hero: 'water', img: 'assets/p-water.webp',    fee: 34900, card: 17000, gift: 30 },
-    air:      { name: '공기청정기', hero: 'air', img: 'assets/p-air.webp',      fee: 29900, card: 15000, gift: 20 },
-    mattress: { name: '매트리스',   hero: 'mattress', img: 'assets/p-mattress.webp', fee: 39900, card: 17000, gift: 25 },
-    massage:  { name: '안마의자',   hero: 'massage', img: 'assets/p-massage.webp',  fee: 69900, card: 20000, gift: 50 },
-    bidet:    { name: '비데',       hero: 'bidet', img: 'assets/p-bidet.webp',    fee: 19900, card: 15000, gift: 10 },
-    food:     { name: '음식물처리기', hero: 'food', img: 'assets/p-food.webp',   fee: 32900, card: 15000, gift: 20 }
+    water:    { name: '정수기',     hero: 'water', img: 'assets/c-water.webp',    fee: 34900, card: 17000, gift: 30 },
+    air:      { name: '공기청정기', hero: 'air', img: 'assets/c-air.webp',      fee: 29900, card: 15000, gift: 20 },
+    mattress: { name: '매트리스',   hero: 'mattress', img: 'assets/c-mattress.webp', fee: 39900, card: 17000, gift: 25 },
+    massage:  { name: '안마의자',   hero: 'massage', img: 'assets/c-massage.webp',  fee: 69900, card: 20000, gift: 50 },
+    bidet:    { name: '비데',       hero: 'bidet', img: 'assets/c-bidet.webp',    fee: 19900, card: 15000, gift: 10 },
+    food:     { name: '음식물처리기', hero: 'food', img: 'assets/c-food.webp',   fee: 32900, card: 15000, gift: 20 }
   },
   cardNote: '제휴카드 전월 실적 30만원 이상일 때 할인 기준이에요.<br>지원금은 품목·모델·약정에 따라 달라져요.',
+
+  // 첫 화면 아래 품목 바로가기 (items에 있는 품목은 견적·제품 탭과 이어져요)
+  catalog: [
+    { k: 'water',    name: '정수기',       img: 'assets/c-water.webp', hot: true },
+    { k: 'air',      name: '공기청정기',   img: 'assets/c-air.webp' },
+    { k: 'bidet',    name: '비데',         img: 'assets/c-bidet.webp' },
+    { k: 'mattress', name: '매트리스',     img: 'assets/c-mattress.webp', hot: true },
+    { k: 'massage',  name: '안마의자',     img: 'assets/c-massage.webp', hot: true },
+    { k: 'food',     name: '음식물처리기', img: 'assets/c-food.webp' },
+    { k: 'aircon',   name: '에어컨',       img: 'assets/c-aircon.webp' },
+    { k: 'washer',   name: '세탁기',       img: 'assets/c-washer.webp' },
+    { k: 'dryer',    name: '건조기',       img: 'assets/c-dryer.webp' },
+    { k: 'fridge',   name: '냉장고',       img: 'assets/c-fridge.webp' },
+    { k: 'kimchi',   name: '김치냉장고',   img: 'assets/c-kimchi.webp' },
+    { k: 'dish',     name: '식기세척기',   img: 'assets/c-dish.webp' },
+    { k: 'range',    name: '전기레인지',   img: 'assets/c-range.webp' },
+    { k: 'coffee',   name: '커피머신',     img: 'assets/c-coffee.webp' },
+    { k: 'tv',       name: 'TV',           img: 'assets/c-tv.webp' },
+    { k: 'etc',      name: '그 밖의 품목' }
+  ],
+  strip: [
+    { t: '최대 지원금', b: '50만원' },
+    { t: '비교 브랜드', b: '8곳' },
+    { t: '상담 비용', b: '무료' }
+  ],
 
   // 광고 유형별 첫 화면 문구와 구간 순서
   ads: {
@@ -717,7 +800,7 @@ const CONFIG = {
       tag: '이번 달 렌탈 혜택 비교',
       title: '렌탈하고 설치 당일<br>지원금까지 받아 보세요',
       sub: '브랜드마다 다른 지원금과 카드 할인,<br class="m">한 번의 상담으로 모아서 비교해 드려요.',
-      order: ['hero', 'benefit', 'products', 'compare', 'needs', 'process', 'reviews', 'faq']
+      order: ['hero', 'catalog', 'benefit', 'products', 'compare', 'needs', 'process', 'reviews', 'faq']
     },
     product: {
       label: '제품 강조형',
@@ -725,21 +808,21 @@ const CONFIG = {
       tag: '품목별 인기 모델 비교',
       title: '{item} 렌탈,<br>월 부담부터 비교하세요',
       sub: '인기 모델의 월 렌탈료와 카드 할인 후 금액을<br class="m">한눈에 보여드려요.',
-      order: ['hero', 'products', 'benefit', 'compare', 'needs', 'process', 'reviews', 'faq']
+      order: ['hero', 'catalog', 'products', 'benefit', 'compare', 'needs', 'process', 'reviews', 'faq']
     },
     target: {
       label: '수요 맞춤형',
       tag: '약정 만료·이사·교체 고객',
       title: '렌탈 약정이 끝났다면<br>지금 바꾸기 좋아요',
       sub: '지금 상황에 맞는 제품과 조건을 골라<br class="m">상담사가 직접 안내해 드려요.',
-      order: ['hero', 'needs', 'benefit', 'products', 'compare', 'process', 'reviews', 'faq']
+      order: ['hero', 'catalog', 'needs', 'benefit', 'products', 'compare', 'process', 'reviews', 'faq']
     },
     compare: {
       label: '브랜드 비교형',
       tag: '주요 렌탈 브랜드 한 번에 비교',
       title: '렌탈 브랜드 조건,<br>한 번에 비교 상담',
       sub: '여러 업체에 따로 물어보지 않아도<br class="m">조건에 맞는 제품과 렌탈료를 정리해 드려요.',
-      order: ['hero', 'compare', 'products', 'benefit', 'needs', 'process', 'reviews', 'faq']
+      order: ['hero', 'catalog', 'compare', 'products', 'benefit', 'needs', 'process', 'reviews', 'faq']
     }
   },
   defaultAd: 'benefit',
@@ -924,9 +1007,9 @@ const CONFIG = {
     $$('.tab', tabs).forEach(t => { const on = t.dataset.item === k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
     prods.setAttribute('aria-labelledby', 'tab-' + k);
     const img = CONFIG.items[k].img;
-    prods.innerHTML = CONFIG.products[k].map(p => `
+    prods.innerHTML = CONFIG.products[k].map((p, i) => `
       <article class="prod">
-        <div class="prod-img"><img src="${img}" width="640" height="640" loading="lazy" alt=""></div>
+        <div class="prod-img"><img src="${img}" width="400" height="400" loading="lazy" alt="">${i === 0 ? '<span class="prod-badge">BEST</span>' : ''}</div>
         <div>
           <p class="prod-type">${CONFIG.items[k].name} · ${p.type}</p>
           <h3>${p.name}</h3>
@@ -1005,6 +1088,30 @@ const CONFIG = {
   new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; upd(); }).observe($('.hero-cta'));
   new IntersectionObserver(([en]) => { atForm = en.isIntersecting; upd(); }, { threshold: .15 }).observe(apply);
 
+  // 품목 바로가기: 견적이 있는 품목은 제품 구간으로, 나머지는 신청서로
+  const plus = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+  $('[data-catalog]').innerHTML = CONFIG.catalog.map(c => `
+    <li><button type="button" class="cat-tile" data-cat="${c.k}">
+      <span class="cat-img">${c.img ? `<img src="${c.img}" width="400" height="400" loading="lazy" alt="">` : plus}${c.hot ? '<span class="cat-hot">인기</span>' : ''}</span>
+      <span class="cat-name">${c.name}</span>
+    </button></li>`).join('');
+  $('[data-strip]').innerHTML = CONFIG.strip.map(s => `<li><span>${s.t}</span><b>${s.b}</b></li>`).join('');
+  $('[data-catalog]').addEventListener('click', e => {
+    const b = e.target.closest('[data-cat]'); if (!b) return;
+    const k = b.dataset.cat;
+    if (CONFIG.items[k]) {
+      item = k; renderQuote(); renderHero(); selectTab(k, false);
+      $('#products').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
+    const c = CONFIG.catalog.find(x => x.k === k);
+    if (c && c.img && !$(`[name="items"][value="${k}"]`)) {
+      $('[data-picks]').insertAdjacentHTML('beforeend', `<label class="pick"><input type="checkbox" name="items" value="${k}"><span>${c.name}</span></label>`);
+    }
+    $('#apply').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    $$('[name="items"]').forEach(x => x.checked = x.value === k);
+  });
+
   // ---- 움직임 ----
   if (!reduce) {
     document.documentElement.classList.add('motion');
@@ -1025,7 +1132,7 @@ const CONFIG = {
     };
 
     // 스크롤 등장: 같은 묶음 안에서 순서대로
-    const groups = ['.sec-head', '[data-perks] > *', '[data-prods] > *', '[data-needs] > *', '.compare', '.brands', '[data-steps] > *', '.install', '[data-reviews] > *', '[data-faq] > *', '.apply-in > *'];
+    const groups = ['.sec-head', '[data-catalog] > *', '.perk-strip', '[data-perks] > *', '[data-prods] > *', '[data-needs] > *', '.compare', '.brands', '[data-steps] > *', '.install', '[data-reviews] > *', '[data-faq] > *', '.apply-in > *'];
     const io = new IntersectionObserver(ens => ens.forEach(en => {
       if (!en.isIntersecting) return;
       en.target.classList.add('in'); io.unobserve(en.target);
