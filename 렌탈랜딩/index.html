@@ -398,7 +398,7 @@
     .sec { padding: 112px 0; }
     .sec-head { margin-bottom: 44px; }
     .lead { font-size: 17.5px; }
-    .prods { grid-template-columns: repeat(3, 1fr); }
+    .prods { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
     .prod { grid-template-columns: 1fr; padding: 16px; }
     .prod-img { aspect-ratio: 4 / 3; }
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
@@ -460,7 +460,7 @@
     .perk-strip .btn { width: auto; padding: 0 26px; }
   }
   @media (min-width: 960px) {
-    .prods { grid-template-columns: repeat(3, 1fr); }
+    .prods { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
     .prod { grid-template-columns: 1fr; padding: 16px; }
     .prod-img { aspect-ratio: 4 / 3; }
     .prod-img img { object-fit: contain; padding: 8%; }
@@ -624,7 +624,7 @@
       </div>
       <div class="tabs" role="tablist" aria-label="품목" data-tabs></div>
       <div class="prods" role="tabpanel" data-prods></div>
-      <p class="prod-more">이 밖의 모델과 브랜드도 상담에서 함께 비교해 드려요.</p>
+      <p class="prod-more">제품 사진은 이해를 돕기 위한 예시 이미지예요.<br>이 밖의 모델과 브랜드도 상담에서 함께 비교해 드려요.</p>
     </div>
   </section>
 
@@ -783,12 +783,13 @@ const CONFIG = {
 
   // 품목: 첫 화면 견적서, 제품 탭, 신청서 관심 품목에 함께 쓰여요
   items: {
-    water:    { name: '정수기',     hero: 'water', img: 'assets/c-water.webp',    fee: 34900, card: 17000, gift: 30 },
-    air:      { name: '공기청정기', hero: 'air', img: 'assets/c-air.webp',      fee: 29900, card: 15000, gift: 20 },
-    mattress: { name: '매트리스',   hero: 'mattress', img: 'assets/c-mattress.webp', fee: 39900, card: 17000, gift: 25 },
-    massage:  { name: '안마의자',   hero: 'massage', img: 'assets/c-massage.webp',  fee: 69900, card: 20000, gift: 50 },
-    bidet:    { name: '비데',       hero: 'bidet', img: 'assets/c-bidet.webp',    fee: 19900, card: 15000, gift: 10 },
-    food:     { name: '음식물처리기', hero: 'food', img: 'assets/c-food.webp',   fee: 32900, card: 15000, gift: 20 }
+    // 견적서 금액: 아정당 품목별 1위 모델 기준(2026-12-18 확인). model은 견적서 아래 안내에 표시
+    water:    { name: '정수기',     hero: 'water', img: 'assets/c-water.webp',    model: '쿠쿠 인스퓨어 MINI100 초소형 냉온정수기', fee: 28900, card: 28900, gift: 30 },
+    air:      { name: '공기청정기', hero: 'air', img: 'assets/c-air.webp',      model: 'LG 퓨리케어 360° 공기청정기 플러스 30평형', fee: 35900, card: 35900, gift: 20 },
+    mattress: { name: '매트리스',   hero: 'mattress', img: 'assets/c-mattress.webp', model: '쿠쿠 레스티노 유로탑 매트리스 Q', fee: 29900, card: 29900, gift: 25 },
+    massage:  { name: '안마의자',   hero: 'massage', img: 'assets/c-massage.webp',  model: '브람스 안마의자 콤팩트 아미네스', fee: 27400, card: 25000, gift: 50 },
+    bidet:    { name: '비데',       hero: 'bidet', img: 'assets/c-bidet.webp',    model: 'SK매직 풀스텐 케어 비데', fee: 15900, card: 15900, gift: 10 },
+    food:     { name: '음식물처리기', hero: 'food', img: 'assets/c-food.webp',   model: '휴렉 히어로 음식물처리기 건조형', fee: 25300, card: 25000, gift: 20 }
   },
   cardNote: '제휴카드 전월 실적 30만원 이상일 때 할인 기준이에요.<br>지원금은 품목·모델·약정에 따라 달라져요.',
 
@@ -854,7 +855,7 @@ const CONFIG = {
   cta: '내 조건으로 견적 받기',
   // 메인 배너 2번째부터 (1번째는 위 광고 유형 문구). art: 품목 사진 이름(assets/hero-{art}-m/w.webp), item: 누르면 그 품목 제품으로
   banners: [
-    { art: 'water', item: 'water', tag: '정수기 렌탈', title: '정수기, 카드 할인 받으면<br><em>월 17,900원</em>', sub: '월 34,900원 모델에 제휴카드 할인을<br>적용한 예시 금액이에요.', cta: '정수기 조건 보기', href: '#products' },
+    { art: 'water', item: 'water', tag: '정수기 렌탈', title: '정수기, 카드 할인 받으면<br><em>월 0원부터</em>', sub: '월 28,900원 초소형 냉온정수기에<br>제휴카드 할인을 적용한 금액이에요.', cta: '정수기 조건 보기', href: '#products' },
     { art: 'massage', item: 'massage', tag: '안마의자 렌탈', title: '안마의자 설치 당일<br>지원금 <em>최대 50만원</em>', sub: '모델과 약정 기간에 따라<br>받는 금액이 달라져요.', cta: '안마의자 조건 보기', href: '#products' },
     { art: 'air', tag: '약정 만료·교체 고객', title: '다른 곳 렌탈 중이어도<br>위약금 <em>최대 30만원</em> 보상', sub: '약정이 남아 있어도 바꿀 수 있는지<br>상담사가 먼저 확인해 드려요.', cta: '교체 상담 받기', href: '#apply' }
   ],
@@ -875,35 +876,42 @@ const CONFIG = {
     { icon: 'assets/3d-shield.webp', h: '타사 위약금 보상', v: '최대 30', unit: '만원', p: '쓰던 렌탈을 바꾸면서 생기는 위약금을 보상해 드려요.<br>보상 조건은 상담에서 자세히 안내해 드려요.' }
   ],
 
-  // 품목별 제품 카드 (브랜드명 대신 유형으로 표시한 예시)
+  // 품목별 인기 모델: 아정당 가전렌탈 추천 BEST·랭킹순 참고(2026-12-18 확인). after = 카드 할인 시 월 금액
+  // 실제 제휴 조건이 정해지면 모델·금액을 그에 맞게 바꿔야 해요
   products: {
     water: [
-      { type: '직수형', name: '슬림 냉온정수기', fee: 34900, card: 17000, tags: ['방문관리', '셀프살균'] },
-      { type: '얼음 정수기', name: '아이스 냉온정수기', fee: 49900, card: 17000, tags: ['방문관리', '얼음'] },
-      { type: '정수 전용', name: '미니 정수기', fee: 19900, card: 15000, tags: ['셀프관리', '초소형'] }
+      { brand: '쿠쿠', type: '냉온정', name: '쿠쿠 인스퓨어 MINI100 초소형 냉온정수기', fee: 28900, after: 0, tags: ['초소형', '냉온정'] },
+      { brand: '교원웰스', type: '냉온정', name: '웰스 슈퍼쿨링 직수 정수기', fee: 17900, after: 0, tags: ['직수', '냉온정'] },
+      { brand: '쿠쿠', type: '냉온정', name: '쿠쿠 인스퓨어 100℃ 끓인물 정수기', fee: 20900, after: 0, tags: ['끓인물', '냉온정'] },
+      { brand: 'SK매직', type: '냉온정', name: 'SK매직 초소형 플러스 직수 냉온정수기', fee: 29400, after: 2400, tags: ['초소형', '직수'] }
     ],
     air: [
-      { type: '거실용', name: '대용량 공기청정기', fee: 29900, card: 15000, tags: ['방문관리', '60㎡형'] },
-      { type: '방용', name: '컴팩트 공기청정기', fee: 15900, card: 15000, tags: ['셀프관리', '저소음'] },
-      { type: '가습 겸용', name: '가습 공기청정기', fee: 36900, card: 17000, tags: ['방문관리', '가습'] }
+      { brand: 'LG전자', type: '30평형', name: 'LG 퓨리케어 360° 공기청정기 플러스', fee: 35900, after: 0, tags: ['30평형'] },
+      { brand: '쿠쿠', type: '35평형', name: '쿠쿠 울트라 12000 공기청정기', fee: 27810, after: 0, tags: ['35평형'] },
+      { brand: '교원웰스', type: '22평형', name: '웰스 공기청정기 토네이도 안티바이러스', fee: 25900, after: 900, tags: ['22평형'] },
+      { brand: '삼성', type: '30평형', name: '삼성 비스포크 큐브 에어 인피니트 라인', fee: 44800, after: 19800, tags: ['30평형'] }
     ],
     mattress: [
-      { type: '퀸', name: '프리미엄 하이브리드 매트리스', fee: 39900, card: 17000, tags: ['정기 케어', '7단계 관리'] },
-      { type: '킹', name: '호텔식 필로우탑 매트리스', fee: 49900, card: 17000, tags: ['정기 케어', '토퍼 포함'] },
-      { type: '슈퍼싱글', name: '라텍스 매트리스', fee: 25900, card: 15000, tags: ['정기 케어'] }
+      { brand: '쿠쿠', type: '퀸', name: '쿠쿠 레스티노 유로탑 매트리스 Q', fee: 29900, after: 0, tags: ['퀸', '미디엄·하드'] },
+      { brand: '쿠쿠', type: '킹', name: '쿠쿠 레스티노 유로탑 매트리스 K', fee: 33900, after: 3900, tags: ['킹', '미디엄·하드'] },
+      { brand: '쿠쿠', type: '라지킹', name: '쿠쿠 레스티노 유로탑 매트리스 LK', fee: 37900, after: 7900, tags: ['라지킹', '미디엄·하드'] }
     ],
     massage: [
-      { type: '프리미엄', name: '전신 안마의자', fee: 69900, card: 20000, tags: ['무상 AS', '다리 안마'] },
-      { type: '컴팩트', name: '슬림 안마의자', fee: 49900, card: 17000, tags: ['무상 AS', '좁은 공간'] },
-      { type: '체어형', name: '리클라이너 안마의자', fee: 39900, card: 17000, tags: ['무상 AS'] }
+      { brand: '브람스', type: '콤팩트', name: '브람스 안마의자 콤팩트 아미네스', fee: 27400, after: 2400, tags: ['콤팩트'] },
+      { brand: '브람스', type: '안마의자', name: '브람스 안마의자 루시 S4700', fee: 32900, after: 7900, tags: ['인기 모델'] },
+      { brand: '리쏘', type: '안마의자', name: '리쏘 안마의자 히어로', fee: 34900, after: 10900, tags: ['인기 모델'] },
+      { brand: '브람스', type: '프리미엄', name: '브람스 안마의자 울트라 S1', fee: 56900, after: 31900, tags: ['프리미엄'] }
     ],
     bidet: [
-      { type: '방문관리', name: '살균 비데', fee: 19900, card: 15000, tags: ['방문관리', '노즐 살균'] },
-      { type: '셀프관리', name: '슬림 비데', fee: 14900, card: 15000, tags: ['셀프관리'] }
+      { brand: 'SK매직', type: '비데', name: 'SK매직 풀스텐 케어 비데', fee: 15900, after: 0, tags: ['풀스텐'] },
+      { brand: '쿠쿠', type: '비데', name: '쿠쿠 인스퓨어 비데', fee: 9900, after: 0, tags: ['가성비'] },
+      { brand: '청호나이스', type: '쾌변·건조', name: '청호나이스 쾌변 비데 B360', fee: 12900, after: 0, tags: ['쾌변', '건조'] },
+      { brand: '교원웰스', type: '자동살균', name: '웰스 리모컨 비데 자동살균', fee: 17900, after: 0, tags: ['리모컨', '자동살균'] }
     ],
     food: [
-      { type: '건조분쇄형', name: '음식물처리기', fee: 32900, card: 15000, tags: ['냄새 차단', '필터 교체'] },
-      { type: '미생물형', name: '대용량 음식물처리기', fee: 44900, card: 17000, tags: ['방문관리'] }
+      { brand: '휴렉', type: '건조형', name: '휴렉 히어로 음식물처리기 건조형', fee: 25300, after: 300, tags: ['건조형'] },
+      { brand: '오쿠', type: '건조분쇄형', name: '오쿠 3세대 뚜껑분리 음식물처리기 4L', fee: 10500, after: 0, tags: ['건조분쇄형', '4L'] },
+      { brand: '휴렉', type: '음식물처리기', name: '휴렉 음식물처리기 지니', fee: 36900, after: 11900, tags: ['인기 모델'] }
     ]
   },
 
@@ -1049,7 +1057,7 @@ const CONFIG = {
     tween($('[data-q="card"]'), it.card, n => '−' + won(n) + '원');
     tween($('[data-q="total"]'), Math.max(0, it.fee - it.card), n => `월 ${won(n)}<small>원</small>`);
     tween($('[data-q="gift"]'), it.gift, n => `최대 ${n}만원`);
-    $('[data-q="note"]').innerHTML = CONFIG.cardNote;
+    $('[data-q="note"]').innerHTML = `${it.model} 기준이에요.<br> ` + CONFIG.cardNote;
   };
   cats.addEventListener('click', e => {
     const b = e.target.closest('.cat'); if (!b) return;
@@ -1072,9 +1080,9 @@ const CONFIG = {
       <article class="prod">
         <div class="prod-img"><img src="${img}" width="400" height="400" loading="lazy" alt="">${i === 0 ? '<span class="prod-badge">BEST</span>' : ''}</div>
         <div>
-          <p class="prod-type">${CONFIG.items[k].name} · ${p.type}</p>
+          <p class="prod-type">${p.brand} · ${p.type}</p>
           <h3>${p.name}</h3>
-          <p class="prod-price num">월 렌탈료 ${won(p.fee)}원<strong><em>카드 할인 시</em>월 ${won(Math.max(0, p.fee - p.card))}원</strong></p>
+          <p class="prod-price num">월 렌탈료 ${won(p.fee)}원<strong><em>카드 할인 시</em>월 ${won(p.after)}원</strong></p>
           <ul class="prod-tags">${p.tags.map(t => `<li>${t}</li>`).join('')}</ul>
         </div>
       </article>`).join('');
