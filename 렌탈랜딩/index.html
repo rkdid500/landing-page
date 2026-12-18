@@ -1017,12 +1017,14 @@ const CONFIG = {
       cta: CONFIG.cta, href: '#apply', art: ad.art === 'photo' ? (CONFIG.items[item].hero || 'water') : '3d' };
   };
   const first = firstSlide();
-  const slideList = [first, ...CONFIG.banners.filter(b => b.art !== first.art)];
+  const rest = CONFIG.banners.filter(b => b.art !== first.art);
+  // 3D 혜택 배너는 맨 뒤(4번째), 제품 강조형의 품목 사진 배너는 맨 앞
+  const slideList = first.art === '3d' ? [...rest, first] : [first, ...rest];
   slidesEl.innerHTML = slideList.map((s, i) => slideHTML(s, i, slideList.length)).join('');
   // 제품 강조형은 품목이 바뀌면 첫 배너 문구·사진도 바뀜
   const renderHero = () => {
     if (ad.art !== 'photo') return;
-    const f = firstSlide(), s0 = $('.slide', slidesEl);
+    const f = firstSlide(), s0 = $('.slide', slidesEl); // 제품 강조형: 품목 배너가 첫 장
     $('.slide-title', s0).innerHTML = f.title;
     $('source', s0).srcset = `assets/hero-${f.art}-w.webp`;
     const img = $('img', s0); img.src = `assets/hero-${f.art}-m.webp`; img.alt = HERO_ALT[f.art] || '';
@@ -1155,7 +1157,7 @@ const CONFIG = {
   const dock = $('#dock');
   let pastHero = false, atForm = false;
   const upd = () => dock.classList.toggle('on', pastHero && !atForm);
-  new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; upd(); }).observe($('.slide-copy'));
+  new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; upd(); }).observe(slidesEl);
   new IntersectionObserver(([en]) => { atForm = en.isIntersecting; upd(); }, { threshold: .15 }).observe(apply);
 
   // 품목 바로가기: 견적이 있는 품목은 제품 구간으로, 나머지는 신청서로
