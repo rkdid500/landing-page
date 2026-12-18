@@ -413,13 +413,16 @@
   }
   @media (min-width: 960px) {
     /* PC: 견적서를 가로 막대로 */
-    .quote { margin-bottom: 40px; display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-areas: "head lines total" "cats lines gift" "note note note"; align-items: center; }
-    .quote-head { grid-area: head; align-self: end; padding: 22px 24px 0; }
-    .quote .cats { grid-area: cats; flex-wrap: wrap; align-self: start; padding: 12px 24px 18px; }
-    .quote-lines { grid-area: lines; padding: 0 24px; border-left: 1px solid var(--line-2); border-right: 1px solid var(--line-2); align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+    .quote { margin-bottom: 40px; display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-areas: "pick lines sum" "note note note"; align-items: stretch; }
+    .quote-pick, .quote-sum { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 22px 24px; }
+    .quote-pick { grid-area: pick; }
+    .quote-sum { grid-area: sum; }
+    .quote-head { padding: 0; }
+    .quote .cats { flex-wrap: wrap; padding: 0; }
+    .quote-lines { grid-area: lines; padding: 0 24px; border-left: 1px solid var(--line-2); border-right: 1px solid var(--line-2); display: flex; flex-direction: column; justify-content: center; }
     .quote-lines li:last-child { border-bottom: 0; }
-    .quote-total { grid-area: total; margin: 0 24px; padding: 18px 0 10px; align-self: end; }
-    .quote-gift { grid-area: gift; margin: 0 24px 0; border-radius: 14px; align-self: start; }
+    .quote-total { margin: 0; padding: 0 2px; }
+    .quote-gift { margin: 0; border-radius: 14px; }
     .quote-note { grid-area: note; border-top: 1px solid var(--line-2); padding: 12px 24px 14px; }
     .quote-note br { display: none; }
   }
@@ -593,15 +596,18 @@
         <p class="lead">브랜드마다 진행 중인 지원금과 카드 할인을 <span class="nw">모아서 비교해 드려요.</span><br>상담만 받아도 비용은 들지 않아요.</p>
       </div>
       <aside class="quote" aria-labelledby="quote-title">
+        <div class="quote-pick">
         <div class="quote-head">
           <h2 id="quote-title">예상 렌탈 견적서</h2>
           <small>예시 금액</small>
         </div>
         <div class="cats" role="group" aria-label="품목 고르기" data-cats></div>
+        </div>
         <ul class="quote-lines num">
           <li><span>월 렌탈료</span><b data-q="fee"></b></li>
           <li class="minus"><span>제휴카드 할인</span><b data-q="card"></b></li>
         </ul>
+        <div class="quote-sum">
         <div class="quote-total num">
           <span>실제 월 부담</span>
           <strong data-q="total"></strong>
@@ -609,6 +615,7 @@
         <div class="quote-gift num">
           <span>설치 당일 지원금</span>
           <b data-q="gift"></b>
+        </div>
         </div>
         <p class="quote-note" data-q="note"></p>
       </aside>
