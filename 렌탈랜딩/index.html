@@ -174,14 +174,14 @@
   .tab[aria-selected="true"] { background: var(--ink); color: #fff; box-shadow: none; }
   .prods { display: grid; gap: 14px; }
   .prod { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 14px; border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgba(12,28,61,.05), 0 10px 26px rgba(12,28,61,.06); }
-  .prod-img { aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #e9eeef; }
-  .prod-img img { width: 100%; height: 100%; object-fit: cover; }
+  .prod-img { align-self: stretch; min-height: 112px; border-radius: 14px; overflow: hidden; background: #e9eeef; }
+  .prod-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 10%; }
   .prod-type { color: var(--muted); font-size: 13.5px; font-weight: 600; }
   .prod h3 { margin-top: 2px; font-size: 17px; font-weight: 800; letter-spacing: -.045em; line-height: 1.35; }
   .prod-price { margin-top: 8px; font-size: 14px; color: var(--muted); }
   .prod-price s { color: var(--muted); }
-  .prod-price strong { display: block; color: var(--ink); font-size: 21px; font-weight: 800; letter-spacing: -.045em; }
-  .prod-price strong em { font-style: normal; font-size: 14px; font-weight: 700; color: var(--blue); margin-right: 4px; }
+  .prod-price strong { display: block; color: var(--ink); font-size: 21px; font-weight: 800; letter-spacing: -.045em; white-space: nowrap; }
+  .prod-price strong em { display: block; margin-top: 4px; font-style: normal; font-size: 13.5px; font-weight: 700; color: var(--blue); letter-spacing: -.02em; }
   .prod-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; list-style: none; }
   .prod-tags li { padding: 3px 8px; border-radius: 7px; background: var(--mist); color: var(--blue); font-size: 13px; font-weight: 700; }
   .prod-more { margin-top: 16px; text-align: center; color: var(--muted); font-size: 14px; }
@@ -399,7 +399,7 @@
     .sec-head { margin-bottom: 44px; }
     .lead { font-size: 17.5px; }
     .prods { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    .prod { grid-template-columns: 1fr; padding: 16px; }
+    .prod { grid-template-columns: 1fr; grid-template-rows: auto 1fr; padding: 16px; }
     .prod-img { aspect-ratio: 4 / 3; }
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
     .install { margin-top: 0; }
@@ -461,9 +461,9 @@
   }
   @media (min-width: 960px) {
     .prods { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    .prod { grid-template-columns: 1fr; padding: 16px; }
+    .prod { grid-template-columns: 1fr; grid-template-rows: auto 1fr; padding: 16px; }
     .prod-img { aspect-ratio: 4 / 3; }
-    .prod-img img { object-fit: contain; padding: 8%; }
+    .prod-img img { padding: 8%; }
   }
   @media (max-width: 359px) {
     .catalog { gap: 14px 8px; }
@@ -784,12 +784,13 @@ const CONFIG = {
   // 품목: 첫 화면 견적서, 제품 탭, 신청서 관심 품목에 함께 쓰여요
   items: {
     // 견적서 금액: 아정당 품목별 1위 모델 기준(2026-12-18 확인). model은 견적서 아래 안내에 표시
+    // gift(설치 당일 지원금, 만원): 아정당 가전렌탈 공통 '최대 현금 30만원 설치 당일 지원' 기준
     water:    { name: '정수기',     hero: 'water', img: 'assets/c-water.webp',    model: '쿠쿠 인스퓨어 MINI100 초소형 냉온정수기', fee: 28900, card: 28900, gift: 30 },
-    air:      { name: '공기청정기', hero: 'air', img: 'assets/c-air.webp',      model: 'LG 퓨리케어 360° 공기청정기 플러스 30평형', fee: 35900, card: 35900, gift: 20 },
-    mattress: { name: '매트리스',   hero: 'mattress', img: 'assets/c-mattress.webp', model: '쿠쿠 레스티노 유로탑 매트리스 Q', fee: 29900, card: 29900, gift: 25 },
-    massage:  { name: '안마의자',   hero: 'massage', img: 'assets/c-massage.webp',  model: '브람스 안마의자 콤팩트 아미네스', fee: 27400, card: 25000, gift: 50 },
-    bidet:    { name: '비데',       hero: 'bidet', img: 'assets/c-bidet.webp',    model: 'SK매직 풀스텐 케어 비데', fee: 15900, card: 15900, gift: 10 },
-    food:     { name: '음식물처리기', hero: 'food', img: 'assets/c-food.webp',   model: '휴렉 히어로 음식물처리기 건조형', fee: 25300, card: 25000, gift: 20 }
+    air:      { name: '공기청정기', hero: 'air', img: 'assets/c-air.webp',      model: 'LG 퓨리케어 360° 공기청정기 플러스 30평형', fee: 35900, card: 35900, gift: 30 },
+    mattress: { name: '매트리스',   hero: 'mattress', img: 'assets/c-mattress.webp', model: '쿠쿠 레스티노 유로탑 매트리스 Q', fee: 29900, card: 29900, gift: 30 },
+    massage:  { name: '안마의자',   hero: 'massage', img: 'assets/c-massage.webp',  model: '브람스 안마의자 콤팩트 아미네스', fee: 27400, card: 25000, gift: 30 },
+    bidet:    { name: '비데',       hero: 'bidet', img: 'assets/c-bidet.webp',    model: 'SK매직 풀스텐 케어 비데', fee: 15900, card: 15900, gift: 30 },
+    food:     { name: '음식물처리기', hero: 'food', img: 'assets/c-food.webp',   model: '휴렉 히어로 음식물처리기 건조형', fee: 25300, card: 25000, gift: 30 }
   },
   cardNote: '제휴카드 전월 실적 30만원 이상일 때 할인 기준이에요.<br>지원금은 품목·모델·약정에 따라 달라져요.',
 
@@ -813,7 +814,7 @@ const CONFIG = {
     { k: 'etc',      name: '그 밖의 품목' }
   ],
   strip: [
-    { t: '최대 지원금', b: '50만원' },
+    { t: '최대 지원금', b: '30만원' },
     { t: '비교 브랜드', b: '8곳' },
     { t: '상담 비용', b: '무료' }
   ],
@@ -856,7 +857,7 @@ const CONFIG = {
   // 메인 배너 2번째부터 (1번째는 위 광고 유형 문구). art: 품목 사진 이름(assets/hero-{art}-m/w.webp), item: 누르면 그 품목 제품으로
   banners: [
     { art: 'water', item: 'water', tag: '정수기 렌탈', title: '정수기, 카드 할인 받으면<br><em>월 0원부터</em>', sub: '월 28,900원 초소형 냉온정수기에<br>제휴카드 할인을 적용한 금액이에요.', cta: '정수기 조건 보기', href: '#products' },
-    { art: 'massage', item: 'massage', tag: '안마의자 렌탈', title: '안마의자 설치 당일<br>지원금 <em>최대 50만원</em>', sub: '모델과 약정 기간에 따라<br>받는 금액이 달라져요.', cta: '안마의자 조건 보기', href: '#products' },
+    { art: 'massage', item: 'massage', tag: '안마의자 렌탈', title: '안마의자 설치 당일<br>현금 지원 <em>최대 30만원</em>', sub: '모델과 약정 기간에 따라<br>받는 금액이 달라져요.', cta: '안마의자 조건 보기', href: '#products' },
     { art: 'air', tag: '약정 만료·교체 고객', title: '다른 곳 렌탈 중이어도<br>위약금 <em>최대 30만원</em> 보상', sub: '약정이 남아 있어도 바꿀 수 있는지<br>상담사가 먼저 확인해 드려요.', cta: '교체 상담 받기', href: '#apply' }
   ],
   bannerSec: 5.2,  // 배너 자동 넘김 간격(초)
@@ -871,7 +872,7 @@ const CONFIG = {
   ],
 
   perks: [
-    { main: true, icon: 'assets/3d-coins.webp', h: '설치 당일 지원금', v: '최대 50', unit: '만원', p: '설치를 마친 날 바로 지급해 드려요.<br>품목과 약정 기간에 따라 금액이 달라져요.' },
+    { main: true, icon: 'assets/3d-coins.webp', h: '설치 당일 지원금', v: '최대 30', unit: '만원', p: '설치를 마친 날 바로 지급해 드려요.<br>품목과 약정 기간에 따라 금액이 달라져요.' },
     { icon: 'assets/3d-card.webp', h: '제휴카드 할인 적용 시', v: '월 0', unit: '원부터', p: '전월 실적에 따라 렌탈료를 할인받을 수 있어요.<br>내 카드 사용 금액에 맞는 카드를 골라 드려요.' },
     { icon: 'assets/3d-shield.webp', h: '타사 위약금 보상', v: '최대 30', unit: '만원', p: '쓰던 렌탈을 바꾸면서 생기는 위약금을 보상해 드려요.<br>보상 조건은 상담에서 자세히 안내해 드려요.' }
   ],
