@@ -306,6 +306,8 @@
   .perk.main::before { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 70% at 85% 0%, rgba(61,123,255,.4), rgba(61,123,255,0) 70%); pointer-events: none; }
   .perk.main > * { position: relative; }
   .perk .v { color: var(--ink); }
+  .perk { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .perk-ico { margin: -6px auto 6px; }
   .perk:not(.main) .v { background: linear-gradient(90deg, #1f56e0, #3d7bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .apply { background: var(--navy-ink); position: relative; overflow: hidden; }
   .apply::before { content: ""; position: absolute; inset: 0; background: var(--glow); pointer-events: none; }
@@ -874,7 +876,7 @@ const CONFIG = {
   perks: [
     { main: true, icon: 'assets/3d-coins.webp', h: '설치 당일 지원금', v: '최대 30', unit: '만원', p: '설치를 마친 날 바로 지급해 드려요.<br>품목과 약정 기간에 따라 금액이 달라져요.' },
     { icon: 'assets/3d-card.webp', h: '제휴카드 할인 적용 시', v: '월 0', unit: '원부터', p: '전월 실적에 따라 렌탈료를 할인받을 수 있어요.<br>내 카드 사용 금액에 맞는 카드를 골라 드려요.' },
-    { icon: 'assets/3d-shield.webp', h: '타사 위약금 보상', v: '최대 30', unit: '만원', p: '쓰던 렌탈을 바꾸면서 생기는 위약금을 보상해 드려요.<br>보상 조건은 상담에서 자세히 안내해 드려요.' }
+    { icon: 'assets/3d-shield.webp', h: '타사 위약금 보상', v: '최대 30', unit: '만원', p: '쓰던 렌탈을 바꾸면서 생기는<br>위약금을 보상해 드려요.<br>보상 조건은 상담에서 자세히 안내해 드려요.' }
   ],
 
   // 품목별 인기 모델: 아정당 가전렌탈 추천 BEST·랭킹순 참고(2026-12-18 확인). after = 카드 할인 시 월 금액
