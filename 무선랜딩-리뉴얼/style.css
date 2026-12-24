@@ -17,7 +17,7 @@ h3{font-size:19px;line-height:1.38;font-weight:700;letter-spacing:-.025em}
 .btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;border:0;border-radius:14px;background:var(--violet);color:#fff;font-size:18px;font-weight:700;letter-spacing:-.02em;transition:background .15s}
 .btn:hover{background:var(--violet-d)}
 
-/* 혜택 종료 띠 */
+/* 상담 접수 마감 시계 */
 .band{position:sticky;top:0;z-index:20;height:var(--band);background:#fff;box-shadow:0 1px 0 var(--line)}
 .band-in{position:relative;width:min(1120px,100% - 24px);height:100%;margin-inline:auto;display:flex;align-items:center;justify-content:center}
 .band-time{display:flex;align-items:center;gap:14px;white-space:nowrap}
@@ -271,3 +271,4 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
 @media(min-width:900px){.live-in{display:grid;grid-template-columns:1fr 560px;gap:60px;align-items:center}.live-sum{font-size:22px;margin-top:22px}.live-sum b{font-size:54px}.feed{margin:0;gap:14px;height:424px}.feed li{grid-template-columns:76px 1fr auto;gap:20px;height:100px;padding:12px 24px 12px 12px;border-radius:24px}.fd-img{width:76px;height:76px;border-radius:16px}.fd-txt{font-size:17px}.fd-txt b{font-size:20px}.feed em{font-size:15px;padding:8px 14px}}
 @media(min-width:900px) and (max-width:1139px){.live-in{grid-template-columns:1fr 440px;gap:32px}.live h2{font-size:38px}}
 @media(max-width:350px){.feed li{grid-template-columns:52px 1fr auto;gap:10px;padding:10px}.fd-img{width:52px;height:52px}.fd-txt{font-size:13px}.fd-txt b{font-size:16px}.feed em{font-size:12px;padding:5px 8px}}
+@media(max-width:899px){.band-label{width:min-content;min-width:6.4em}.band-label small{white-space:nowrap}}

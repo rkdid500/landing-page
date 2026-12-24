@@ -1,7 +1,7 @@
 // ── 바꾸는 값은 여기 모두 있습니다 ─────────────────────────
 const CONFIG = {
   // 상단 시계는 매일 밤 24시(한국 시간)까지 남은 시간을 보여줍니다.
-  // 혜택이 완전히 끝나는 날이 정해지면 적어 주세요. 예: '2027-01-31' (그날 24시 이후 시계를 감춥니다)
+  // 상담 접수를 완전히 끝내는 날이 정해지면 적어 주세요. 예: '2027-01-31' (그날 24시 이후 시계를 감춥니다)
   lastDay: '',
   // 2026-12-24 운영 페이지에 표시된 금액. 실제 사이트에 옮길 때는 실시간 가격으로 연결합니다.
   phones: [
@@ -80,7 +80,7 @@ const $ = id => document.getElementById(id)
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 const won = n => n.toLocaleString('ko-KR')
 
-// 혜택 종료 시간: 한국 시간으로 오늘 24시까지 남은 시간. 자정이 지나면 다음 24시로 이어집니다.
+// 상담 접수 마감 시계: 한국 시간으로 오늘 24시까지 남은 시간. 자정이 지나면 다음 24시로 이어집니다.
 const end = CONFIG.lastDay ? new Date(CONFIG.lastDay + 'T23:59:59+09:00').getTime() : Infinity
 let timer
 function tick() {
@@ -114,7 +114,7 @@ function flip(id, next) {
   b.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0)' }], { duration: 260, delay: 220, easing: 'ease-out', fill: 'both' })
     .onfinish = () => { dn.textContent = next; a.remove(); b.remove() }
 }
-$('bandNote').textContent = '오늘 24시 기준'
+$('bandNote').textContent = '24시 기준'
 $('bandSr').textContent = '오늘 밤 12시'
 timer = setInterval(tick, 1000)
 tick()
