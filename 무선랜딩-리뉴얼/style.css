@@ -44,10 +44,12 @@ h3{font-size:19px;line-height:1.38;font-weight:700;letter-spacing:-.025em}
 .hero-in{padding:32px 20px 14px}
 h1{line-height:1.12;letter-spacing:-.05em}
 .h-top{display:block;font-size:clamp(19px,5.6vw,23px);font-weight:600;letter-spacing:-.035em;color:var(--sub);margin-bottom:10px}
-.h-big{display:block;font-size:min(15.4vw,72px);font-weight:800;white-space:nowrap}
-.h-big em{font-style:normal;color:var(--violet)}
+.h-big{display:block;font-size:min(15.4vw,72px);font-weight:800;line-height:1.22;white-space:nowrap}
+.h-big em{position:relative;display:inline-block;font-style:normal;color:var(--violet)}
+.h-big em::after{content:"";position:absolute;left:0;right:0;bottom:-.2em;height:.25em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 26' preserveAspectRatio='none'%3E%3Cpath d='M5 13q20.6 -17 41.25 0t41.25 0q20.6 -17 41.25 0t41.25 0q20.6 -17 41.25 0t41.25 0q20.6 -17 41.25 0t41.25 0' fill='none' stroke='%23ff6fa5' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;animation:wave .9s .45s cubic-bezier(.5,0,.2,1) backwards}
+@keyframes wave{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 .hero-btn{display:none}
-.hero-ph{position:relative;width:min(84vw,360px);margin:26px auto 0}
+.hero-ph{position:relative;width:min(84vw,360px);margin:12px auto 0}
 .sl-stage{position:relative;aspect-ratio:821/900;touch-action:pan-y;user-select:none;cursor:grab}
 .sl-stage::after{content:"";position:absolute;left:10%;right:6%;bottom:-2%;height:7%;border-radius:50%;background:rgba(40,34,70,.34);filter:blur(13px)}
 .sl-stage img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0}
@@ -102,7 +104,7 @@ h1{line-height:1.12;letter-spacing:-.05em}
 /* 인기폰 */
 .phones{background:var(--mist)}
 .plist{display:grid;gap:16px;margin-top:28px}
-.ph{background:#fff;border-radius:22px;overflow:hidden;display:grid}
+.ph{background:#fff;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
 .ph-img{position:relative;aspect-ratio:1;background:center bottom/cover}
 .ph-img img{position:absolute;left:50%;bottom:17%;translate:-50% 0;max-height:66%;width:auto;max-width:82%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(23,10,60,.4))}
 @supports(animation-timeline:view()){.ph-img img{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 45%}@keyframes lift{from{transform:translateY(46px) scale(.88)}}}
@@ -271,3 +273,58 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
 @media(min-width:900px) and (max-width:1139px){.live-in{grid-template-columns:1fr 440px;gap:32px}.live h2{font-size:38px}}
 @media(max-width:350px){.feed li{grid-template-columns:52px 1fr auto;gap:10px;padding:10px}.fd-img{width:52px;height:52px}.fd-txt{font-size:13px}.fd-txt b{font-size:16px}.feed em{font-size:12px;padding:5px 8px}}
 @media(max-width:899px){.band-label{width:min-content;min-width:6.4em}.band-label small{white-space:nowrap}}
+/* 금액 강조: 숫자 아래 흰 형광펜 */
+.hl{padding:0 .06em;margin:0 -.02em;background:linear-gradient(transparent 62%,#fff 62% 94%,transparent 94%)}
+.a-min .m{display:none}
+
+/* 모바일·태블릿 글자 크기. 혜택 카드는 카드 폭(cqw)에 맞춰 커집니다. */
+@media(max-width:899px){
+  h2{font-size:clamp(27px,8.5vw,40px)}
+  .lead{font-size:clamp(16px,4.8vw,19px)}
+  .band-label small,.u small,.dock small{font-size:13px}
+  .b{container-type:inline-size}
+  .b>div{padding:26px 12px}
+  .b h3{font-size:clamp(20px,8cqw,30px);line-height:1.32}
+  .b .desc{font-size:clamp(15px,5.1cqw,19px)}
+  .b .amt{font-size:14.5cqw;margin-top:14px}
+  .b .amt small{font-size:5.6cqw}
+  .b-secret .amt{font-size:17cqw}.b-secret .amt small{font-size:6.6cqw}
+  .b-main{aspect-ratio:5/6}
+  .b-main img{inset:auto 0 0;height:auto;aspect-ratio:1;-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}
+  .b-main .amt{margin-top:8px}
+  .a-min,.a-max{display:block}
+  .a-min{font-size:9.5cqw}.a-min .m{display:inline}
+  .b-main .a-min small{font-size:6.2cqw}
+  .a-max{font-size:27cqw;line-height:1}
+  .b-main .a-max small{font-size:8cqw}.b-main .a-max small:last-child{font-size:12cqw;font-weight:800}
+  .fine{font-size:15px}
+  .checks li{grid-template-columns:clamp(76px,24vw,96px) 1fr;gap:14px}
+  .checks h3{font-size:clamp(18px,5.6vw,22px)}
+  .checks p{font-size:clamp(15px,4.5vw,18px);line-height:1.5}
+  .checks .tip{font-size:clamp(15px,4.3vw,17px)}
+  .ph h3{font-size:28px}
+  .ph dl{font-size:18px;gap:6px}
+  .ph dl div:nth-child(2) dd{font-size:20px;font-weight:700;color:var(--violet)}
+  .ph .deal{display:block}
+  .ph .deal dt{font-size:20px}
+  .ph .deal dd{font-size:clamp(42px,13.6vw,58px);text-align:right;white-space:nowrap}
+  .ph .btn{font-size:19px;min-height:58px}
+  .ph .see{font-size:16px}
+  .pick{font-size:18px}
+  .ggrid li{font-size:15px}.ggrid small{font-size:13px}
+  .ggrid li:nth-child(-n+2){font-size:18px}
+  .more{font-size:18px}
+  .live-sum{font-size:21px}.live-sum b{font-size:50px}
+  .live-note{font-size:15px}
+  .apply-head p{font-size:18px}
+  .fld label{font-size:17px}.fld input,.fld select{font-size:18px}
+  .err{font-size:15px}.sum{font-size:17px}
+  .form .btn{font-size:19px}
+  summary{font-size:18px}details p{font-size:17px}
+  .pvbox,.co{font-size:14px}
+}
+@media(min-width:351px) and (max-width:899px){
+  .feed li{gap:11px;padding-right:12px}
+  .fd-txt{font-size:16px}.fd-txt b{font-size:19px}.feed em{font-size:14px;padding:6px 9px}
+}
+@media(min-width:600px) and (max-width:899px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}.ph .deal dd{font-size:clamp(36px,6.2vw,54px)}.b-main{aspect-ratio:3/4.3}}
