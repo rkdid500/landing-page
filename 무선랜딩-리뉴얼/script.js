@@ -8,6 +8,7 @@ const CONFIG = {
     { id: 's26', name: '갤럭시 S26', img: 's26', list: 1254000, off: 1405000, url: 'device=device-01-256&offer=official-port-device-01-256-lgu-plus-115' },
     { id: 's26u', name: '갤럭시 S26 울트라', img: 's26u', list: 1797400, off: 1123000, url: 'device=device-05-256&offer=official-device-05-256-skt-best-109' },
     { id: 'fold8', name: '갤럭시 Z 폴드8 와이드', img: 'fold8', list: 2278100, off: 1214000, url: 'device=device-10-256&offer=official-device-10-256-skt-best-109' },
+    { id: 'flip8', name: '갤럭시 Z 플립8', img: 'flip8', list: 1683000, off: 1023000, url: 'device=device-08-256&offer=official-port-device-08-256-skt-best-109' },
     { id: 'ip18', name: '아이폰 18 Pro', img: 'ip18', list: 1991000, off: 1127000, url: 'device=device-iphone18-pro-256&offer=official-port-device-17-256-lgu-plus-115-device-iphone18-pro-256' },
   ],
   // 첫 화면 슬라이드 순서. 첫 번째 폰은 index.html에도 적혀 있습니다. 넘어가는 간격은 slideSec(초)입니다.

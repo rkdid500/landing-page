@@ -312,3 +312,6 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
 .b-main .amt b{font-weight:900;color:#ffb9d8}
 @media(max-width:899px){.b-main .amt{font-size:17cqw;margin-top:16px}}
 @media(min-width:900px) and (max-width:1139px){.b-main .amt{font-size:60px}.b-main>div{padding-left:36px}}
+/* 인기폰이 홀수면 마지막 카드를 가로로 넓게 */
+@media(min-width:600px){.ph:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:46% 54%;align-content:center}}
+@media(min-width:900px){.ph:last-child:nth-child(odd) .ph-img{min-height:380px;height:380px}.ph:last-child:nth-child(odd) .ph-img img{height:270px;max-height:none}.ph:last-child:nth-child(odd) .ph-body{max-width:520px}}
