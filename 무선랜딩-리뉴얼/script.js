@@ -11,7 +11,7 @@ const CONFIG = {
     { id: 'fold8', name: '갤럭시 Z 폴드8 와이드', img: 'fold8', bg: '#efe3f3', list: 2278100, off: 1214000, url: 'device=device-10-256&offer=official-device-10-256-skt-best-109' },
     { id: 'ip18', name: '아이폰 18 Pro', img: 'ip18', bg: '#f1dfe3', list: 1991000, off: 1127000, url: 'device=device-iphone18-pro-256&offer=official-port-device-17-256-lgu-plus-115-device-iphone18-pro-256' },
   ],
-  // 먼저 보여줄 사은품 12종 (번호)
+  // 먼저 보여줄 사은품 순서 (번호). 앞의 2종은 크게, 모바일 11종, PC 12종이 먼저 보입니다.
   giftsFirst: [7, 3, 12, 14, 19, 30, 13, 9, 24, 31, 43, 28],
 }
 const GIFTS = `SAKD|추가할인 쿠폰
@@ -99,7 +99,7 @@ $('plist').innerHTML = CONFIG.phones.map(p => {
 
 const first = CONFIG.giftsFirst.map(n => GIFTS[n - 1])
 $('ggrid').innerHTML = [...first, ...GIFTS.filter(g => !first.includes(g))]
-  .map(g => `<li><img src="assets/gifts/${g.n}.webp" alt="" width="320" height="298" loading="lazy"><small>${g.brand}</small>${g.name}</li>`).join('')
+  .map(g => `<li><div class="t"><img src="assets/gifts/${g.n}.webp" alt="" width="320" height="298" loading="lazy"></div><small>${g.brand}</small>${g.name.replace(/\S+-\S+/g, "<span class=\"nw\">$&</span>")}</li>`).join('')
 $('more').onclick = () => {
   const open = $('ggrid').classList.toggle('open')
   $('more').setAttribute('aria-expanded', open)

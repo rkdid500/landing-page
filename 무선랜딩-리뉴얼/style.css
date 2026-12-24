@@ -40,11 +40,12 @@ h1{padding:34px 20px 0;font-weight:900;letter-spacing:-.05em;line-height:1;displ
 .h-num em{font-style:normal;font-size:.47em;letter-spacing:-.06em}
 .h-bot{grid-column:1/-1}
 .hero-btn{display:none}
-.stage{position:relative;height:min(94vw,440px);margin-top:-15vw}
+.stage{position:relative;height:min(94vw,440px);margin-top:0}
 .stage::before{content:"";position:absolute;left:50%;top:30%;width:150%;aspect-ratio:1;border-radius:50%;background:var(--violet);transform:translateX(-50%)}
 .stage img{position:absolute;filter:drop-shadow(0 18px 22px rgba(23,10,90,.35))}
 .p-s{width:min(67vw,330px);left:4%;top:8%;animation:rise .8s cubic-bezier(.2,.8,.2,1) both .1s}
 .p-ip{width:min(50vw,250px);right:-3%;top:20%;transform:rotate(7deg);animation:rise2 .8s cubic-bezier(.2,.8,.2,1) both}
+.stage .p-cp{width:min(27vw,130px);right:6%;top:-7%;transform:rotate(10deg);filter:drop-shadow(0 12px 14px rgba(23,10,90,.25))}
 @keyframes rise{from{transform:translateY(60px)}}
 @keyframes rise2{from{transform:translateY(80px) rotate(12deg)}}
 
@@ -76,16 +77,16 @@ h1{padding:34px 20px 0;font-weight:900;letter-spacing:-.05em;line-height:1;displ
 .phones{background:var(--mist)}
 .plist{display:grid;gap:16px;margin-top:28px}
 .ph{background:#fff;border-radius:22px;overflow:hidden;display:grid}
-.ph-img{height:226px;display:grid;place-items:center;padding:22px}
-.ph-img img{max-height:182px;width:auto;max-width:88%;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(23,19,43,.22))}
+.ph-img{height:270px;display:grid;place-items:center;padding:22px}
+.ph-img img{max-height:228px;width:auto;max-width:92%;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(23,19,43,.22))}
 .ph-body{padding:22px 20px 20px}
-.ph h3{font-size:23px;font-weight:800;margin-bottom:12px}
+.ph h3{font-size:25px;font-weight:800;margin-bottom:12px}
 .ph dl{display:grid;gap:4px;font-size:15px;color:var(--sub)}
 .ph dl div{display:flex;justify-content:space-between}
 .ph dd{margin:0;font-variant-numeric:tabular-nums}
 .ph .deal{align-items:flex-end;margin-top:10px;padding-top:14px;border-top:2px solid var(--ink);color:var(--ink)}
 .ph .deal dt{white-space:nowrap;font-weight:700;padding-bottom:3px}
-.ph .deal dd{font-size:36px;font-weight:900;line-height:1.05;letter-spacing:-.045em;color:var(--red)}
+.ph .deal dd{font-size:41px;font-weight:900;line-height:1.05;letter-spacing:-.045em;color:var(--red)}
 .ph .deal dd small{font-size:.6em;font-weight:800}
 .over-row{font-weight:700;color:var(--violet);margin-top:6px}
 .ph .btn{width:100%;margin-top:18px;min-height:52px;font-size:17px}
@@ -94,17 +95,22 @@ h1{padding:34px 20px 0;font-weight:900;letter-spacing:-.05em;line-height:1;displ
 /* 사은품 */
 .pick{margin-top:12px;font-size:17px;color:var(--sub)}
 .pick b{color:var(--violet)}
-.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 10px;margin-top:28px}
-.ggrid li{text-align:center;font-size:14px;line-height:1.35;font-weight:600;letter-spacing:-.03em}
-.ggrid img{width:100%;aspect-ratio:320/298;object-fit:contain;margin-bottom:8px}
+.ggrid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px 10px;margin-top:28px}
+.ggrid li{grid-column:span 2;text-align:center;font-size:14px;line-height:1.35;font-weight:600;letter-spacing:-.03em}
+.ggrid .t{display:grid;place-items:center;aspect-ratio:1;margin-bottom:9px;padding:9%;border-radius:16px;background:var(--mist)}
+.ggrid .t img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.ggrid li:nth-child(-n+2){grid-column:span 3;font-size:17px}
+.ggrid li:nth-child(-n+2) .t{border-radius:22px}
 .ggrid small{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-bottom:2px}
-.ggrid:not(.open) li:nth-child(n+13){display:none}
+.ggrid:not(.open) li:nth-child(n+12){display:none}
 .more{display:block;width:100%;max-width:420px;min-height:54px;margin:32px auto 0;border:2px solid var(--ink);border-radius:14px;background:#fff;font-weight:700;font-size:17px}
 .more:hover{background:var(--mist)}
 
 /* 신청 */
-.apply{background:var(--lilac)}
-.apply-head p{margin-top:12px;color:#453f5e}
+.apply{background:var(--violet)}
+.apply h2{color:#fff}
+.apply-head p{margin-top:12px;color:#e6dfff}
+.form{color:var(--ink)}
 .chosen{display:none}
 .form{background:#fff;border-radius:22px;padding:26px 20px;margin-top:26px}
 .fld{margin-bottom:18px}
@@ -167,6 +173,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
   .hero-btn{display:flex;grid-row:3;justify-self:start;margin-top:32px;min-height:64px;padding:0 40px;font-size:21px;position:relative;z-index:2}
   .stage{grid-column:2;grid-row:1/-1;height:auto;margin:0}
   .stage::before{width:720px;left:72%;top:14%}
+  .stage .p-cp{width:200px;right:auto;left:-9%;top:7%;transform:rotate(-8deg)}
   .p-s{width:420px;left:4%;top:18%}
   .p-ip{width:330px;right:-12%;top:30%}
   .why{padding-top:112px}
@@ -185,12 +192,17 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
   .checks img{width:210px;margin:0 0 14px -18px}
   .checks p{font-size:16px}
   .plist{grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
-  .ph{grid-template-columns:42% 58%;border-radius:26px}
+  .ph{grid-template-columns:46% 54%;min-height:380px;border-radius:26px}
   .ph-img{height:100%;padding:18px}
-  .ph-img img{max-height:260px;max-width:100%}
-  .ph-body{padding:32px 26px 24px}.ph .deal dd{font-size:34px}
-  .ggrid{grid-template-columns:repeat(6,1fr);gap:40px 20px;margin-top:44px}
-  .ggrid li{font-size:16px}.ggrid small{font-size:14px}
+  .ph-img img{max-height:310px;max-width:100%}
+  .ph-body{padding:32px 26px 24px}.ph h3{font-size:24px}.ph .deal dd{font-size:36px}.ph-body{align-self:center}.ph .deal{flex-direction:column;align-items:stretch}.ph .deal dd{text-align:right;font-size:44px}
+  .ggrid{grid-template-columns:repeat(6,1fr);gap:32px 18px;margin-top:44px}
+  .ggrid li{grid-column:span 1}
+  .ggrid li:nth-child(-n+2){grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;font-size:21px}
+  .ggrid li:nth-child(-n+2) .t{flex:1;aspect-ratio:auto;min-height:0;border-radius:26px}
+  .ggrid li:nth-child(-n+2) .t img{max-height:290px}
+  .ggrid:not(.open) li:nth-child(12){display:block}
+  .ggrid li:nth-child(n+3){font-size:16px}.ggrid small{font-size:14px}
   .more{margin-top:48px}
   .apply-in{display:grid;grid-template-columns:1fr 480px;gap:60px;align-items:center}
   .apply-head p{font-size:18px}
@@ -204,3 +216,4 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
   .dock{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(min-width:560px) and (max-width:899px){.stage{width:500px;margin-inline:auto}.stage::before{width:1000px}}
