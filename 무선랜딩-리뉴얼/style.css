@@ -316,3 +316,9 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
 @media(min-width:600px){.checks{grid-template-columns:1fr 1fr;gap:52px 28px;margin-top:44px}.checks li,.checks li:last-child{padding:0;border:0}.checks img{width:160px}}
 @media(min-width:900px){.checks{grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}.checks img{width:180px;margin-bottom:16px}.checks h3{font-size:24px}.checks p{font-size:16px}.checks .tip{font-size:15px}}
 @media(min-width:900px) and (max-width:1139px){.checks{grid-template-columns:1fr 1fr;gap:56px 28px}}
+/* 할인 카드 색: 제목 흰색, 최소 금액 연보라, 최대 금액 핑크 + 흰 라벨 */
+.b-main .a-min{color:#d6caff}
+.b-main .a-max{color:#ffb9d8}
+.b-main .amt .tag{display:inline-block;margin-right:.1em;padding:.24em .55em;border-radius:.45em;background:#fff;color:var(--violet-d);font-weight:800;line-height:1.1;vertical-align:.32em}
+@media(max-width:899px){.b-main .a-min{margin-bottom:.12em}.b-main .a-max .tag{font-size:6.6cqw;vertical-align:1.05em}}
+@media(min-width:900px) and (max-width:1139px){.b-main .amt{font-size:62px}.b-main .amt small{font-size:19px}.b-main>div{padding-left:36px}}
