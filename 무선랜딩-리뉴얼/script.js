@@ -26,7 +26,7 @@ const CONFIG = {
   // 이름은 가운데를 가려서 넣고, 전화번호는 넣지 않습니다. items가 비어 있으면 이 구간은 보이지 않습니다.
   live: {
     isSample: true,
-    today: 12,
+    today: 134,
     items: [
       { name: '김*예', phone: 's26u', done: false },
       { name: '이*시', phone: 'ip18', done: false },
