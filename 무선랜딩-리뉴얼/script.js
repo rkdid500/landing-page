@@ -1,6 +1,8 @@
 // ── 바꾸는 값은 여기 모두 있습니다 ─────────────────────────
 const CONFIG = {
-  // 상단 시계는 매일 밤 24시(한국 시간)까지 남은 시간을 보여줍니다.
+  // 상단 시계는 clockFrom 날 0시(한국 시간)부터 48시간 단위로 마감까지 남은 시간을 보여주고, 끝나면 다음 48시간으로 이어집니다.
+  // 실제 마감이 48시간마다 있지 않다면 오픈 전에 lastDay를 적어 한 번만 끝나게 해 주세요.
+  clockFrom: '2026-12-24',
   // 상담 접수를 완전히 끝내는 날이 정해지면 적어 주세요. 예: '2027-01-31' (그날 24시 이후 시계를 감춥니다)
   lastDay: '',
   // 2026-12-24 운영 페이지에 표시된 금액. 실제 사이트에 옮길 때는 실시간 가격으로 연결합니다.
@@ -92,11 +94,13 @@ const $ = id => document.getElementById(id)
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 const won = n => n.toLocaleString('ko-KR')
 
-// 상담 접수 마감 시계: 한국 시간으로 오늘 24시까지 남은 시간. 자정이 지나면 다음 24시로 이어집니다.
+// 마감 시계: 48시간 단위. lastDay를 적으면 그날 24시에 맞춰 한 번만 끝납니다.
+const SPAN = 48 * 3600, from = new Date(CONFIG.clockFrom + 'T00:00:00+09:00').getTime() / 1000
 const end = CONFIG.lastDay ? new Date(CONFIG.lastDay + 'T23:59:59+09:00').getTime() : Infinity
 let timer
 function tick() {
-  const left = 86399 - Math.floor(Date.now() / 1000 + 9 * 3600) % 86400
+  const now = Math.floor(Date.now() / 1000)
+  const left = CONFIG.lastDay ? Math.floor(end / 1000) - now : SPAN - 1 - ((now - from) % SPAN + SPAN) % SPAN
   if (Date.now() > end) {
     $('band').classList.add('over')
     $('bandEnd').textContent = '현재 진행 중인 혜택은 상담으로 확인해 주세요'
@@ -124,7 +128,10 @@ function flip(id, next) {
     { transform: 'rotateX(150deg)', opacity: 0 }
   ], { duration: 680, easing: 'cubic-bezier(.45,.05,.6,1)', fill: 'forwards' }).onfinish = () => leaf.remove()
 }
-$('bandSr').textContent = '밤 12시 마감'
+{
+  const s = Date.now() / 1000, last = CONFIG.lastDay ? end : (from + (Math.floor((s - from) / SPAN) + 1) * SPAN) * 1000 - 1000
+  $('bandSr').textContent = new Date(last).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', timeZone: 'Asia/Seoul' }) + ' 밤 12시'
+}
 timer = setInterval(tick, 1000)
 tick()
 

@@ -319,3 +319,6 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
 .h-top,.ln,.hero-btn,.hero-ph{animation:up .75s cubic-bezier(.16,.84,.3,1) both}
 .h-top{animation-delay:.1s}.ln{animation-delay:.4s}.ln+.ln{animation-delay:.7s}.hero-btn,.hero-ph{animation-delay:1s}
 @media(prefers-reduced-motion:reduce){.h-top,.ln,.hero-btn,.hero-ph{animation:none}}
+/* 마감 문구: 좁은 화면은 두 줄, 넓은 화면은 한 줄 */
+@media(max-width:599px){.band-label{font-size:17px;line-height:1.22;text-align:center}.band-label span{display:block}}
+@media(max-width:350px){.band-label{font-size:16px}}
