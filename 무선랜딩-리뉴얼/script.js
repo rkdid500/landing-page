@@ -16,7 +16,7 @@ const CONFIG = {
   slides: [
     { id: 'fold8', name: '갤럭시 Z 폴드8 와이드', img: 'fold8' },
     { id: 'flip8', name: '갤럭시 Z 플립8', img: 'flip8' },
-    { id: 's26u', name: '갤럭시 S26 울트라', img: 's26u' },
+    { id: 's26', name: '갤럭시 S26', img: 's26' },
     { id: 'ip18', name: '아이폰 18 Pro', img: 'ip18' },
     // 아이폰 듀오는 가격이 나오면 아래 줄 맨 앞의 // 를 지워 다시 넣습니다.
     // { id: 'duo', name: '아이폰 듀오', img: 'duo' },
@@ -152,7 +152,7 @@ const MODELS = [...CONFIG.phones, ...CONFIG.slides.filter(s => !CONFIG.phones.so
 MODELS.forEach(p => $('model').add(new Option(p.name, p.id)))
 function choose() {
   const p = MODELS.find(p => p.id === $('model').value)
-  $('chosenImg').src = `assets/${p ? p.img : 's26u'}.webp`
+  $('chosenImg').src = `assets/${p ? p.img : 's26'}.webp`
   $('sum').hidden = !p?.list
   if (p?.list) $('sum').textContent = `${p.name}, 현재 기기값 ${won(Math.max(0, p.list - p.off))}원`
 }
