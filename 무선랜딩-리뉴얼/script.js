@@ -8,8 +8,8 @@ const CONFIG = {
   phones: [
     { id: 's26', name: '갤럭시 S26', img: 's26', stage: 'st8', list: 1254000, off: 1405000, url: 'device=device-01-256&offer=official-port-device-01-256-lgu-plus-115' },
     { id: 's26u', name: '갤럭시 S26 울트라', img: 's26u', stage: 'st6', list: 1797400, off: 1123000, url: 'device=device-05-256&offer=official-device-05-256-skt-best-109' },
-    { id: 'fold8', name: '갤럭시 Z 폴드8 와이드', img: 'fold8', stage: 'st7', list: 2278100, off: 1214000, url: 'device=device-10-256&offer=official-device-10-256-skt-best-109' },
-    { id: 'ip18', name: '아이폰 18 Pro', img: 'ip18', stage: 'st9', list: 1991000, off: 1127000, url: 'device=device-iphone18-pro-256&offer=official-port-device-17-256-lgu-plus-115-device-iphone18-pro-256' },
+    { id: 'fold8', name: '갤럭시 Z 폴드8 와이드', img: 'fold8', stage: 'st7b', list: 2278100, off: 1214000, url: 'device=device-10-256&offer=official-device-10-256-skt-best-109' },
+    { id: 'ip18', name: '아이폰 18 Pro', img: 'ip18', stage: 'st9b', list: 1991000, off: 1127000, url: 'device=device-iphone18-pro-256&offer=official-port-device-17-256-lgu-plus-115-device-iphone18-pro-256' },
   ],
   // 먼저 보여줄 사은품 순서 (번호). 앞의 2종은 크게, 모바일 11종, PC 12종이 먼저 보입니다.
   giftsFirst: [7, 3, 12, 14, 19, 30, 13, 9, 24, 31, 43, 28],
@@ -64,6 +64,7 @@ LG전자|디오스 전자레인지 23L · MW23GD
 안방그릴|울트라 그릴 AB1101MF`.split('\n').map((t, i) => { const [brand, name] = t.split('|'); return { n: i + 1, brand, name } })
 
 const $ = id => document.getElementById(id)
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 const won = n => n.toLocaleString('ko-KR')
 
 // 혜택 종료 시간: 실제 종료 시각까지 남은 시간만 보여주고, 지나면 숫자를 감춥니다.
@@ -78,12 +79,31 @@ function tick() {
     return
   }
   const p = n => String(n).padStart(2, '0')
-  $('d').textContent = Math.floor(left / 86400)
-  $('h').textContent = p(Math.floor(left / 3600) % 24)
-  $('m').textContent = p(Math.floor(left / 60) % 60)
-  $('s').textContent = p(left % 60)
+  flip('d', p(Math.floor(left / 86400)))
+  flip('h', p(Math.floor(left / 3600) % 24))
+  flip('m', p(Math.floor(left / 60) % 60))
+  flip('s', p(left % 60))
 }
-$('bandEnd').textContent = CONFIG.deadlineIsSample ? '예시 날짜' : CONFIG.deadlineLabel
+// 달력 넘기기: 앞 장의 위쪽이 접혀 내려오고, 새 숫자의 아래쪽이 펼쳐집니다.
+function flip(id, next) {
+  const el = $(id), up = el.querySelector('.up b'), dn = el.querySelector('.dn b'), old = up.textContent
+  if (old === next) return
+  up.textContent = next
+  if (calm || !el.dataset.on || document.hidden) { dn.textContent = next; el.dataset.on = 1; return }
+  el.querySelectorAll('.leaf').forEach(l => l.remove())
+  const leaf = (side, text) => {
+    const n = el.querySelector('.' + side).cloneNode(true)
+    n.classList.add('leaf'); n.firstElementChild.textContent = text
+    return el.appendChild(n)
+  }
+  dn.textContent = old
+  const a = leaf('up', old), b = leaf('dn', next)
+  a.animate([{ transform: 'rotateX(0)' }, { transform: 'rotateX(-90deg)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' })
+  b.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0)' }], { duration: 260, delay: 220, easing: 'ease-out', fill: 'both' })
+    .onfinish = () => { dn.textContent = next; a.remove(); b.remove() }
+}
+$('bandNote').textContent = CONFIG.deadlineIsSample ? '예시 날짜' : CONFIG.deadlineLabel
+$('bandSr').textContent = CONFIG.deadlineLabel
 timer = setInterval(tick, 1000)
 tick()
 
@@ -116,7 +136,6 @@ function choose() {
   if (p) $('sum').textContent = `${p.name}, 현재 기기값 ${won(Math.max(0, p.list - p.off))}원`
 }
 $('model').onchange = choose
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 function goApply() {
   $('apply').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
   setTimeout(() => $('name').focus({ preventScroll: true }), 600)
