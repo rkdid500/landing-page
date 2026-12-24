@@ -10,6 +10,16 @@ const CONFIG = {
     { id: 'fold8', name: '갤럭시 Z 폴드8 와이드', img: 'fold8', stage: 'st7b', list: 2278100, off: 1214000, url: 'device=device-10-256&offer=official-device-10-256-skt-best-109' },
     { id: 'ip18', name: '아이폰 18 Pro', img: 'ip18', stage: 'st9b', list: 1991000, off: 1127000, url: 'device=device-iphone18-pro-256&offer=official-port-device-17-256-lgu-plus-115-device-iphone18-pro-256' },
   ],
+  // 첫 화면 슬라이드 순서. 첫 번째 폰은 index.html에도 적혀 있습니다. 넘어가는 간격은 slideSec(초)입니다.
+  // phones에 없는 기종은 신청 폼 관심 모델에 가격 없이 추가됩니다.
+  slideSec: 3.5,
+  slides: [
+    { id: 's26u', name: '갤럭시 S26 울트라', img: 's26u' },
+    { id: 'duo', name: '아이폰 듀오', img: 'duo' },
+    { id: 'flip8', name: '갤럭시 Z 플립8', img: 'flip8' },
+    { id: 'ip18', name: '아이폰 18 Pro', img: 'ip18' },
+    { id: 'fold8', name: '갤럭시 Z 폴드8 와이드', img: 'fold8' },
+  ],
   // 상담 신청 현황: 지금은 모두 예시입니다. 실제 접수 자료를 연결한 뒤에만 isSample을 false로 바꾸세요.
   // 이름은 가운데를 가려서 넣고, 전화번호는 넣지 않습니다. items가 비어 있으면 이 구간은 보이지 않습니다.
   live: {
@@ -140,12 +150,13 @@ $('more').onclick = () => {
 }
 
 // 신청 폼
-CONFIG.phones.forEach(p => $('model').add(new Option(p.name, p.id)))
+const MODELS = [...CONFIG.phones, ...CONFIG.slides.filter(s => !CONFIG.phones.some(p => p.id === s.id))]
+MODELS.forEach(p => $('model').add(new Option(p.name, p.id)))
 function choose() {
-  const p = CONFIG.phones.find(p => p.id === $('model').value)
+  const p = MODELS.find(p => p.id === $('model').value)
   $('chosenImg').src = `assets/${p ? p.img : 's26u'}.webp`
-  $('sum').hidden = !p
-  if (p) $('sum').textContent = `${p.name}, 현재 기기값 ${won(Math.max(0, p.list - p.off))}원`
+  $('sum').hidden = !p?.list
+  if (p?.list) $('sum').textContent = `${p.name}, 현재 기기값 ${won(Math.max(0, p.list - p.off))}원`
 }
 $('model').onchange = choose
 function goApply() {
@@ -200,6 +211,58 @@ if (live.items.length) {
     ;[...feed.children].slice(1).forEach(li => li.animate([{ transform: `translateY(-${step}px)` }, { transform: 'none' }], opt))
     card.animate([{ transform: 'translateY(-40px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], opt)
   }, 2800)
+}
+
+// 첫 화면 폰 슬라이드: 폰만 옆으로 넘어갑니다. 화면 밖이거나 마우스를 올리면 멈추고, 손가락으로도 넘길 수 있습니다.
+{
+  const box = $('slider'), stage = $('slStage'), list = CONFIG.slides
+  const imgs = list.map((s, i) => {
+    if (!i) return stage.firstElementChild
+    const m = new Image()
+    m.src = `assets/${s.img}.webp`; m.alt = s.name; m.draggable = false
+    m.setAttribute('aria-hidden', 'true')
+    stage.append(m)
+    return m
+  })
+  imgs[0].draggable = false
+  const dots = list.map((s, i) => {
+    const b = document.createElement('button')
+    b.type = 'button'; b.setAttribute('aria-label', s.name + ' 보기')
+    b.onclick = () => show(i, i < cur ? -1 : 1)
+    $('slDots').append(b)
+    return b
+  })
+  let cur = 0, timer, seen = true, playing = !calm, x0 = null
+  const mark = () => dots.forEach((d, i) => i === cur ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'))
+  const wait = () => { clearTimeout(timer); if (playing) timer = setTimeout(auto, CONFIG.slideSec * 1000) }
+  function auto() {
+    if (seen && !document.hidden && !box.matches(':hover') && !stage.matches(':active')) show(cur + 1, 1)
+    else wait()
+  }
+  function show(to, dir) {
+    const next = (to + list.length) % list.length
+    if (next !== cur) {
+      const a = imgs[cur], b = imgs[next]
+      imgs.forEach(m => m.getAnimations().forEach(x => x.cancel()))
+      a.classList.remove('on'); a.setAttribute('aria-hidden', 'true')
+      b.classList.add('on'); b.removeAttribute('aria-hidden')
+      if (!calm) {
+        a.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-22 * dir}%)` }], { duration: 220, easing: 'ease-in' })
+        b.animate([{ opacity: 0, transform: `translateX(${26 * dir}%)` }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 190, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' })
+      }
+      cur = next
+      $('slName').textContent = list[cur].name
+      mark()
+    }
+    wait()
+  }
+  const button = () => { $('slPlay').classList.toggle('off', !playing); $('slPlay').setAttribute('aria-label', playing ? '슬라이드 멈추기' : '슬라이드 재생') }
+  $('slPlay').onclick = () => { playing = !playing; button(); wait() }
+  stage.onpointerdown = e => { x0 = e.clientX }
+  stage.onpointerup = e => { const d = x0 === null ? 0 : e.clientX - x0; x0 = null; if (Math.abs(d) > 36) show(cur + (d < 0 ? 1 : -1), d < 0 ? 1 : -1) }
+  stage.onpointercancel = () => { x0 = null }
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting }).observe(stage)
+  mark(); button(); wait()
 }
 
 // 신청 폼이 보이면 하단 버튼을 감춥니다.
