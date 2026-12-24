@@ -1,9 +1,8 @@
 // ── 바꾸는 값은 여기 모두 있습니다 ─────────────────────────
 const CONFIG = {
-  // 혜택 종료일: 예시 값입니다. 실제 종료일로 바꾸고 deadlineIsSample을 false로 바꾸세요.
-  deadline: '2026-12-31T23:59:59+09:00',
-  deadlineLabel: '12월 31일까지',
-  deadlineIsSample: true,
+  // 상단 시계는 매일 밤 24시(한국 시간)까지 남은 시간을 보여줍니다.
+  // 혜택이 완전히 끝나는 날이 정해지면 적어 주세요. 예: '2027-01-31' (그날 24시 이후 시계를 감춥니다)
+  lastDay: '',
   // 2026-12-24 운영 페이지에 표시된 금액. 실제 사이트에 옮길 때는 실시간 가격으로 연결합니다.
   phones: [
     { id: 's26', name: '갤럭시 S26', img: 's26', stage: 'st8', list: 1254000, off: 1405000, url: 'device=device-01-256&offer=official-port-device-01-256-lgu-plus-115' },
@@ -67,20 +66,19 @@ const $ = id => document.getElementById(id)
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 const won = n => n.toLocaleString('ko-KR')
 
-// 혜택 종료 시간: 실제 종료 시각까지 남은 시간만 보여주고, 지나면 숫자를 감춥니다.
-const end = new Date(CONFIG.deadline).getTime()
+// 혜택 종료 시간: 한국 시간으로 오늘 24시까지 남은 시간. 자정이 지나면 다음 24시로 이어집니다.
+const end = CONFIG.lastDay ? new Date(CONFIG.lastDay + 'T23:59:59+09:00').getTime() : Infinity
 let timer
 function tick() {
-  const left = Math.floor((end - Date.now()) / 1000)
-  if (left <= 0) {
+  const left = 86399 - Math.floor(Date.now() / 1000 + 9 * 3600) % 86400
+  if (Date.now() > end) {
     $('band').classList.add('over')
     $('bandEnd').textContent = '현재 진행 중인 혜택은 상담으로 확인해 주세요'
     clearInterval(timer)
     return
   }
   const p = n => String(n).padStart(2, '0')
-  flip('d', p(Math.floor(left / 86400)))
-  flip('h', p(Math.floor(left / 3600) % 24))
+  flip('h', p(Math.floor(left / 3600)))
   flip('m', p(Math.floor(left / 60) % 60))
   flip('s', p(left % 60))
 }
@@ -102,8 +100,8 @@ function flip(id, next) {
   b.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0)' }], { duration: 260, delay: 220, easing: 'ease-out', fill: 'both' })
     .onfinish = () => { dn.textContent = next; a.remove(); b.remove() }
 }
-$('bandNote').textContent = CONFIG.deadlineIsSample ? '예시 날짜' : CONFIG.deadlineLabel
-$('bandSr').textContent = CONFIG.deadlineLabel
+$('bandNote').textContent = '오늘 24시 기준'
+$('bandSr').textContent = '오늘 밤 12시'
 timer = setInterval(tick, 1000)
 tick()
 
