@@ -109,24 +109,21 @@ function tick() {
 }
 // 달력 넘기기: 앞 장의 위쪽이 접혀 내려오고, 새 숫자의 아래쪽이 펼쳐집니다.
 function flip(id, next) {
-  const el = $(id), up = el.querySelector('.up b'), dn = el.querySelector('.dn b'), old = up.textContent
+  const el = $(id), page = el.querySelector('.pg'), num = page.querySelector('b'), old = num.textContent
   if (old === next) return
-  up.textContent = next
-  if (calm || !el.dataset.on || document.hidden) { dn.textContent = next; el.dataset.on = 1; return }
   el.querySelectorAll('.leaf').forEach(l => l.remove())
-  const leaf = (side, text) => {
-    const n = el.querySelector('.' + side).cloneNode(true)
-    n.classList.add('leaf'); n.firstElementChild.textContent = text
-    return el.appendChild(n)
-  }
-  dn.textContent = old
-  const a = leaf('up', old), b = leaf('dn', next)
-  a.animate([{ transform: 'rotateX(0)' }, { transform: 'rotateX(-90deg)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' })
-  b.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0)' }], { duration: 260, delay: 220, easing: 'ease-out', fill: 'both' })
-    .onfinish = () => { dn.textContent = next; a.remove(); b.remove() }
+  const leaf = page.cloneNode(true) // 지난 숫자가 적힌 종이
+  num.textContent = next
+  if (calm || !el.dataset.on || document.hidden) { el.dataset.on = 1; return }
+  leaf.classList.add('leaf')
+  page.after(leaf)
+  leaf.animate([
+    { transform: 'rotateX(0)', opacity: 1 },
+    { transform: 'rotateX(75deg)', opacity: 1, offset: .6 },
+    { transform: 'rotateX(150deg)', opacity: 0 }
+  ], { duration: 680, easing: 'cubic-bezier(.45,.05,.6,1)', fill: 'forwards' }).onfinish = () => leaf.remove()
 }
-$('bandNote').textContent = '24시 기준'
-$('bandSr').textContent = '오늘 밤 12시'
+$('bandSr').textContent = '밤 12시 마감'
 timer = setInterval(tick, 1000)
 tick()
 
@@ -249,7 +246,7 @@ if (live.items.length) {
       b.classList.add('on'); b.removeAttribute('aria-hidden')
       if (!calm) {
         a.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-22 * dir}%)` }], { duration: 220, easing: 'ease-in' })
-        b.animate([{ opacity: 0, transform: `translateX(${26 * dir}%)` }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 190, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' })
+        b.animate([{ opacity: 0, transform: `translateX(${26 * dir}%)` }, { opacity: 1, transform: 'none' }], { duration: 680, delay: 190, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' })
       }
       cur = next
       $('slName').textContent = list[cur].name
