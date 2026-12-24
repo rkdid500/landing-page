@@ -74,7 +74,7 @@ h1{line-height:1.12;letter-spacing:-.05em}
 .why{background:#fff}
 .bento{display:grid;gap:14px;margin-top:28px}
 .b{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;isolation:isolate}
-.b>div{position:relative;z-index:1;padding:26px 24px}
+.b>div{position:relative;z-index:1;padding:26px 24px;text-align:center}
 .b h3{font-size:22px;font-weight:800}
 .b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:bottom;transition:transform .5s}
 .b:hover img{transform:scale(1.04)}
@@ -219,7 +219,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
   .b h3{font-size:24px}
   .amt{font-size:40px}
   .b-main{grid-column:1/-1;aspect-ratio:auto;height:400px;display:flex;align-items:center}
-  .b-main>div{padding:0 56px}
+  .b-main>div{padding:0 56px;text-align:left}
   .b-main h3{font-size:34px}
   .b-main .amt{font-size:92px;margin-top:22px}.b-main .amt small{font-size:28px}
   .b-main img{object-position:right center}
@@ -263,8 +263,8 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(min-width:600px) and (max-width:899px){.bento{grid-template-columns:1fr 1fr}.plist{grid-template-columns:1fr 1fr}.b-rev{grid-column:auto}.life img{height:400px}.gift-art{width:480px;margin-inline:auto}}
 /* 후기 카드: 문구와 별이 겹치지 않게 그림을 아래로 */
-.b-rev{aspect-ratio:3/4.5}
-.b-rev img{inset:auto 0 0;height:auto;aspect-ratio:3/4;-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}
+.b-rev,.b-gift{aspect-ratio:3/4.5}
+.b-rev img,.b-gift img{inset:auto 0 0;height:auto;aspect-ratio:3/4;-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}
 @media(min-width:600px){.b-secret,.b-gift,.b-rev{aspect-ratio:3/4.3}.b-secret img,.b-gift img{inset:auto 0 0;height:auto;aspect-ratio:3/4;-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}}
 @media(min-width:900px) and (max-width:1139px){.band-cta a[href^=tel]{display:none}}
 @media(min-width:900px) and (max-width:1139px){.b:not(.b-main)>div{padding:24px 20px}.b:not(.b-main) h3{font-size:20px}.b .desc{font-size:14px}.b:not(.b-main) .amt{font-size:32px}.b .amt small{font-size:14px}.gifts-head{grid-template-columns:1fr 420px}}
