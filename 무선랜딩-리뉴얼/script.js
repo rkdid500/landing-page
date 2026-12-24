@@ -15,7 +15,8 @@ const CONFIG = {
   slideSec: 3.5,
   slides: [
     { id: 's26u', name: '갤럭시 S26 울트라', img: 's26u' },
-    { id: 'duo', name: '아이폰 듀오', img: 'duo' },
+    // 아이폰 듀오는 가격이 나오면 아래 줄 맨 앞의 // 를 지워 다시 넣습니다.
+    // { id: 'duo', name: '아이폰 듀오', img: 'duo' },
     { id: 'flip8', name: '갤럭시 Z 플립8', img: 'flip8' },
     { id: 'ip18', name: '아이폰 18 Pro', img: 'ip18' },
     { id: 'fold8', name: '갤럭시 Z 폴드8 와이드', img: 'fold8' },
