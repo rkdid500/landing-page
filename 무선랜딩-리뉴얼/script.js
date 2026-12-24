@@ -14,12 +14,12 @@ const CONFIG = {
   // phones에 없는 기종은 신청 폼 관심 모델에 가격 없이 추가됩니다.
   slideSec: 3.5,
   slides: [
+    { id: 'fold8', name: '갤럭시 Z 폴드8 와이드', img: 'fold8' },
+    { id: 'flip8', name: '갤럭시 Z 플립8', img: 'flip8' },
     { id: 's26u', name: '갤럭시 S26 울트라', img: 's26u' },
+    { id: 'ip18', name: '아이폰 18 Pro', img: 'ip18' },
     // 아이폰 듀오는 가격이 나오면 아래 줄 맨 앞의 // 를 지워 다시 넣습니다.
     // { id: 'duo', name: '아이폰 듀오', img: 'duo' },
-    { id: 'flip8', name: '갤럭시 Z 플립8', img: 'flip8' },
-    { id: 'ip18', name: '아이폰 18 Pro', img: 'ip18' },
-    { id: 'fold8', name: '갤럭시 Z 폴드8 와이드', img: 'fold8' },
   ],
   // 상담 신청 현황: 지금은 모두 예시입니다. 실제 접수 자료를 연결한 뒤에만 isSample을 false로 바꾸세요.
   // 이름은 가운데를 가려서 넣고, 전화번호는 넣지 않습니다. items가 비어 있으면 이 구간은 보이지 않습니다.
