@@ -5,10 +5,10 @@ const CONFIG = {
   lastDay: '',
   // 2026-12-24 운영 페이지에 표시된 금액. 실제 사이트에 옮길 때는 실시간 가격으로 연결합니다.
   phones: [
-    { id: 's26', name: '갤럭시 S26', img: 's26', stage: 'st8', list: 1254000, off: 1405000, url: 'device=device-01-256&offer=official-port-device-01-256-lgu-plus-115' },
-    { id: 's26u', name: '갤럭시 S26 울트라', img: 's26u', stage: 'st6', list: 1797400, off: 1123000, url: 'device=device-05-256&offer=official-device-05-256-skt-best-109' },
-    { id: 'fold8', name: '갤럭시 Z 폴드8 와이드', img: 'fold8', stage: 'st7b', list: 2278100, off: 1214000, url: 'device=device-10-256&offer=official-device-10-256-skt-best-109' },
-    { id: 'ip18', name: '아이폰 18 Pro', img: 'ip18', stage: 'st9b', list: 1991000, off: 1127000, url: 'device=device-iphone18-pro-256&offer=official-port-device-17-256-lgu-plus-115-device-iphone18-pro-256' },
+    { id: 's26', name: '갤럭시 S26', img: 's26', list: 1254000, off: 1405000, url: 'device=device-01-256&offer=official-port-device-01-256-lgu-plus-115' },
+    { id: 's26u', name: '갤럭시 S26 울트라', img: 's26u', list: 1797400, off: 1123000, url: 'device=device-05-256&offer=official-device-05-256-skt-best-109' },
+    { id: 'fold8', name: '갤럭시 Z 폴드8 와이드', img: 'fold8', list: 2278100, off: 1214000, url: 'device=device-10-256&offer=official-device-10-256-skt-best-109' },
+    { id: 'ip18', name: '아이폰 18 Pro', img: 'ip18', list: 1991000, off: 1127000, url: 'device=device-iphone18-pro-256&offer=official-port-device-17-256-lgu-plus-115-device-iphone18-pro-256' },
   ],
   // 첫 화면 슬라이드 순서. 첫 번째 폰은 index.html에도 적혀 있습니다. 넘어가는 간격은 slideSec(초)입니다.
   // phones에 없는 기종은 신청 폼 관심 모델에 가격 없이 추가됩니다.
@@ -130,7 +130,7 @@ tick()
 // 인기폰: 할인액이 출고가보다 크면 기기값 0원과 초과 지원금을 나눠 적습니다.
 $('plist').innerHTML = CONFIG.phones.map(p => {
   const price = Math.max(0, p.list - p.off), over = Math.max(0, p.off - p.list)
-  return `<article class="ph"><div class="ph-img" style="background-image:url(assets/v2/${p.stage}.webp)"><img src="assets/${p.img}.webp" alt="${p.name}" loading="lazy"></div>
+  return `<article class="ph"><div class="ph-img"><img src="assets/${p.img}.webp" alt="${p.name}" loading="lazy"></div>
   <div class="ph-body"><h3>${p.name}</h3><dl><div><dt>출고가</dt><dd>${won(p.list)}원</dd></div><div><dt>할인 코드</dt><dd>-${won(p.off)}원</dd></div>
   <div class="deal"><dt>싹딜 특별가</dt><dd>${won(price)}<small>원</small></dd></div>${over ? `<div class="over-row"><dt>초과 지원금</dt><dd>+${won(over)}원</dd></div>` : ''}</dl>
   <button class="btn" type="button" data-pick="${p.id}" aria-label="${p.name} 견적 받기">이 폰으로 견적 받기</button>
@@ -195,7 +195,7 @@ if (live.items.length) {
   $('liveNote').hidden = !live.isSample
   live.items.forEach(it => {
     const p = CONFIG.phones.find(p => p.id === it.phone), li = document.createElement('li')
-    li.innerHTML = `<span class="fd-img" style="background-image:url(assets/v2/${p.stage}.webp)"><img src="assets/${p.img}.webp" alt="" loading="lazy"></span><span class="fd-txt"><b></b><span>${p.name}</span></span><em class="${it.done ? 'done' : ''}">${it.done ? '상담 완료' : '상담 대기'}</em>`
+    li.innerHTML = `<span class="fd-img"><img src="assets/${p.img}.webp" alt="" loading="lazy"></span><span class="fd-txt"><b></b><span>${p.name}</span></span><em class="${it.done ? 'done' : ''}">${it.done ? '상담 완료' : '상담 대기'}</em>`
     li.querySelector('b').textContent = it.name + ' 님'
     feed.append(li)
   })
