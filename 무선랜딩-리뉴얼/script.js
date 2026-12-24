@@ -266,3 +266,29 @@ if (live.items.length) {
 
 // 신청 폼이 보이면 하단 버튼을 감춥니다.
 new IntersectionObserver(([e]) => $('dock').classList.toggle('hide', e.isIntersecting), { threshold: 0.15 }).observe($('apply'))
+
+
+// 스크롤하면 아래에서 올라오는 효과: 화면에 들어올 때 한 번만, 함께 보이는 것끼리는 차례로 나옵니다.
+if (!calm) {
+  const RISE = '.why .lead,.why h2,.b,.fine,.guide .lead,.guide h2,.checks li,.phones h2,.ph,.gifts .lead,.gifts h2,.pick,.gift-art,.ggrid li,.more,.live-in>div,.feed,.apply h2,.apply-head>p,.form,.faq h2,.faq details'
+  const seen = new IntersectionObserver(list => {
+    let n = 0
+    list.forEach(({ target: el, isIntersecting, boundingClientRect: r }) => {
+      const past = r.bottom <= 0 && r.height > 0   // 이미 지나친 것은 바로 보이게 둡니다.
+      if (!isIntersecting && !past) return
+      seen.unobserve(el)
+      el.style.opacity = ''
+      if (isIntersecting) el.animate([{ opacity: 0, transform: 'translateY(44px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 650, delay: Math.min(n++, 5) * 90, easing: 'cubic-bezier(.16,.84,.3,1)', fill: 'backwards' })
+    })
+  }, { rootMargin: '0px 0px -7% 0px' })
+  document.querySelectorAll(RISE).forEach(el => {
+    if (el.getBoundingClientRect().bottom <= 0) return
+    el.style.opacity = 0
+    seen.observe(el)
+  })
+  // 인쇄하거나 신청 폼에 바로 입력할 때 가려진 채 남지 않게 합니다.
+  const all = () => document.querySelectorAll(RISE).forEach(el => { el.style.opacity = ''; seen.unobserve(el) })
+  addEventListener('beforeprint', all)
+  $('form').addEventListener('focusin', () => { $('form').style.opacity = '' })
+}

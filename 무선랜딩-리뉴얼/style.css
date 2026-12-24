@@ -45,7 +45,7 @@ h1{line-height:1.12;letter-spacing:-.05em}
 .h-big{display:block;font-size:min(15.4vw,72px);font-weight:800;line-height:1.3;white-space:nowrap}
 .h-big em{font-style:normal;color:var(--violet)}
 .wv{position:relative;display:inline-block}
-.wv::after{content:"";position:absolute;left:-.03em;right:-.03em;bottom:-.05em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 32' preserveAspectRatio='none'%3E%3Cpath d='M8 19q13.7-15 27.3 0t27.3 0 27.3 0 27.3 0 27.3 0 27.3 0' fill='none' stroke='%23ff4d8f' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;animation:wave .7s .45s cubic-bezier(.5,0,.2,1) backwards}
+.wv::after{content:"";position:absolute;left:-.03em;right:-.03em;bottom:-.05em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 32' preserveAspectRatio='none'%3E%3Cpath d='M8 19q13.7-15 27.3 0t27.3 0 27.3 0 27.3 0 27.3 0 27.3 0' fill='none' stroke='%23ff4d8f' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;animation:wave .6s ease-out 1.5s both}
 @keyframes wave{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 .hero-btn{display:none}
 .hero-txt{text-align:center}
@@ -54,7 +54,6 @@ h1{line-height:1.12;letter-spacing:-.05em}
 .sl-stage::after{content:"";position:absolute;left:10%;right:6%;bottom:-2%;height:7%;border-radius:50%;background:rgba(40,34,70,.34);filter:blur(13px)}
 .sl-stage img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0}
 .sl-stage img.on{opacity:1}
-.sl-stage img:first-child{animation:rise .8s cubic-bezier(.2,.8,.2,1)}
 .sl-name{margin-top:24px;text-align:center;font-size:17px;font-weight:700;letter-spacing:-.03em}
 .sl-nav{display:flex;justify-content:center;align-items:center;height:44px}
 .sl-dots{display:flex}
@@ -64,7 +63,7 @@ h1{line-height:1.12;letter-spacing:-.05em}
 .sl-play{width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
 .sl-play::before{content:"";width:10px;height:12px;border:solid var(--sub);border-width:0 3px;box-sizing:border-box}
 .sl-play.off::before{width:0;height:0;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:var(--sub)}
-@keyframes rise{from{transform:translateY(36px)}}
+@keyframes up{from{opacity:0;transform:translateY(46px)}}
 @media(min-width:600px){
   .hero-in{width:min(1120px,100% - 40px);height:clamp(490px,60vw,640px);max-height:max(490px,calc(100vh - var(--band)));margin-inline:auto;padding:0;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:20px}
   .h-top{font-size:clamp(20px,2.6vw,32px);margin-bottom:14px}
@@ -129,7 +128,7 @@ h1{line-height:1.12;letter-spacing:-.05em}
 .more:hover{background:#2c2550}
 
 /* 상담 신청 현황 */
-.live{background:#e9e2ff}
+.live{background:#eceef5}
 .live-sum{margin-top:16px;font-size:18px;font-weight:700}
 .live-sum b{font-size:38px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--violet);margin:0 1px 0 5px}
 .live-note{margin-top:12px;font-size:14px;line-height:1.5;color:var(--sub)}
@@ -143,9 +142,9 @@ h1{line-height:1.12;letter-spacing:-.05em}
 .feed .done{background:var(--lilac);color:var(--violet-d)}
 
 /* 신청 */
-.apply{background:var(--violet)}
+.apply{background:#2a3049}
 .apply-head{color:#fff}
-.apply-head p{color:#ece6ff;margin-top:12px;font-weight:500}
+.apply-head p{color:#c9cddd;margin-top:12px;font-weight:500}
 .form{color:var(--ink)}
 .chosen{display:none}
 .form{background:#fff;border-radius:22px;padding:26px 20px;margin-top:26px}
@@ -315,3 +314,8 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
 /* 인기폰이 홀수면 마지막 카드를 가로로 넓게 */
 @media(min-width:600px){.ph:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:46% 54%;align-content:center}}
 @media(min-width:900px){.ph:last-child:nth-child(odd) .ph-img{min-height:380px;height:380px}.ph:last-child:nth-child(odd) .ph-img img{height:270px;max-height:none}.ph:last-child:nth-child(odd) .ph-body{max-width:520px}}
+/* 첫 화면: 작은 글 → 최대 130만원 → 혜택! → 버튼·폰 순서로 아래에서 올라옴 */
+.ln{display:block}
+.h-top,.ln,.hero-btn,.hero-ph{animation:up .75s cubic-bezier(.16,.84,.3,1) both}
+.h-top{animation-delay:.1s}.ln{animation-delay:.4s}.ln+.ln{animation-delay:.7s}.hero-btn,.hero-ph{animation-delay:1s}
+@media(prefers-reduced-motion:reduce){.h-top,.ln,.hero-btn,.hero-ph{animation:none}}
