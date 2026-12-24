@@ -1,0 +1,150 @@
+// ── 바꾸는 값은 여기 모두 있습니다 ─────────────────────────
+const CONFIG = {
+  // 혜택 종료일: 예시 값입니다. 실제 종료일로 바꾸고 deadlineIsSample을 false로 바꾸세요.
+  deadline: '2026-12-31T23:59:59+09:00',
+  deadlineLabel: '12월 31일까지',
+  deadlineIsSample: true,
+  // 2026-12-24 운영 페이지에 표시된 금액. 실제 사이트에 옮길 때는 실시간 가격으로 연결합니다.
+  phones: [
+    { id: 's26', name: '갤럭시 S26', img: 's26', bg: '#e3e2ef', list: 1254000, off: 1405000, url: 'device=device-01-256&offer=official-port-device-01-256-lgu-plus-115' },
+    { id: 's26u', name: '갤럭시 S26 울트라', img: 's26u', bg: '#dcdcfb', list: 1797400, off: 1123000, url: 'device=device-05-256&offer=official-device-05-256-skt-best-109' },
+    { id: 'fold8', name: '갤럭시 Z 폴드8 와이드', img: 'fold8', bg: '#efe3f3', list: 2278100, off: 1214000, url: 'device=device-10-256&offer=official-device-10-256-skt-best-109' },
+    { id: 'ip18', name: '아이폰 18 Pro', img: 'ip18', bg: '#f1dfe3', list: 1991000, off: 1127000, url: 'device=device-iphone18-pro-256&offer=official-port-device-17-256-lgu-plus-115-device-iphone18-pro-256' },
+  ],
+  // 먼저 보여줄 사은품 12종 (번호)
+  giftsFirst: [7, 3, 12, 14, 19, 30, 13, 9, 24, 31, 43, 28],
+}
+const GIFTS = `SAKD|추가할인 쿠폰
+삼성|갤럭시 버즈4
+삼성|갤럭시 버즈4 프로
+삼성|갤럭시 버즈4 프로 화이트
+애플|에어팟5 무선 충전
+애플|에어팟5
+애플|에어팟 프로3
+애플|에어팟5 무선 충전
+애플|비츠 솔로4 헤드폰
+애플|비츠 스튜디오 버즈+
+애플|애플워치 SE3 GPS 40mm
+애플|애플워치 SE3 GPS 44mm
+소니|노이즈캔슬링 헤드폰 WH-CH720N
+이노스|FHD 삼탠바이미 40형 S4001KU
+Beats|비츠 Pill 블루투스 스피커
+애플|MagSafe 충전기 1m · Qi2 25W
+애플|Apple Pencil Pro
+네스프레소|에센자 미니 캡슐 커피머신
+네스프레소|버츄오 팝+ 캡슐 커피머신
+네스프레소|버츄오 업 캡슐 커피머신
+로지텍|MX Master 4 무선 마우스
+로지텍|Pebble 2 Combo 키보드·마우스 세트
+LG전자|디오스 전자레인지 23L · MW23GD
+쿠쿠|3인용 에그 밥솥 CR-0375FW
+닌자|블라스트 맥스 무선 블렌더 BC251KR
+필립스|핸디형 스팀다리미 STH5020/20
+샤오미|67W 보조배터리 10000mAh · 케이블 내장
+샤오미|클래식 프로 여행용 캐리어 Pro
+샤오미|무선 진공청소기 P30
+샤오미|로봇청소기 E10
+샤오미|스마트 공기청정기 4 Pro
+샤오미|휴대용 포토 프린터 Pro
+샤오미|고속 음이온 헤어드라이어
+샤오미|미지아 스탠딩 선풍기 Pro 슬림
+샤오미|스마트 제습기 Lite
+샤오미|전기면도기 S700
+샤오미|구강세척기 2
+샤오미|진동 전동칫솔
+샤오미|체성분 체중계 S400
+샤오미|사운드 아웃도어 블루투스 스피커
+샤오미|TV 스틱 HD 2세대
+보쉬|충전 해머드릴 GSB 120-LI
+리빙웰|올스텐 에어프라이어 12L · AF1012
+샤오미|스마트 타워 팬 2
+샤오미|레드미 워치 6 라이트
+샤오미|스마트밴드 11 액티브
+씨게이트|One Touch HDD 외장하드 2TB
+안방그릴|울트라 그릴 AB1101MF`.split('\n').map((t, i) => { const [brand, name] = t.split('|'); return { n: i + 1, brand, name } })
+
+const $ = id => document.getElementById(id)
+const won = n => n.toLocaleString('ko-KR')
+
+// 혜택 종료 시간: 실제 종료 시각까지 남은 시간만 보여주고, 지나면 숫자를 감춥니다.
+const end = new Date(CONFIG.deadline).getTime()
+let timer
+function tick() {
+  const left = Math.floor((end - Date.now()) / 1000)
+  if (left <= 0) {
+    $('band').classList.add('over')
+    $('bandEnd').textContent = '현재 진행 중인 혜택은 상담으로 확인해 주세요'
+    clearInterval(timer)
+    return
+  }
+  const p = n => String(n).padStart(2, '0')
+  $('d').textContent = Math.floor(left / 86400)
+  $('h').textContent = p(Math.floor(left / 3600) % 24)
+  $('m').textContent = p(Math.floor(left / 60) % 60)
+  $('s').textContent = p(left % 60)
+}
+$('bandEnd').textContent = CONFIG.deadlineIsSample ? '예시 날짜' : CONFIG.deadlineLabel
+timer = setInterval(tick, 1000)
+tick()
+
+// 인기폰: 할인액이 출고가보다 크면 기기값 0원과 초과 지원금을 나눠 적습니다.
+$('plist').innerHTML = CONFIG.phones.map(p => {
+  const price = Math.max(0, p.list - p.off), over = Math.max(0, p.off - p.list)
+  return `<article class="ph"><div class="ph-img" style="background:${p.bg}"><img src="assets/${p.img}.webp" alt="${p.name}" loading="lazy"></div>
+  <div class="ph-body"><h3>${p.name}</h3><dl><div><dt>출고가</dt><dd>${won(p.list)}원</dd></div><div><dt>할인 코드</dt><dd>-${won(p.off)}원</dd></div>
+  <div class="deal"><dt>싹딜 특별가</dt><dd>${won(price)}<small>원</small></dd></div>${over ? `<div class="over-row"><dt>초과 지원금</dt><dd>+${won(over)}원</dd></div>` : ''}</dl>
+  <button class="btn" type="button" data-pick="${p.id}" aria-label="${p.name} 견적 받기">이 폰으로 견적 받기</button>
+  <a class="see" href="https://sakd.co.kr/smartphone?${p.url}" target="_blank" rel="noopener" aria-label="${p.name} 통신사 및 요금 조건 확인 (새 창)">통신사·요금 조건 보기</a></div></article>`
+}).join('')
+
+const first = CONFIG.giftsFirst.map(n => GIFTS[n - 1])
+$('ggrid').innerHTML = [...first, ...GIFTS.filter(g => !first.includes(g))]
+  .map(g => `<li><img src="assets/gifts/${g.n}.webp" alt="" width="320" height="298" loading="lazy"><small>${g.brand}</small>${g.name}</li>`).join('')
+$('more').onclick = () => {
+  const open = $('ggrid').classList.toggle('open')
+  $('more').setAttribute('aria-expanded', open)
+  $('more').textContent = open ? '사은품 접기' : '사은품 48종 모두 보기'
+  if (!open) $('ggrid').scrollIntoView({ block: 'start' })
+}
+
+// 신청 폼
+CONFIG.phones.forEach(p => $('model').add(new Option(p.name, p.id)))
+function choose() {
+  const p = CONFIG.phones.find(p => p.id === $('model').value)
+  $('chosenImg').src = `assets/${p ? p.img : 's26u'}.webp`
+  $('sum').hidden = !p
+  if (p) $('sum').textContent = `${p.name}, 현재 기기값 ${won(Math.max(0, p.list - p.off))}원`
+}
+$('model').onchange = choose
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+function goApply() {
+  $('apply').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
+  setTimeout(() => $('name').focus({ preventScroll: true }), 600)
+}
+document.addEventListener('click', e => {
+  const pick = e.target.closest('[data-pick]')
+  if (pick) { $('model').value = pick.dataset.pick; choose(); goApply() }
+  else if (e.target.closest('a[href="#apply"]')) { e.preventDefault(); goApply() }
+})
+$('phone').oninput = e => {
+  const d = e.target.value.replace(/\D/g, '').slice(0, 11)
+  e.target.value = d.length > 7 ? d.replace(/(\d{3})(\d{3,4})(\d{4})/, '$1-$2-$3') : d.length > 3 ? d.replace(/(\d{3})(\d+)/, '$1-$2') : d
+}
+$('pv').onclick = () => { $('pvbox').hidden = !$('pvbox').hidden; $('pv').setAttribute('aria-expanded', !$('pvbox').hidden) }
+function setErr(id, text) { $('e-' + id).textContent = text; $(id).setAttribute('aria-invalid', !!text); return text ? $(id) : null }
+;['name', 'phone', 'agree'].forEach(id => $(id).addEventListener('input', () => setErr(id, '')))
+$('form').onsubmit = e => {
+  e.preventDefault()
+  const bad = [
+    setErr('name', $('name').value.trim().length < 2 ? '이름을 입력해 주세요.' : ''),
+    setErr('phone', /^01[016789]-\d{3,4}-\d{4}$/.test($('phone').value) ? '' : '휴대폰 번호를 정확히 입력해 주세요.'),
+    setErr('agree', $('agree').checked ? '' : '개인정보 수집·이용에 동의해 주세요.'),
+  ].find(Boolean)
+  $('msg').textContent = ''
+  if (bad) return bad.focus()
+  // 시안: 아무 데도 전송하지 않습니다. 실제 사이트에 옮길 때 기존 접수 기능을 연결합니다.
+  $('msg').textContent = '시안이라 실제로 접수되지 않아요.'
+}
+
+// 신청 폼이 보이면 하단 버튼을 감춥니다.
+new IntersectionObserver(([e]) => $('dock').classList.toggle('hide', e.isIntersecting), { threshold: 0.15 }).observe($('apply'))
