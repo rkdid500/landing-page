@@ -6,10 +6,10 @@ const CONFIG = {
   deadlineIsSample: true,
   // 2026-12-24 운영 페이지에 표시된 금액. 실제 사이트에 옮길 때는 실시간 가격으로 연결합니다.
   phones: [
-    { id: 's26', name: '갤럭시 S26', img: 's26', bg: '#e3e2ef', list: 1254000, off: 1405000, url: 'device=device-01-256&offer=official-port-device-01-256-lgu-plus-115' },
-    { id: 's26u', name: '갤럭시 S26 울트라', img: 's26u', bg: '#dcdcfb', list: 1797400, off: 1123000, url: 'device=device-05-256&offer=official-device-05-256-skt-best-109' },
-    { id: 'fold8', name: '갤럭시 Z 폴드8 와이드', img: 'fold8', bg: '#efe3f3', list: 2278100, off: 1214000, url: 'device=device-10-256&offer=official-device-10-256-skt-best-109' },
-    { id: 'ip18', name: '아이폰 18 Pro', img: 'ip18', bg: '#f1dfe3', list: 1991000, off: 1127000, url: 'device=device-iphone18-pro-256&offer=official-port-device-17-256-lgu-plus-115-device-iphone18-pro-256' },
+    { id: 's26', name: '갤럭시 S26', img: 's26', stage: 'st8', list: 1254000, off: 1405000, url: 'device=device-01-256&offer=official-port-device-01-256-lgu-plus-115' },
+    { id: 's26u', name: '갤럭시 S26 울트라', img: 's26u', stage: 'st6', list: 1797400, off: 1123000, url: 'device=device-05-256&offer=official-device-05-256-skt-best-109' },
+    { id: 'fold8', name: '갤럭시 Z 폴드8 와이드', img: 'fold8', stage: 'st7', list: 2278100, off: 1214000, url: 'device=device-10-256&offer=official-device-10-256-skt-best-109' },
+    { id: 'ip18', name: '아이폰 18 Pro', img: 'ip18', stage: 'st9', list: 1991000, off: 1127000, url: 'device=device-iphone18-pro-256&offer=official-port-device-17-256-lgu-plus-115-device-iphone18-pro-256' },
   ],
   // 먼저 보여줄 사은품 순서 (번호). 앞의 2종은 크게, 모바일 11종, PC 12종이 먼저 보입니다.
   giftsFirst: [7, 3, 12, 14, 19, 30, 13, 9, 24, 31, 43, 28],
@@ -90,7 +90,7 @@ tick()
 // 인기폰: 할인액이 출고가보다 크면 기기값 0원과 초과 지원금을 나눠 적습니다.
 $('plist').innerHTML = CONFIG.phones.map(p => {
   const price = Math.max(0, p.list - p.off), over = Math.max(0, p.off - p.list)
-  return `<article class="ph"><div class="ph-img" style="background:${p.bg}"><img src="assets/${p.img}.webp" alt="${p.name}" loading="lazy"></div>
+  return `<article class="ph"><div class="ph-img" style="background-image:url(assets/v2/${p.stage}.webp)"><img src="assets/${p.img}.webp" alt="${p.name}" loading="lazy"></div>
   <div class="ph-body"><h3>${p.name}</h3><dl><div><dt>출고가</dt><dd>${won(p.list)}원</dd></div><div><dt>할인 코드</dt><dd>-${won(p.off)}원</dd></div>
   <div class="deal"><dt>싹딜 특별가</dt><dd>${won(price)}<small>원</small></dd></div>${over ? `<div class="over-row"><dt>초과 지원금</dt><dd>+${won(over)}원</dd></div>` : ''}</dl>
   <button class="btn" type="button" data-pick="${p.id}" aria-label="${p.name} 견적 받기">이 폰으로 견적 받기</button>
@@ -148,3 +148,15 @@ $('form').onsubmit = e => {
 
 // 신청 폼이 보이면 하단 버튼을 감춥니다.
 new IntersectionObserver(([e]) => $('dock').classList.toggle('hide', e.isIntersecting), { threshold: 0.15 }).observe($('apply'))
+
+// 첫 화면 영상: 화면 폭에 맞는 영상만 불러오고, 움직임 줄이기 설정이면 정지 이미지를 씁니다.
+const heroVideo = $('heroVideo'), wide = matchMedia('(min-width:600px)')
+function loadHero() {
+  if (calm || navigator.connection?.saveData) return
+  heroVideo.classList.remove('on')
+  heroVideo.src = `assets/v2/hero-${wide.matches ? 'pc' : 'm'}.mp4`
+  heroVideo.play().catch(() => {})
+}
+heroVideo.addEventListener('playing', () => heroVideo.classList.add('on'))
+wide.addEventListener('change', loadHero)
+loadHero()
