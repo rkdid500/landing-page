@@ -10,6 +10,20 @@ const CONFIG = {
     { id: 'fold8', name: '갤럭시 Z 폴드8 와이드', img: 'fold8', stage: 'st7b', list: 2278100, off: 1214000, url: 'device=device-10-256&offer=official-device-10-256-skt-best-109' },
     { id: 'ip18', name: '아이폰 18 Pro', img: 'ip18', stage: 'st9b', list: 1991000, off: 1127000, url: 'device=device-iphone18-pro-256&offer=official-port-device-17-256-lgu-plus-115-device-iphone18-pro-256' },
   ],
+  // 상담 신청 현황: 지금은 모두 예시입니다. 실제 접수 자료를 연결한 뒤에만 isSample을 false로 바꾸세요.
+  // 이름은 가운데를 가려서 넣고, 전화번호는 넣지 않습니다. items가 비어 있으면 이 구간은 보이지 않습니다.
+  live: {
+    isSample: true,
+    today: 12,
+    items: [
+      { name: '김*예', phone: 's26u', done: false },
+      { name: '이*시', phone: 'ip18', done: false },
+      { name: '박*예', phone: 's26', done: true },
+      { name: '최*시', phone: 'fold8', done: true },
+      { name: '정*예', phone: 'ip18', done: true },
+      { name: '강*시', phone: 's26u', done: true },
+    ],
+  },
   // 먼저 보여줄 사은품 순서 (번호). 앞의 2종은 크게, 모바일 11종, PC 12종이 먼저 보입니다.
   giftsFirst: [7, 3, 12, 14, 19, 30, 13, 9, 24, 31, 43, 28],
 }
@@ -161,6 +175,31 @@ $('form').onsubmit = e => {
   if (bad) return bad.focus()
   // 시안: 아무 데도 전송하지 않습니다. 실제 사이트에 옮길 때 기존 접수 기능을 연결합니다.
   $('msg').textContent = '시안이라 실제로 접수되지 않아요.'
+}
+
+// 상담 신청 현황: 휴대폰 알림처럼 맨 위에 한 장씩 내려옵니다. 화면에 보일 때만 움직이고, 손을 올리면 멈춥니다.
+const live = CONFIG.live
+if (live.items.length) {
+  const feed = $('feed')
+  $('live').hidden = false
+  $('liveCount').textContent = won(live.today)
+  $('liveNote').hidden = !live.isSample
+  live.items.forEach(it => {
+    const p = CONFIG.phones.find(p => p.id === it.phone), li = document.createElement('li')
+    li.innerHTML = `<span class="fd-img" style="background-image:url(assets/v2/${p.stage}.webp)"><img src="assets/${p.img}.webp" alt="" loading="lazy"></span><span class="fd-txt"><b></b><span>${p.name}</span></span><em class="${it.done ? 'done' : ''}">${it.done ? '상담 완료' : '상담 대기'}</em>`
+    li.querySelector('b').textContent = it.name + ' 님'
+    feed.append(li)
+  })
+  let seen = false
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting }).observe(feed)
+  if (!calm && live.items.length > 4) setInterval(() => {
+    if (!seen || document.hidden || feed.matches(':hover')) return
+    const step = feed.children[1].offsetTop - feed.children[0].offsetTop, card = feed.lastElementChild
+    feed.prepend(card)
+    const opt = { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' }
+    ;[...feed.children].slice(1).forEach(li => li.animate([{ transform: `translateY(-${step}px)` }, { transform: 'none' }], opt))
+    card.animate([{ transform: 'translateY(-40px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], opt)
+  }, 2800)
 }
 
 // 신청 폼이 보이면 하단 버튼을 감춥니다.
