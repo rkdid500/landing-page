@@ -255,7 +255,6 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
 @media(max-width:350px){.feed li{grid-template-columns:52px 1fr auto;gap:10px;padding:10px}.fd-img{width:52px;height:52px}.fd-txt{font-size:13px}.fd-txt b{font-size:16px}.feed em{font-size:12px;padding:5px 8px}}
 /* 금액 강조: 숫자 아래 흰 형광펜 */
 .hl{padding:0 .06em;margin:0 -.02em;background:linear-gradient(transparent 62%,#fff 62% 94%,transparent 94%)}
-.a-min .m{display:none}
 
 /* 모바일·태블릿 글자 크기. 혜택 카드는 카드 폭(cqw)에 맞춰 커집니다. */
 @media(max-width:899px){
@@ -269,14 +268,8 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
   .b .amt{font-size:14.5cqw;margin-top:14px}
   .b .amt small{font-size:5.6cqw}
   .b-secret .amt{font-size:17cqw}.b-secret .amt small{font-size:6.6cqw}
-  .b-main{aspect-ratio:5/6}
+  .b-main{aspect-ratio:10/11}
   .b-main img{inset:auto 0 0;height:auto;aspect-ratio:1;-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}
-  .b-main .amt{margin-top:8px}
-  .a-min,.a-max{display:block}
-  .a-min{font-size:9.5cqw}.a-min .m{display:inline}
-  .b-main .a-min small{font-size:6.2cqw}
-  .a-max{font-size:27cqw;line-height:1}
-  .b-main .a-max small{font-size:8cqw}.b-main .a-max small:last-child{font-size:12cqw;font-weight:800}
   .fine{font-size:15px}
   .ph h3{font-size:28px}
   .ph dl{font-size:18px;gap:6px}
@@ -316,9 +309,9 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
 @media(min-width:600px){.checks{grid-template-columns:1fr 1fr;gap:52px 28px;margin-top:44px}.checks li,.checks li:last-child{padding:0;border:0}.checks img{width:160px}}
 @media(min-width:900px){.checks{grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}.checks img{width:180px;margin-bottom:16px}.checks h3{font-size:24px}.checks p{font-size:16px}.checks .tip{font-size:15px}}
 @media(min-width:900px) and (max-width:1139px){.checks{grid-template-columns:1fr 1fr;gap:56px 28px}}
-/* 할인 카드 색: 제목 흰색, 최소 금액 연보라, 최대 금액 핑크 + 흰 라벨 */
-.b-main .a-min{color:#d6caff}
-.b-main .a-max{color:#ffb9d8}
-.b-main .amt .tag{display:inline-block;margin-right:.1em;padding:.24em .55em;border-radius:.45em;background:#fff;color:var(--violet-d);font-weight:800;line-height:1.1;vertical-align:.32em}
-@media(max-width:899px){.b-main .a-min{margin-bottom:.12em}.b-main .a-max .tag{font-size:6.6cqw;vertical-align:1.05em}}
-@media(min-width:900px) and (max-width:1139px){.b-main .amt{font-size:62px}.b-main .amt small{font-size:19px}.b-main>div{padding-left:36px}}
+/* 할인 카드 금액: "~최대" 흰색, "80만원" 핑크. 한 줄 */
+.b-main .amt{font-size:72px}
+.b-main .amt small{font-size:.5em;font-weight:800}
+.b-main .amt b{font-weight:900;color:#ffb9d8}
+@media(max-width:899px){.b-main .amt{font-size:17cqw;margin-top:16px}}
+@media(min-width:900px) and (max-width:1139px){.b-main .amt{font-size:60px}.b-main>div{padding-left:36px}}
