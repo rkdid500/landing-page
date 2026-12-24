@@ -204,15 +204,3 @@ if (live.items.length) {
 
 // 신청 폼이 보이면 하단 버튼을 감춥니다.
 new IntersectionObserver(([e]) => $('dock').classList.toggle('hide', e.isIntersecting), { threshold: 0.15 }).observe($('apply'))
-
-// 첫 화면 영상: 화면 폭에 맞는 영상만 불러오고, 움직임 줄이기 설정이면 정지 이미지를 씁니다.
-const heroVideo = $('heroVideo'), wide = matchMedia('(min-width:600px)')
-function loadHero() {
-  if (calm || navigator.connection?.saveData) return
-  heroVideo.classList.remove('on')
-  heroVideo.src = `assets/v2/hero-${wide.matches ? 'pc' : 'm'}.mp4`
-  heroVideo.play().catch(() => {})
-}
-heroVideo.addEventListener('playing', () => heroVideo.classList.add('on'))
-wide.addEventListener('change', loadHero)
-loadHero()
