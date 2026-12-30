@@ -30,8 +30,8 @@ const CONFIG = {
     isSample: true,
     today: 134,
     items: [
-      { name: '김*예', phone: 's26u', done: false },
-      { name: '이*시', phone: 'ip18', done: false },
+      { name: '김*예', phone: 's26u', done: true },
+      { name: '이*시', phone: 'ip18', done: true },
       { name: '박*예', phone: 's26', done: true },
       { name: '최*시', phone: 'fold8', done: true },
       { name: '정*예', phone: 'ip18', done: true },
