@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>싹딜 | 첫 화면 후보 4가지</title>
+<title>싹딜 | 첫 화면 후보</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -26,14 +26,23 @@ h2{font-size:19px;line-height:1.35;margin-top:14px;letter-spacing:-.035em}
 </head>
 <body>
 <main>
-<h1>A안을 다듬은 두 가지</h1>
-<p>화면을 누르면 실제 크기로 볼 수 있습니다.</p>
+<h1>배경만 바꾼 4가지</h1>
+<p>글자와 폰은 A-1과 같습니다.<br>화면을 누르면 실제 크기로 볼 수 있습니다.</p>
+<div class="list" id="bg"></div>
+<h1 class="old">앞서 다듬은 두 가지</h1>
+<p>비교용으로 남겨 두었습니다.</p>
 <div class="list two" id="fine"></div>
 <h1 class="old">처음 후보 4가지</h1>
 <p>비교용으로 남겨 두었습니다.</p>
 <div class="list" id="list"></div>
 </main>
 <script>
+const B = [
+  ['a4', '1. 네이비 스튜디오', '아무것도 없는 매끈한 남색 배경입니다. 가장 깔끔하고 믿음직합니다.'],
+  ['a5', '2. 도시의 저녁', '창밖 야경이 흐리게 보입니다. 세련된 라운지 느낌입니다.'],
+  ['a6', '3. 돌과 햇빛', '회색 벽에 창문 그림자가 비칩니다. 차분하고 고급스럽습니다.'],
+  ['a7', '4. 해 진 바다', '잔잔한 바다와 노을빛 하늘입니다. 넓고 편안합니다.'],
+]
 const O = [
   ['a1', '라일락 빛', '금액에 조명이 비친 듯한 은은한 연보라입니다. 차분하고 고급스럽습니다.'],
   ['a2', '로즈 빛', '채도를 낮춘 장밋빛입니다. 조금 더 따뜻하고 부드럽습니다.'],
@@ -43,6 +52,8 @@ const O = [
   ['d', '실크', '폰 화면과 닮은 색의 천이 뒤로 흐릅니다. 밝고 화사합니다.'],
 ]
 const card = ([k, n, t]) => `<article class="o"><a class="view" href="hero.html?v=${k}" aria-label="${k[0].toUpperCase() + (k[1] ? '-' + k[1] : '')} ${n} 크게 보기"><iframe src="hero.html?v=${k}&frame" title="${n}" tabindex="-1" scrolling="no"></iframe></a><h2>${k[0].toUpperCase() + (k[1] ? '-' + k[1] : '')}. ${n}</h2><p>${t}</p><a class="go" href="hero.html?v=${k}">크게 보기</a></article>`
+const bgCard = ([k, n, t]) => `<article class="o"><a class="view" href="hero.html?v=${k}" aria-label="배경 ${n} 크게 보기"><iframe src="hero.html?v=${k}&frame" title="${n}" tabindex="-1" scrolling="no"></iframe></a><h2>${n}</h2><p>${t}</p><a class="go" href="hero.html?v=${k}">크게 보기</a></article>`
+bg.innerHTML = B.map(bgCard).join('')
 fine.innerHTML = O.slice(0, 2).map(card).join('')
 list.innerHTML = O.slice(2).map(card).join('')
 const fit = () => document.querySelectorAll('.view').forEach(v => { v.firstChild.style.transform = `scale(${v.clientWidth / 375})` })

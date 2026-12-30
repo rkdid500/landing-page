@@ -121,3 +121,21 @@ body{padding-bottom:0}
 .bars [aria-current]::before{background:#fff}
 @media(min-width:900px){.lux .nm{font-size:18px}.lux .cta{margin-top:40px}.lux .ph-box{height:93%}}
 @media(prefers-reduced-motion:reduce){.lux .x::before{animation:none}}
+
+/* A-1에서 배경만 바꾼 4종 */
+.a4{--stage:#0d1424}
+.a4 .x{background:#0d1424 url(bg-navy-m.webp) 50% 100%/cover}
+@media(min-width:900px){.a4 .x{background-image:url(bg-navy-pc.webp);background-position:60% 100%}}
+.a5{--stage:#0a0e1a}
+.a5 .x{background:#0a0e1a url(bg-city-m.webp) 50% 100%/cover}
+@media(min-width:900px){.a5 .x{background-image:url(bg-city-pc.webp);background-position:60% 100%}}
+.a6{--stage:#17181b}
+.a6 .x{background:#17181b url(bg-stone-m.webp) 50% 100%/cover}
+@media(min-width:900px){.a6 .x{background-image:url(bg-stone-pc.webp);background-position:60% 100%}}
+.a7{--stage:#12142a}
+.a7 .x{background:#12142a url(bg-dusk-m.webp) 50% 100%/cover}
+@media(min-width:900px){.a7 .x{background-image:url(bg-dusk-pc.webp);background-position:60% 100%}}
+@media(min-width:900px){.a5 .x{background-size:150% auto;background-position:50% 76%}}
+/* 밝은 배경에서는 폰 모양을 따라가는 그림자를 씁니다 */
+:is(.a4,.a5,.a6,.a7) .stage::before{display:none}
+:is(.a4,.a5,.a6,.a7) .stage img{filter:drop-shadow(0 12px 14px rgba(4,6,16,.5))}
