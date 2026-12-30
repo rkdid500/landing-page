@@ -144,6 +144,7 @@ h1{line-height:1.12;letter-spacing:-.05em}
 /* 신청 */
 .apply{background:#2a3049}
 .apply-head{color:#fff}
+.apply-head em{font-style:normal;color:#ff9cc8}
 .apply-head p{color:#c9cddd;margin-top:12px;font-weight:500}
 .form{color:var(--ink)}
 .chosen{display:none}
