@@ -323,3 +323,15 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
 /* 마감 문구: 좁은 화면은 두 줄, 넓은 화면은 한 줄 */
 @media(max-width:599px){.band-label{font-size:17px;line-height:1.22;text-align:center}.band-label span{display:block}}
 @media(max-width:350px){.band-label{font-size:16px}}
+/* 인기폰 할인 금액: 모든 화면에서 굵은 보라 */
+.ph dl div:nth-child(2){align-items:baseline;white-space:nowrap}
+.ph dl div:nth-child(2) dd{font-size:22px;font-weight:900;letter-spacing:-.03em;color:var(--violet)}
+@media(min-width:900px){.ph dl div:nth-child(2) dd{font-size:20px}}
+/* 좁은 PC: 금액이 잘리지 않게 사진 아래에 내용을 놓음 (마지막 카드는 가로형 유지) */
+@media(min-width:900px) and (max-width:1139px){
+  .plist{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ph:not(:last-child){grid-template-columns:minmax(0,1fr)}
+  .ph:not(:last-child) .ph-img{min-height:0;height:300px}
+  .ph:not(:last-child) .ph-img img{height:240px;max-height:none}
+  .ph:not(:last-child) .ph-body{padding-top:8px}
+}
