@@ -1,7 +1,7 @@
 // ── 바꾸는 값은 여기 모두 있습니다 ─────────────────────────
 const CONFIG = {
-  // 상단 시계는 clockFrom 날 0시(한국 시간)부터 48시간 단위로 마감까지 남은 시간을 보여주고, 끝나면 다음 48시간으로 이어집니다.
-  // 실제 마감이 48시간마다 있지 않다면 오픈 전에 lastDay를 적어 한 번만 끝나게 해 주세요.
+  // 상단 시계는 clockFrom 날 0시(한국 시간)부터 24시간 단위로 마감까지 남은 시간을 보여주고, 끝나면 다음 24시간으로 이어집니다.
+  // 실제 마감이 24시간마다 있지 않다면 오픈 전에 lastDay를 적어 한 번만 끝나게 해 주세요.
   clockFrom: '2026-12-24',
   // 상담 접수를 완전히 끝내는 날이 정해지면 적어 주세요. 예: '2027-01-31' (그날 24시 이후 시계를 감춥니다)
   lastDay: '',
@@ -94,8 +94,8 @@ const $ = id => document.getElementById(id)
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 const won = n => n.toLocaleString('ko-KR')
 
-// 마감 시계: 48시간 단위. lastDay를 적으면 그날 24시에 맞춰 한 번만 끝납니다.
-const SPAN = 48 * 3600, from = new Date(CONFIG.clockFrom + 'T00:00:00+09:00').getTime() / 1000
+// 마감 시계: 24시간 단위. lastDay를 적으면 그날 24시에 맞춰 한 번만 끝납니다.
+const SPAN = 24 * 3600, from = new Date(CONFIG.clockFrom + 'T00:00:00+09:00').getTime() / 1000
 const end = CONFIG.lastDay ? new Date(CONFIG.lastDay + 'T23:59:59+09:00').getTime() : Infinity
 let timer
 function tick() {
