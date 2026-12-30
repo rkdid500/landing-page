@@ -7,11 +7,12 @@
 <title>싹딜 | 첫 화면 후보</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../style.css?v=38">
-<link rel="stylesheet" href="hero.css?v=3">
+<link rel="stylesheet" href="hero.css?v=6">
 <script>
   const q = new URLSearchParams(location.search)
-  const V = 'abcd'.includes(q.get('v') || '-') ? q.get('v') : 'a'
-  document.documentElement.className = 'v-' + V + (q.has('frame') ? ' framed' : '')
+  const T = ['a', 'b', 'c', 'd', 'a1', 'a2'].includes(q.get('v')) ? q.get('v') : 'a1'
+  const V = T[0]   // a1, a2는 A안을 다듬은 버전
+  document.documentElement.className = 'v-' + V + (T[1] ? ' lux ' + T : '') + (q.has('frame') ? ' framed' : '')
 </script>
 </head>
 <body>
@@ -26,7 +27,7 @@
 </div>
 <main id="main"></main>
 <div class="dock" id="dock"><a class="tel" href="tel:15445643"><small>상담 전화</small><b>1544-5643</b></a><a class="btn" href="../#apply">최대혜택 견적 받기</a></div>
-<nav class="switch" aria-label="첫 화면 후보"><a href="./">전체 비교</a><a href="?v=a">A</a><a href="?v=b">B</a><a href="?v=c">C</a><a href="?v=d">D</a></nav>
-<script src="hero.js?v=3"></script>
+<nav class="switch" aria-label="첫 화면 후보"><a href="./">전체 비교</a><a href="?v=a1">A-1</a><a href="?v=a2">A-2</a><a href="?v=a">A</a><a href="?v=b">B</a><a href="?v=c">C</a><a href="?v=d">D</a></nav>
+<script src="hero.js?v=6"></script>
 </body>
 </html>

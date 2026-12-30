@@ -59,7 +59,7 @@ body{padding-bottom:0}
 
 /* 하단 버튼과 후보 이동 */
 .dock{position:relative;height:76px}
-.switch{display:flex;justify-content:center;gap:6px;padding:14px 12px;background:#17132b;color:#fff}
+.switch{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:14px 12px;background:#17132b;color:#fff}
 .switch a{min-width:48px;min-height:44px;padding:0 14px;display:grid;place-items:center;border-radius:10px;font-weight:700}
 .switch [aria-current]{background:#fff;color:var(--ink)}
 .framed .switch{display:none}
@@ -92,3 +92,32 @@ body{padding-bottom:0}
   .crew{width:100%;height:94%;margin:0}
 }
 @media(prefers-reduced-motion:reduce){.x *{animation:none!important}}
+
+/* A안 다듬은 버전: 상단 띠부터 하단 버튼까지 같은 밤색 무대. 금액은 조명이 비친 색, 나머지 글자는 가늘고 희게. */
+.lux{--glow:linear-gradient(105deg,#bcb2dc 0%,#f1ecff 46%,#fff 72%,#d9cdf2 100%);--stage:#101019}
+.a2{--glow:linear-gradient(105deg,#c99fb0 0%,#f6dde4 46%,#fff5f6 72%,#e2bcc9 100%)}
+.lux body{background:var(--stage)}
+.lux .band{background:var(--stage);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.09)}
+.lux .band-label{font-weight:600;color:#dcd8ea}
+.lux .clock i{color:#8f88ab}
+.lux .cal::before{filter:hue-rotate(-6deg) saturate(.42) brightness(.92)}
+.lux .band-cta>a:first-child{color:#dcd8ea}
+.lux .dock{background:var(--stage);border-top-color:rgba(255,255,255,.09);color:#fff}
+.lux .dock small{color:#a9a3c0}
+.lux .x::before{content:"";position:absolute;inset:0;z-index:-1;background:#08080e;opacity:0;animation:lights 1.6s cubic-bezier(.3,0,.3,1) .35s both}
+@keyframes lights{from{opacity:.86}to{opacity:0}}
+.lux .t-top{color:#b9b3cd;font-weight:500;letter-spacing:-.02em;margin-bottom:10px}
+.lux .t-big{font-weight:600;letter-spacing:-.045em}
+.lux .t-big em{font-weight:800;background:var(--glow);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.lux .wv::after{content:none}
+.lux .stage img{-webkit-box-reflect:below 1px linear-gradient(transparent 86%,rgba(255,255,255,.2));filter:drop-shadow(0 0 40px rgba(214,200,240,.16))}
+.lux .stage .p-flip8{-webkit-box-reflect:unset}
+.lux .stage::before{content:"";position:absolute;left:12%;right:12%;bottom:-9px;height:22px;border-radius:50%;background:rgba(0,0,0,.75);filter:blur(10px)}
+.lux .nm{margin-top:26px;font-size:16px;font-weight:600;color:#e6e2f2}
+.lux .ph-box{padding-bottom:0}
+.bars{display:flex;position:relative;z-index:2}
+.bars button{width:44px;height:44px;padding:0 5px;border:0;background:none}
+.bars button::before{content:"";display:block;height:2px;border-radius:1px;background:rgba(255,255,255,.24);transition:background .3s}
+.bars [aria-current]::before{background:#fff}
+@media(min-width:900px){.lux .nm{font-size:18px}.lux .cta{margin-top:40px}.lux .ph-box{height:93%}}
+@media(prefers-reduced-motion:reduce){.lux .x::before{animation:none}}
